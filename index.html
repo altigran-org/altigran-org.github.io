@@ -352,11 +352,11 @@ load();setInterval(load,300000);
 <script>
 /* FRANJA DE FESTES: llegeix festes.json (el genera Actualitza-web-dades.ps1 des de la BD, camp Data Trob dd-mm). Aquest mes (o el proper si ja no en queden) i flash per les dels propers 7 dies. */
 (function(){
-var T={ca:['Aquest mes a:','Properament a:','Avui','Demà',function(n){return "d'aquí "+n+" dies"}],
-es:['Este mes en:','Próximamente en:','Hoy','Mañana',function(n){return 'en '+n+' días'}],
-en:['This month in:','Coming up in:','Today','Tomorrow',function(n){return 'in '+n+' days'}],
-fr:['Ce mois-ci à :','Prochainement à :',"Aujourd'hui",'Demain',function(n){return 'dans '+n+' jours'}],
-pt:['Este mês em:','Em breve em:','Hoje','Amanhã',function(n){return 'em '+n+' dias'}]};
+var T={ca:['Aquest mes a:','Pròxims dies a:','Avui','Demà',function(n){return "d'aquí "+n+" dies"}],
+es:['Este mes en:','Próximos días en:','Hoy','Mañana',function(n){return 'en '+n+' días'}],
+en:['This month in:','Next days in:','Today','Tomorrow',function(n){return 'in '+n+' days'}],
+fr:['Ce mois-ci à :','Prochains jours à :',"Aujourd'hui",'Demain',function(n){return 'dans '+n+' jours'}],
+pt:['Este mês em:','Próximos dias em:','Hoje','Amanhã',function(n){return 'em '+n+' dias'}]};
 var CC={'España':'ESP','Espanya':'ESP','Francia':'FRA','França':'FRA','Estados Unidos':'USA','Bolivia':'BOL','Bélgica':'BEL','Bèlgica':'BEL','Portugal':'PRT','Gran Bretaña':'GBR','Suiza':'CHE','Vietnam':'VNM','El Salvador':'SLV','Filipinas':'PHL','Filipines':'PHL','Italia':'ITA','Nicaragua':'NIC','Uruguay':'URY','Brasil':'BRA','Guatemala':'GTM','Argelia':'DZA','Colombia':'COL','Japón':'JPN','Venezuela':'VEN','México':'MEX','Mèxic':'MEX','Costa Rica':'CRI','Indonèsia':'IDN'};function cc(p){return CC[p]||String(p||'').replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,3).toUpperCase()}
 var F=null,box=document.getElementById('fest'),et=document.getElementById('fest-et'),tr=document.getElementById('fest-tr');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -364,9 +364,8 @@ function paint(){
  if(!F||!F.length){box.hidden=true;return}
  var l=document.documentElement.lang;if(!T[l])l='ca';var t=T[l];
  var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),t0=new Date(y,m-1,d);
- var cur=F.filter(function(x){return x.m===m&&x.d>=d}),lab=t[0];
- for(var k=1;!cur.length&&k<=12;k++){var m2=(m+k-1)%12+1;cur=F.filter(function(x){return x.m===m2});lab=t[1]}
- cur.sort(function(a,b){return a.m-b.m||a.d-b.d});cur=cur.slice(0,90);
+ var lab=t[1],cur=F.filter(function(x){var dt=new Date(y,x.m-1,x.d);if(dt<t0)dt=new Date(y+1,x.m-1,x.d);x.n=Math.round((dt-t0)/864e5);return x.n<=30});
+ cur.sort(function(a,b){return a.n-b.n});cur=cur.slice(0,90);
  if(!cur.length){box.hidden=true;return}
  var h=cur.map(function(x){
   var dt=new Date(y+((x.m<m)?1:0),x.m-1,x.d),n=Math.round((dt-t0)/864e5),fl='';
@@ -396,9 +395,12 @@ function paint(){
  if(!F||!F.length){box.hidden=true;return}
  var l=document.documentElement.lang;if(!T[l])l='ca';var t=T[l];
  var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),t0=new Date(y,m-1,d);
- var cur=F.filter(function(x){return x.m===m&&(!x.d||(x.d2||x.d)>=d)}),lab=t[0];
- for(var k=1;!cur.length&&k<=12;k++){var m2=(m+k-1)%12+1;cur=F.filter(function(x){return x.m===m2});lab=t[1]}
- cur.sort(function(a,b){return (a.d||0)-(b.d||0)});
+ var lab=t[1],mf=new Date(y,m-1,d+30).getMonth()+1,cur=F.filter(function(x){
+  if(!x.d)return x.m===m||x.m===mf;
+  var dt=new Date(y,x.m-1,x.d),de=new Date(y,x.m-1,x.d2||x.d);
+  if(de<t0){dt=new Date(y+1,x.m-1,x.d);de=dt}
+  x.n=Math.max(0,Math.round((dt-t0)/864e5));return x.n<=30});
+ cur.sort(function(a,b){return (a.n===undefined?99:a.n)-(b.n===undefined?99:b.n)});
  if(!cur.length){box.hidden=true;return}
  var h=cur.map(function(x){
   var fl='',w;
