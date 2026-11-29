@@ -1,0 +1,237 @@
+{
+ "pais": {
+  "Bélgica": {
+   "ca": "Bèlgica",
+   "es": "Bélgica",
+   "en": "Belgium",
+   "fr": "Belgique",
+   "pt": "Bélgica"
+  },
+  "Bèlgica": {
+   "ca": "Bèlgica",
+   "es": "Bélgica",
+   "en": "Belgium",
+   "fr": "Belgique",
+   "pt": "Bélgica"
+  },
+  "Brasil": {
+   "ca": "Brasil",
+   "es": "Brasil",
+   "en": "Brazil",
+   "fr": "Brésil",
+   "pt": "Brasil"
+  },
+  "Cambodja": {
+   "ca": "Cambodja",
+   "es": "Camboya",
+   "en": "Cambodia",
+   "fr": "Cambodge",
+   "pt": "Camboja"
+  },
+  "Camboya": {
+   "ca": "Cambodja",
+   "es": "Camboya",
+   "en": "Cambodia",
+   "fr": "Cambodge",
+   "pt": "Camboja"
+  },
+  "España": {
+   "ca": "Espanya",
+   "es": "España",
+   "en": "Spain",
+   "fr": "Espagne",
+   "pt": "Espanha"
+  },
+  "Espanya": {
+   "ca": "Espanya",
+   "es": "España",
+   "en": "Spain",
+   "fr": "Espagne",
+   "pt": "Espanha"
+  },
+  "Estados Unidos": {
+   "ca": "Estats Units",
+   "es": "Estados Unidos",
+   "en": "United States",
+   "fr": "États-Unis",
+   "pt": "Estados Unidos"
+  },
+  "Estats Units": {
+   "ca": "Estats Units",
+   "es": "Estados Unidos",
+   "en": "United States",
+   "fr": "États-Unis",
+   "pt": "Estados Unidos"
+  },
+  "Filipinas": {
+   "ca": "Filipines",
+   "es": "Filipinas",
+   "en": "Philippines",
+   "fr": "Philippines",
+   "pt": "Filipinas"
+  },
+  "Filipines": {
+   "ca": "Filipines",
+   "es": "Filipinas",
+   "en": "Philippines",
+   "fr": "Philippines",
+   "pt": "Filipinas"
+  },
+  "Taiwán": {
+   "ca": "Taiwan",
+   "es": "Taiwán",
+   "en": "Taiwan",
+   "fr": "Taïwan",
+   "pt": "Taiwan"
+  },
+  "Taiwan": {
+   "ca": "Taiwan",
+   "es": "Taiwán",
+   "en": "Taiwan",
+   "fr": "Taïwan",
+   "pt": "Taiwan"
+  },
+  "México": {
+   "ca": "Mèxic",
+   "es": "México",
+   "en": "Mexico",
+   "fr": "Mexique",
+   "pt": "México"
+  },
+  "Mèxic": {
+   "ca": "Mèxic",
+   "es": "México",
+   "en": "Mexico",
+   "fr": "Mexique",
+   "pt": "México"
+  },
+  "Francia": {
+   "ca": "França",
+   "es": "Francia",
+   "en": "France",
+   "fr": "France",
+   "pt": "França"
+  },
+  "França": {
+   "ca": "França",
+   "es": "Francia",
+   "en": "France",
+   "fr": "France",
+   "pt": "França"
+  },
+  "Indonesia": {
+   "ca": "Indonèsia",
+   "es": "Indonesia",
+   "en": "Indonesia",
+   "fr": "Indonésie",
+   "pt": "Indonésia"
+  },
+  "Indonèsia": {
+   "ca": "Indonèsia",
+   "es": "Indonesia",
+   "en": "Indonesia",
+   "fr": "Indonésie",
+   "pt": "Indonésia"
+  },
+  "Italia": {
+   "ca": "Itàlia",
+   "es": "Italia",
+   "en": "Italy",
+   "fr": "Italie",
+   "pt": "Itália"
+  },
+  "Itàlia": {
+   "ca": "Itàlia",
+   "es": "Italia",
+   "en": "Italy",
+   "fr": "Italie",
+   "pt": "Itália"
+  },
+  "Alemania": {
+   "ca": "Alemanya",
+   "es": "Alemania",
+   "en": "Germany",
+   "fr": "Allemagne",
+   "pt": "Alemanha"
+  },
+  "Países Bajos": {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "fr": "Pays-Bas",
+   "pt": "Países Baixos"
+  },
+  "Costa Rica": {
+   "ca": "Costa Rica",
+   "es": "Costa Rica",
+   "en": "Costa Rica",
+   "fr": "Costa Rica",
+   "pt": "Costa Rica"
+  },
+  "Perú": {
+   "ca": "Perú",
+   "es": "Perú",
+   "en": "Peru",
+   "fr": "Pérou",
+   "pt": "Peru"
+  },
+  "Colombia": {
+   "ca": "Colòmbia",
+   "es": "Colombia",
+   "en": "Colombia",
+   "fr": "Colombie",
+   "pt": "Colômbia"
+  },
+  "Portugal": {
+   "ca": "Portugal",
+   "es": "Portugal",
+   "en": "Portugal",
+   "fr": "Portugal",
+   "pt": "Portugal"
+  },
+  "Reino Unido": {
+   "ca": "Regne Unit",
+   "es": "Reino Unido",
+   "en": "United Kingdom",
+   "fr": "Royaume-Uni",
+   "pt": "Reino Unido"
+  }
+ },
+ "rol": {
+  "Video dels gegants del Donkmeer": {
+   "ca": "Vídeo dels gegants del Donkmeer",
+   "es": "Vídeo de los gigantes del Donkmeer",
+   "en": "Video of the giants of Donkmeer",
+   "fr": "Vidéo des géants du Donkmeer",
+   "pt": "Vídeo dos gigantes do Donkmeer"
+  },
+  "Obres i contactes d’Olinda": {
+   "ca": "Obres i contactes d’Olinda",
+   "es": "Obras y contactos de Olinda",
+   "en": "Works and contacts in Olinda",
+   "fr": "Œuvres et contacts d’Olinda",
+   "pt": "Obras e contatos de Olinda"
+  },
+  "Fotos d’arxiu de colles i festes (2005-2015)": {
+   "ca": "Fotos d’arxiu de colles i festes (2005-2015)",
+   "es": "Fotos de archivo de colles y fiestas (2005-2015)",
+   "en": "Archive photos of giant-carrying groups and festivals (2005-2015)",
+   "fr": "Photos d’archives de groupes et de fêtes (2005-2015)",
+   "pt": "Fotos de arquivo de grupos e festas (2005-2015)"
+  },
+  "Fotos i dades de la companyia": {
+   "ca": "Fotos i dades de la companyia",
+   "es": "Fotos y datos de la compañía",
+   "en": "Photos and data of the company",
+   "fr": "Photos et données de la compagnie",
+   "pt": "Fotos e dados da companhia"
+  },
+  "Atelier de gegants del Nord de França": {
+   "ca": "Atelier de gegants del Nord de França",
+   "es": "Taller de gigantes del norte de Francia",
+   "en": "Giants workshop in northern France",
+   "fr": "Atelier de géants du nord de la France",
+   "pt": "Oficina de gigantes do norte da França"
+  }
+ }
+}
