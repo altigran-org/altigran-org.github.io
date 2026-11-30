@@ -273,11 +273,13 @@ var L=['ca','es','en','fr','pt'];
 function pick(){
   var q=new URLSearchParams(location.search).get('lang');
   if(q&&L.indexOf(q)>-1)return q;
+  try{var m=localStorage.getItem('altigran-lang');if(m&&L.indexOf(m)>-1)return m}catch(_){}
   return 'en';
 }
 function show(l){
   L.forEach(function(x){document.getElementById('s-'+x).hidden=(x!==l)});
   document.documentElement.lang=l;
+  try{localStorage.setItem('altigran-lang',l)}catch(_){}
   document.querySelectorAll('#s-'+l+' img').forEach(function(im){im.loading='eager'});
   document.title=META[l].t;
   var d=document.querySelector('meta[name=description]');if(d)d.content=META[l].d;
