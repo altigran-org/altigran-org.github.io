@@ -91,5 +91,5 @@ $('f').addEventListener('submit',function(e){e.preventDefault();var r=$('res');r
  if(W3KEY){var sb=$('sub')||document.querySelector('#f button[type=submit]');if(sb)sb.disabled=true;fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'['+L.toUpperCase()+'] Altigran Participa \u00b7 '+d.colla+' ('+d.poblacio+')',from_name:'Altigran Participa',name:d.contacte,email:d.email,message:b,botcheck:''})}).then(function(x){return x.json()}).then(function(j){if(sb)sb.disabled=false;if(j&&j.success){r.classList.remove('bad');r.textContent=t.sent;r.hidden=false;f.reset()}else{mailFallback()}}).catch(function(){if(sb)sb.disabled=false;mailFallback()})}else{mailFallback()}
 });
 })();</script>
-</body>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
