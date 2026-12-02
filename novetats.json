@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "d": "2026-12-02",
+   "s": "i",
+   "t": {
+    "ca": "Vols la teva pròpia pàgina a Altigran? És gratuïta, amb el teu logo (o te'l fem nosaltres), el teu vincle, els mateixos idiomes i una adreça de correu pròpia nom@altigran.org que reenvia a la teva bústia. Mira'n un exemple a altigran.org/jaume i escriu-nos a info@altigran.org.",
+    "es": "¿Quieres tu propia página en Altigran? Es gratuita, con tu logo (o te lo hacemos nosotros), tu enlace, los mismos idiomas y una dirección de correo propia nombre@altigran.org que reenvía a tu buzón. Mira un ejemplo en altigran.org/jaume y escríbenos a info@altigran.org.",
+    "en": "Would you like your own page on Altigran? It is free, with your logo (or we make one for you), your link, the same languages and an email address of your own, name@altigran.org, that forwards to your mailbox. See an example at altigran.org/jaume and write to us at info@altigran.org.",
+    "fr": "Vous voulez votre propre page sur Altigran ? Elle est gratuite, avec votre logo (ou nous le créons pour vous), votre lien, les mêmes langues et une adresse e-mail à vous, nom@altigran.org, qui renvoie vers votre boîte. Voyez un exemple sur altigran.org/jaume et écrivez-nous à info@altigran.org.",
+    "pt": "Quer a sua própria página na Altigran? É gratuita, com o seu logo (ou fazemo-lo nós), a sua ligação, os mesmos idiomas e um endereço de correio próprio, nome@altigran.org, que reencaminha para a sua caixa. Veja um exemplo em altigran.org/jaume e escreva-nos para info@altigran.org."
+   }
+  },
+  {
    "d": "2026-11-26",
    "s": "i",
    "t": {
