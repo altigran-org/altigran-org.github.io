@@ -439,7 +439,7 @@ it.forEach(function(x){var age=(now-Date.parse(x.d+'T00:00:00'))/864e5;if(age<=D
 document.querySelectorAll('.tabs button').forEach(function(b){var o=b.querySelector('.pt');if(on[b.dataset.t]){if(!o){o=document.createElement('i');o.className='pt';o.setAttribute('aria-hidden','true');b.appendChild(o)}}else if(o)o.remove()});
 document.querySelectorAll('[data-novetats]').forEach(function(box){var l=lg(box);box.textContent='';var ul=document.createElement('ul');ul.className='nvl';
 it.forEach(function(x){var t=(x.t&&(x.t[l]||x.t.ca))||'';if(!t)return;var li=document.createElement('li');var d=document.createElement('span');d.className='dt';var q=x.d.split('-');d.textContent=q[2]+'/'+q[1]+'/'+q[0];li.appendChild(d);
-if(x.u&&/^https?:/.test(x.u)){var a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener';a.textContent=t;li.appendChild(a)}else li.appendChild(document.createTextNode(t));ul.appendChild(li)});box.appendChild(ul)}) }).catch(function(){})}
+if(x.u&&/^https?:/.test(x.u)){var a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener';a.textContent=t;li.appendChild(a)}else{t.split(/(altigran\.org\/jaume|info@altigran\.org)/).forEach(function(p){if(p==='altigran.org/jaume'||p==='info@altigran.org'){var a=document.createElement('a');a.href=(p==='info@altigran.org')?'mailto:'+p:'https://'+p;if(p!=='info@altigran.org'){a.target='_blank';a.rel='noopener'}a.textContent=p;li.appendChild(a)}else if(p)li.appendChild(document.createTextNode(p))})}ul.appendChild(li)});box.appendChild(ul)}) }).catch(function(){})}
 load();setInterval(load,600000);
 })();
 </script>
