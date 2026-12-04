@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Tristan Sadones</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; --terra:#C4694A; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  .esborrany { background:#8a1c1c; color:#fff; text-align:center; padding:8px 12px; font-size:15px; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .logo-colab { width:140px; height:105px; background:#1E1E1E; display:flex; align-items:center; justify-content:center; border-radius:6px; overflow:hidden; }
+  .logo-colab img { max-width:100%; max-height:100%; }
+  .titol { flex:1; min-width:200px; }
+  .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .titol a { font-size:15px; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; }
+  h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .banner { width:100%; border-radius:6px; margin:10px 0 0; display:block; }
+  .galeria { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:14px; align-items:start; }
+  .galeria figure { margin:0; background:#fff; border:1px solid #d6e0ee; border-radius:6px; padding:8px; }
+  .galeria img { width:100%; height:auto; display:block; border-radius:3px; }
+  .galeria figcaption { font-size:14px; padding:8px 2px 2px; }
+  .galeria figcaption b { font-family:Georgia,serif; font-size:16px; display:block; }
+  ul { padding-left:22px; }
+  a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  .pendent { background:#fff4d6; border:1px dashed #c9a227; padding:2px 6px; border-radius:4px; font-size:15px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+</style>
+</head>
+<body>
+<div class="esborrany" data-t="esb"></div>
+<header><div class="cap">
+  <div class="logo-colab"><img src="logo.png" alt="Tristan Sadones · Gegants"></div>
+  <div class="titol"><b>Tristan Sadones</b><a href="mailto:tristan@altigran.org">tristan@altigran.org</a></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1>Tristan Sadones</h1>
+  <p class="rol" data-t="rol"></p>
+  <img class="banner" src="fotos/univers-des-geants.jpg" alt="Univers des Géants">
+  <h2 data-t="h_qui"></h2><p data-t="p_qui"></p>
+  <h2 data-t="h_fotos"></h2><p data-t="p_fotos"></p>
+  <div class="galeria">
+    <figure><img src="fotos/ath-socioc.jpg" alt="Ath · Socioc"><figcaption><b>Socioc</b><span data-t="c_ath"></span></figcaption></figure>
+    <figure><img src="fotos/brussel-jef-du-tram.jpg" alt="Bruxelles · Jef du Tram"><figcaption><b>Jef du Tram</b><span data-t="c_bru"></span></figcaption></figure>
+    <figure><img src="fotos/mechelen-reus-reuzin.jpg" alt="Mechelen · Reus en Reuzin"><figcaption><b>Reus en Reuzin</b><span data-t="c_mec"></span></figcaption></figure>
+    <figure><img src="fotos/chievres-robert-corbeel.jpg" alt="Chièvres · Robert Corbeel"><figcaption><b>Robert Corbeel</b><span data-t="c_chi"></span></figcaption></figure>
+    <figure><img src="fotos/lochristi-reinaert-hermeline.jpg" alt="Lochristi · Reinaert en Hermeline"><figcaption><b>Reinaert en Hermeline</b><span data-t="c_loc"></span></figcaption></figure>
+    <figure><img src="fotos/castellbisbal-vicenta-manel.jpg" alt="Castellbisbal · Vicenta i Manel"><figcaption><b>Vicenta i Manel</b><span data-t="c_cas"></span></figcaption></figure>
+  </div>
+  <p><small data-t="credit"></small></p>
+  <h2 data-t="h_on"></h2>
+  <ul>
+    <li><span data-t="web"></span>: <span class="pendent" data-t="pend_web"></span></li>
+    <li><span data-t="correu"></span>: <strong>tristan@altigran.org</strong><br><small data-t="correu_nota"></small></li>
+  </ul>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Tristan%20Sadones" data-t="b_mill"></a>
+  <h2 data-t="h_col"></h2><p data-t="p_col"></p>
+  <a class="boto" href="https://altigran.org" data-t="visita"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)</footer>
+</main>
+<script>
+var T={
+fr:{esb:"BROUILLON PRIVÉ — adresse provisoire (la page définitive sera altigran.org/tristan). En attente de l'accord de Tristan Sadones. Ne pas diffuser.",
+ rol:"Photographe, chercheur et passionné · Belgique",
+ h_qui:"Qui est Tristan",p_qui:"Tristan Sadones est photographe, chercheur et passionné de géants. Il photographie les géants de processions de Belgique avec un soin remarquable et partage son travail avec Altigran. Nous sommes très heureux de pouvoir compter sur lui, sur ses photos et sur son regard de chercheur.",
+ h_fotos:"Ses photos dans Altigran",p_fotos:"Quelques-unes des photos de Tristan que vous retrouvez dans les fiches d'Altigran, publiées avec son autorisation.",
+ c_ath:"Ath, Belgique",c_bru:"Bruxelles, Belgique",c_mec:"Malines (Mechelen), Belgique",c_chi:"Chièvres, Belgique",c_loc:"Lochristi, Belgique",c_cas:"Castellbisbal, Catalogne",
+ credit:"Chaque photo porte le nom de son auteur : Foto Tristan Sadones · Altigran. Merci de les respecter.",
+ h_on:"Où le trouver",web:"Sa page (La Gegantera)",pend_web:"[lien à confirmer avec Tristan]",correu:"Courriel",correu_nota:"Adresse propre @altigran.org : elle transmet simplement les messages à sa boîte habituelle.",
+ h_mill:"Proposez des améliorations",p_mill:"Cette page est la vôtre, Tristan : si vous voulez la modifier, ajouter des rubriques, des photos, des vidéos, un autre logo ou une autre présentation, dites-le-nous et nous le ferons. Tout est gratuit, sans condition ni cotisation. Vos avis et suggestions sont précieux pour faire avancer Altigran.",b_mill:"Proposer une amélioration",
+ h_col:"Collaborer avec Altigran",p_col:"Altigran est une archive ouverte des géants du monde. Si vous avez des photos, des documents ou des histoires à partager, vous êtes les bienvenus.",visita:"Visiter Altigran"},
+ca:{esb:"ESBORRANY PRIVAT — adreça provisional (la pàgina definitiva serà altigran.org/tristan). Pendent de l'acord d'en Tristan Sadones. No difondre.",
+ rol:"Fotògraf, investigador i aficionat · Bèlgica",
+ h_qui:"Qui és en Tristan",p_qui:"En Tristan Sadones és fotògraf, investigador i aficionat als gegants. Fotografia amb molta cura els gegants processionals de Bèlgica i comparteix la seva feina amb Altigran. Estem molt contents de comptar amb ell, amb les seves fotos i amb la seva mirada d'investigador.",
+ h_fotos:"Les seves fotos a Altigran",p_fotos:"Algunes de les fotos d'en Tristan que trobareu a les fitxes d'Altigran, publicades amb el seu permís.",
+ c_ath:"Ath, Bèlgica",c_bru:"Brussel·les, Bèlgica",c_mec:"Malines (Mechelen), Bèlgica",c_chi:"Chièvres, Bèlgica",c_loc:"Lochristi, Bèlgica",c_cas:"Castellbisbal, Catalunya",
+ credit:"Cada foto porta el nom del seu autor: Foto Tristan Sadones · Altigran. Gràcies per respectar-ho.",
+ h_on:"On trobar-lo",web:"La seva pàgina (La Gegantera)",pend_web:"[enllaç pendent de confirmar amb en Tristan]",correu:"Correu",correu_nota:"Adreça pròpia @altigran.org: només reenvia els missatges a la seva bústia habitual.",
+ h_mill:"Proposa millores",p_mill:"Aquesta pàgina és teva, Tristan: si vols canviar-la, afegir-hi seccions, fotos, vídeos, un altre logo o una altra presentació, ens ho dius i ho fem. Tot és gratuït, sense condicions ni quotes. Les teves opinions i suggeriments són molt valuosos per avançar amb Altigran.",b_mill:"Proposa una millora",
+ h_col:"Col·labora amb Altigran",p_col:"Altigran és un arxiu obert dels gegants del món. Si teniu fotos, documents o històries per compartir, sereu benvinguts.",visita:"Visita Altigran"},
+es:{esb:"BORRADOR PRIVADO — dirección provisional (la página definitiva será altigran.org/tristan). Pendiente del acuerdo de Tristan Sadones. No difundir.",
+ rol:"Fotógrafo, investigador y aficionado · Bélgica",
+ h_qui:"Quién es Tristan",p_qui:"Tristan Sadones es fotógrafo, investigador y aficionado a los gigantes. Fotografía con mucho cuidado los gigantes procesionales de Bélgica y comparte su trabajo con Altigran. Estamos muy contentos de contar con él, con sus fotos y con su mirada de investigador.",
+ h_fotos:"Sus fotos en Altigran",p_fotos:"Algunas de las fotos de Tristan que encontraréis en las fichas de Altigran, publicadas con su permiso.",
+ c_ath:"Ath, Bélgica",c_bru:"Bruselas, Bélgica",c_mec:"Malinas (Mechelen), Bélgica",c_chi:"Chièvres, Bélgica",c_loc:"Lochristi, Bélgica",c_cas:"Castellbisbal, Cataluña",
+ credit:"Cada foto lleva el nombre de su autor: Foto Tristan Sadones · Altigran. Gracias por respetarlo.",
+ h_on:"Dónde encontrarlo",web:"Su página (La Gegantera)",pend_web:"[enlace pendiente de confirmar con Tristan]",correu:"Correo",correu_nota:"Dirección propia @altigran.org: solo reenvía los mensajes a su buzón habitual.",
+ h_mill:"Propón mejoras",p_mill:"Esta página es tuya, Tristan: si quieres cambiarla, añadir secciones, fotos, vídeos, otro logo u otra presentación, dínoslo y lo hacemos. Todo es gratuito, sin condiciones ni cuotas. Tus opiniones y sugerencias son muy valiosas para avanzar con Altigran.",b_mill:"Propón una mejora",
+ h_col:"Colabora con Altigran",p_col:"Altigran es un archivo abierto de los gigantes del mundo. Si tenéis fotos, documentos o historias que compartir, seréis bienvenidos.",visita:"Visita Altigran"},
+en:{esb:"PRIVATE DRAFT — provisional address (the final page will be altigran.org/tristan). Awaiting Tristan Sadones's approval. Do not share.",
+ rol:"Photographer, researcher and enthusiast · Belgium",
+ h_qui:"Who is Tristan",p_qui:"Tristan Sadones is a photographer, researcher and enthusiast of giants. He photographs Belgium's processional giants with great care and shares his work with Altigran. We are delighted to count on him, on his photos and on his researcher's eye.",
+ h_fotos:"His photos in Altigran",p_fotos:"Some of Tristan's photos that you will find in Altigran's records, published with his permission.",
+ c_ath:"Ath, Belgium",c_bru:"Brussels, Belgium",c_mec:"Mechelen, Belgium",c_chi:"Chièvres, Belgium",c_loc:"Lochristi, Belgium",c_cas:"Castellbisbal, Catalonia",
+ credit:"Every photo carries its author's name: Foto Tristan Sadones · Altigran. Thank you for respecting it.",
+ h_on:"Where to find him",web:"His page (La Gegantera)",pend_web:"[link to be confirmed with Tristan]",correu:"Email",correu_nota:"His own @altigran.org address: it simply forwards messages to his usual mailbox.",
+ h_mill:"Suggest improvements",p_mill:"This page is yours, Tristan: if you want to change it or add sections, photos, videos, another logo or a different layout, tell us and we will do it. Everything is free, with no conditions or fees. Your opinions and suggestions are very valuable for moving Altigran forward.",b_mill:"Suggest an improvement",
+ h_col:"Work with Altigran",p_col:"Altigran is an open archive of the giants of the world. If you have photos, documents or stories to share, you are welcome.",visita:"Visit Altigran"},
+pt:{esb:"RASCUNHO PRIVADO — endereço provisório (a página definitiva será altigran.org/tristan). A aguardar o acordo de Tristan Sadones. Não divulgar.",
+ rol:"Fotógrafo, investigador e aficionado · Bélgica",
+ h_qui:"Quem é o Tristan",p_qui:"Tristan Sadones é fotógrafo, investigador e aficionado de gigantes. Fotografa com muito cuidado os gigantes processionais da Bélgica e partilha o seu trabalho com o Altigran. Estamos muito contentes por contar com ele, com as suas fotos e com o seu olhar de investigador.",
+ h_fotos:"As suas fotos no Altigran",p_fotos:"Algumas das fotos do Tristan que encontrará nas fichas do Altigran, publicadas com a sua autorização.",
+ c_ath:"Ath, Bélgica",c_bru:"Bruxelas, Bélgica",c_mec:"Malines (Mechelen), Bélgica",c_chi:"Chièvres, Bélgica",c_loc:"Lochristi, Bélgica",c_cas:"Castellbisbal, Catalunha",
+ credit:"Cada foto leva o nome do seu autor: Foto Tristan Sadones · Altigran. Obrigado por o respeitar.",
+ h_on:"Onde encontrá-lo",web:"A sua página (La Gegantera)",pend_web:"[ligação a confirmar com o Tristan]",correu:"Correio",correu_nota:"Endereço próprio @altigran.org: apenas reencaminha as mensagens para a sua caixa habitual.",
+ h_mill:"Proponha melhorias",p_mill:"Esta página é tua, Tristan: se quiseres alterá-la, acrescentar secções, fotos, vídeos, outro logótipo ou outra apresentação, diz-nos e fazemo-lo. Tudo é gratuito, sem condições nem quotas. As tuas opiniões e sugestões são muito valiosas para fazer avançar o Altigran.",b_mill:"Propor uma melhoria",
+ h_col:"Colabore com o Altigran",p_col:"O Altigran é um arquivo aberto dos gigantes do mundo. Se tiver fotos, documentos ou histórias para partilhar, será bem-vindo.",visita:"Visitar o Altigran"}
+};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});}
+var d=document.getElementById('idiomes');
+['fr','ca','es','en','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+var PROPI='fr';
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
+ try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}
+ var n=(navigator.language||'').slice(0,2);if(T[n])return n;return PROPI;}
+var _p=posa;posa=function(l){_p(l);try{localStorage.setItem('altigran-lang',l)}catch(_){}};
+posa(tria());
+</script>
+</body>
+</html>
