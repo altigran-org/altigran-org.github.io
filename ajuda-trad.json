@@ -195,6 +195,27 @@
    "en": "United Kingdom",
    "fr": "Royaume-Uni",
    "pt": "Reino Unido"
+  },
+  "Holanda": {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "fr": "Pays-Bas",
+   "pt": "Países Baixos"
+  },
+  "Països Baixos": {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "fr": "Pays-Bas",
+   "pt": "Países Baixos"
+  },
+  "Nicaragua": {
+   "ca": "Nicaragua",
+   "es": "Nicaragua",
+   "en": "Nicaragua",
+   "fr": "Nicaragua",
+   "pt": "Nicarágua"
   }
  },
  "rol": {
@@ -232,6 +253,83 @@
    "en": "Giants workshop in northern France",
    "fr": "Atelier de géants du nord de la France",
    "pt": "Oficina de gigantes do norte da França"
+  },
+  "Colla de la ciutat · Fotos de Jordi Preñanosa": {
+   "ca": "Colla de la ciutat · Fotos de Jordi Preñanosa",
+   "es": "Comparsa de la ciudad · Fotos de Jordi Preñanosa",
+   "en": "Giant group of the city · Photos by Jordi Preñanosa",
+   "fr": "Groupe de la ville · Photos de Jordi Preñanosa",
+   "pt": "Grupo da cidade · Fotos de Jordi Preñanosa"
+  },
+  "Colla gegantera · Fotos de Susanna Baqué": {
+   "ca": "Colla gegantera · Fotos de Susanna Baqué",
+   "es": "Comparsa gigantera · Fotos de Susanna Baqué",
+   "en": "Giant group · Photos by Susanna Baqué",
+   "fr": "Groupe de géants · Photos de Susanna Baqué",
+   "pt": "Grupo de gigantes · Fotos de Susanna Baqué"
+  },
+  "Constructor de gegants i capgrossos": {
+   "ca": "Constructor de gegants i capgrossos",
+   "es": "Constructor de gigantes y cabezudos",
+   "en": "Maker of giants and bigheads",
+   "fr": "Constructeur de géants et de grosses têtes",
+   "pt": "Construtor de gigantes e cabeçudos"
+  },
+  "Fotògraf, investigador i aficionat": {
+   "ca": "Fotògraf, investigador i aficionat",
+   "es": "Fotógrafo, investigador y aficionado",
+   "en": "Photographer, researcher and enthusiast",
+   "fr": "Photographe, chercheur et passionné",
+   "pt": "Fotógrafo, investigador e entusiasta"
+  },
+  "Gigantonas i enanos cabezones de León": {
+   "ca": "Gigantonas i enanos cabezones de León",
+   "es": "Gigantonas y enanos cabezones de León",
+   "en": "Gigantonas and enanos cabezones of León",
+   "fr": "Gigantonas et enanos cabezones de León",
+   "pt": "Gigantonas e enanos cabezones de León"
+  },
+  "Historiador i geganter": {
+   "ca": "Historiador i geganter",
+   "es": "Historiador y gigantero",
+   "en": "Historian and giant-bearer",
+   "fr": "Historien et porteur de géants",
+   "pt": "Historiador e gigantero"
+  },
+  "Mascarada Los Chapetones, Barva de Heredia": {
+   "ca": "Mascarada Los Chapetones, Barva de Heredia",
+   "es": "Mascarada Los Chapetones, Barva de Heredia",
+   "en": "Los Chapetones masquerade, Barva de Heredia",
+   "fr": "Mascarade Los Chapetones, Barva de Heredia",
+   "pt": "Mascarada Los Chapetones, Barva de Heredia"
+  },
+  "Mascarero · Fotos de mascarades de Costa Rica": {
+   "ca": "Mascarero · Fotos de mascarades de Costa Rica",
+   "es": "Mascarero · Fotos de mascaradas de Costa Rica",
+   "en": "Mask-maker · Photos of Costa Rican masquerades",
+   "fr": "Mascarero · Photos de mascarades du Costa Rica",
+   "pt": "Mascarero · Fotos de mascaradas da Costa Rica"
+  },
+  "Mojigangues i taller · Casa de las Mojigangas (San Miguel de Allende)": {
+   "ca": "Mojigangues i taller · Casa de las Mojigangas (San Miguel de Allende)",
+   "es": "Mojigangas y taller · Casa de las Mojigangas (San Miguel de Allende)",
+   "en": "Mojigangas and workshop · Casa de las Mojigangas (San Miguel de Allende)",
+   "fr": "Mojigangas et atelier · Casa de las Mojigangas (San Miguel de Allende)",
+   "pt": "Mojigangas e oficina · Casa de las Mojigangas (San Miguel de Allende)"
+  },
+  "Músic": {
+   "ca": "Músic",
+   "es": "Músico",
+   "en": "Musician",
+   "fr": "Musicien",
+   "pt": "Músico"
+  },
+  "Referent · Fotos de mascarades de Costa Rica (2007)": {
+   "ca": "Referent · Fotos de mascarades de Costa Rica (2007)",
+   "es": "Referente · Fotos de mascaradas de Costa Rica (2007)",
+   "en": "Contact person · Photos of Costa Rican masquerades (2007)",
+   "fr": "Référent · Photos de mascarades du Costa Rica (2007)",
+   "pt": "Referência · Fotos de mascaradas da Costa Rica (2007)"
   }
  }
 }
