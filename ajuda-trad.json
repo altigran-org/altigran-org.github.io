@@ -1,0 +1,335 @@
+{
+ "pais": {
+  "Bélgica": {
+   "ca": "Bèlgica",
+   "es": "Bélgica",
+   "en": "Belgium",
+   "fr": "Belgique",
+   "pt": "Bélgica"
+  },
+  "Bèlgica": {
+   "ca": "Bèlgica",
+   "es": "Bélgica",
+   "en": "Belgium",
+   "fr": "Belgique",
+   "pt": "Bélgica"
+  },
+  "Brasil": {
+   "ca": "Brasil",
+   "es": "Brasil",
+   "en": "Brazil",
+   "fr": "Brésil",
+   "pt": "Brasil"
+  },
+  "Cambodja": {
+   "ca": "Cambodja",
+   "es": "Camboya",
+   "en": "Cambodia",
+   "fr": "Cambodge",
+   "pt": "Camboja"
+  },
+  "Camboya": {
+   "ca": "Cambodja",
+   "es": "Camboya",
+   "en": "Cambodia",
+   "fr": "Cambodge",
+   "pt": "Camboja"
+  },
+  "España": {
+   "ca": "Espanya",
+   "es": "España",
+   "en": "Spain",
+   "fr": "Espagne",
+   "pt": "Espanha"
+  },
+  "Espanya": {
+   "ca": "Espanya",
+   "es": "España",
+   "en": "Spain",
+   "fr": "Espagne",
+   "pt": "Espanha"
+  },
+  "Estados Unidos": {
+   "ca": "Estats Units",
+   "es": "Estados Unidos",
+   "en": "United States",
+   "fr": "États-Unis",
+   "pt": "Estados Unidos"
+  },
+  "Estats Units": {
+   "ca": "Estats Units",
+   "es": "Estados Unidos",
+   "en": "United States",
+   "fr": "États-Unis",
+   "pt": "Estados Unidos"
+  },
+  "Filipinas": {
+   "ca": "Filipines",
+   "es": "Filipinas",
+   "en": "Philippines",
+   "fr": "Philippines",
+   "pt": "Filipinas"
+  },
+  "Filipines": {
+   "ca": "Filipines",
+   "es": "Filipinas",
+   "en": "Philippines",
+   "fr": "Philippines",
+   "pt": "Filipinas"
+  },
+  "Taiwán": {
+   "ca": "Taiwan",
+   "es": "Taiwán",
+   "en": "Taiwan",
+   "fr": "Taïwan",
+   "pt": "Taiwan"
+  },
+  "Taiwan": {
+   "ca": "Taiwan",
+   "es": "Taiwán",
+   "en": "Taiwan",
+   "fr": "Taïwan",
+   "pt": "Taiwan"
+  },
+  "México": {
+   "ca": "Mèxic",
+   "es": "México",
+   "en": "Mexico",
+   "fr": "Mexique",
+   "pt": "México"
+  },
+  "Mèxic": {
+   "ca": "Mèxic",
+   "es": "México",
+   "en": "Mexico",
+   "fr": "Mexique",
+   "pt": "México"
+  },
+  "Francia": {
+   "ca": "França",
+   "es": "Francia",
+   "en": "France",
+   "fr": "France",
+   "pt": "França"
+  },
+  "França": {
+   "ca": "França",
+   "es": "Francia",
+   "en": "France",
+   "fr": "France",
+   "pt": "França"
+  },
+  "Indonesia": {
+   "ca": "Indonèsia",
+   "es": "Indonesia",
+   "en": "Indonesia",
+   "fr": "Indonésie",
+   "pt": "Indonésia"
+  },
+  "Indonèsia": {
+   "ca": "Indonèsia",
+   "es": "Indonesia",
+   "en": "Indonesia",
+   "fr": "Indonésie",
+   "pt": "Indonésia"
+  },
+  "Italia": {
+   "ca": "Itàlia",
+   "es": "Italia",
+   "en": "Italy",
+   "fr": "Italie",
+   "pt": "Itália"
+  },
+  "Itàlia": {
+   "ca": "Itàlia",
+   "es": "Italia",
+   "en": "Italy",
+   "fr": "Italie",
+   "pt": "Itália"
+  },
+  "Alemania": {
+   "ca": "Alemanya",
+   "es": "Alemania",
+   "en": "Germany",
+   "fr": "Allemagne",
+   "pt": "Alemanha"
+  },
+  "Países Bajos": {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "fr": "Pays-Bas",
+   "pt": "Países Baixos"
+  },
+  "Costa Rica": {
+   "ca": "Costa Rica",
+   "es": "Costa Rica",
+   "en": "Costa Rica",
+   "fr": "Costa Rica",
+   "pt": "Costa Rica"
+  },
+  "Perú": {
+   "ca": "Perú",
+   "es": "Perú",
+   "en": "Peru",
+   "fr": "Pérou",
+   "pt": "Peru"
+  },
+  "Colombia": {
+   "ca": "Colòmbia",
+   "es": "Colombia",
+   "en": "Colombia",
+   "fr": "Colombie",
+   "pt": "Colômbia"
+  },
+  "Portugal": {
+   "ca": "Portugal",
+   "es": "Portugal",
+   "en": "Portugal",
+   "fr": "Portugal",
+   "pt": "Portugal"
+  },
+  "Reino Unido": {
+   "ca": "Regne Unit",
+   "es": "Reino Unido",
+   "en": "United Kingdom",
+   "fr": "Royaume-Uni",
+   "pt": "Reino Unido"
+  },
+  "Holanda": {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "fr": "Pays-Bas",
+   "pt": "Países Baixos"
+  },
+  "Països Baixos": {
+   "ca": "Països Baixos",
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "fr": "Pays-Bas",
+   "pt": "Países Baixos"
+  },
+  "Nicaragua": {
+   "ca": "Nicaragua",
+   "es": "Nicaragua",
+   "en": "Nicaragua",
+   "fr": "Nicaragua",
+   "pt": "Nicarágua"
+  }
+ },
+ "rol": {
+  "Video dels gegants del Donkmeer": {
+   "ca": "Vídeo dels gegants del Donkmeer",
+   "es": "Vídeo de los gigantes del Donkmeer",
+   "en": "Video of the giants of Donkmeer",
+   "fr": "Vidéo des géants du Donkmeer",
+   "pt": "Vídeo dos gigantes do Donkmeer"
+  },
+  "Obres i contactes d’Olinda": {
+   "ca": "Obres i contactes d’Olinda",
+   "es": "Obras y contactos de Olinda",
+   "en": "Works and contacts in Olinda",
+   "fr": "Œuvres et contacts d’Olinda",
+   "pt": "Obras e contatos de Olinda"
+  },
+  "Fotos d’arxiu de colles i festes (2005-2015)": {
+   "ca": "Fotos d’arxiu de colles i festes (2005-2015)",
+   "es": "Fotos de archivo de colles y fiestas (2005-2015)",
+   "en": "Archive photos of giant-carrying groups and festivals (2005-2015)",
+   "fr": "Photos d’archives de groupes et de fêtes (2005-2015)",
+   "pt": "Fotos de arquivo de grupos e festas (2005-2015)"
+  },
+  "Fotos i dades de la companyia": {
+   "ca": "Fotos i dades de la companyia",
+   "es": "Fotos y datos de la compañía",
+   "en": "Photos and data of the company",
+   "fr": "Photos et données de la compagnie",
+   "pt": "Fotos e dados da companhia"
+  },
+  "Atelier de gegants del Nord de França": {
+   "ca": "Atelier de gegants del Nord de França",
+   "es": "Taller de gigantes del norte de Francia",
+   "en": "Giants workshop in northern France",
+   "fr": "Atelier de géants du nord de la France",
+   "pt": "Oficina de gigantes do norte da França"
+  },
+  "Colla de la ciutat · Fotos de Jordi Preñanosa": {
+   "ca": "Colla de la ciutat · Fotos de Jordi Preñanosa",
+   "es": "Comparsa de la ciudad · Fotos de Jordi Preñanosa",
+   "en": "Giant group of the city · Photos by Jordi Preñanosa",
+   "fr": "Groupe de la ville · Photos de Jordi Preñanosa",
+   "pt": "Grupo da cidade · Fotos de Jordi Preñanosa"
+  },
+  "Colla gegantera · Fotos de Susanna Baqué": {
+   "ca": "Colla gegantera · Fotos de Susanna Baqué",
+   "es": "Comparsa gigantera · Fotos de Susanna Baqué",
+   "en": "Giant group · Photos by Susanna Baqué",
+   "fr": "Groupe de géants · Photos de Susanna Baqué",
+   "pt": "Grupo de gigantes · Fotos de Susanna Baqué"
+  },
+  "Constructor de gegants i capgrossos": {
+   "ca": "Constructor de gegants i capgrossos",
+   "es": "Constructor de gigantes y cabezudos",
+   "en": "Maker of giants and bigheads",
+   "fr": "Constructeur de géants et de grosses têtes",
+   "pt": "Construtor de gigantes e cabeçudos"
+  },
+  "Fotògraf, investigador i aficionat": {
+   "ca": "Fotògraf, investigador i aficionat",
+   "es": "Fotógrafo, investigador y aficionado",
+   "en": "Photographer, researcher and enthusiast",
+   "fr": "Photographe, chercheur et passionné",
+   "pt": "Fotógrafo, investigador e entusiasta"
+  },
+  "Gigantonas i enanos cabezones de León": {
+   "ca": "Gigantonas i enanos cabezones de León",
+   "es": "Gigantonas y enanos cabezones de León",
+   "en": "Gigantonas and enanos cabezones of León",
+   "fr": "Gigantonas et enanos cabezones de León",
+   "pt": "Gigantonas e enanos cabezones de León"
+  },
+  "Historiador i geganter": {
+   "ca": "Historiador i geganter",
+   "es": "Historiador y gigantero",
+   "en": "Historian and giant-bearer",
+   "fr": "Historien et porteur de géants",
+   "pt": "Historiador e gigantero"
+  },
+  "Mascarada Los Chapetones, Barva de Heredia": {
+   "ca": "Mascarada Los Chapetones, Barva de Heredia",
+   "es": "Mascarada Los Chapetones, Barva de Heredia",
+   "en": "Los Chapetones masquerade, Barva de Heredia",
+   "fr": "Mascarade Los Chapetones, Barva de Heredia",
+   "pt": "Mascarada Los Chapetones, Barva de Heredia"
+  },
+  "Mascarero · Fotos de mascarades de Costa Rica": {
+   "ca": "Mascarero · Fotos de mascarades de Costa Rica",
+   "es": "Mascarero · Fotos de mascaradas de Costa Rica",
+   "en": "Mask-maker · Photos of Costa Rican masquerades",
+   "fr": "Mascarero · Photos de mascarades du Costa Rica",
+   "pt": "Mascarero · Fotos de mascaradas da Costa Rica"
+  },
+  "Mojigangues i taller · Casa de las Mojigangas (San Miguel de Allende)": {
+   "ca": "Mojigangues i taller · Casa de las Mojigangas (San Miguel de Allende)",
+   "es": "Mojigangas y taller · Casa de las Mojigangas (San Miguel de Allende)",
+   "en": "Mojigangas and workshop · Casa de las Mojigangas (San Miguel de Allende)",
+   "fr": "Mojigangas et atelier · Casa de las Mojigangas (San Miguel de Allende)",
+   "pt": "Mojigangas e oficina · Casa de las Mojigangas (San Miguel de Allende)"
+  },
+  "Músic": {
+   "ca": "Músic",
+   "es": "Músico",
+   "en": "Musician",
+   "fr": "Musicien",
+   "pt": "Músico"
+  },
+  "Referent · Fotos de mascarades de Costa Rica (2007)": {
+   "ca": "Referent · Fotos de mascarades de Costa Rica (2007)",
+   "es": "Referente · Fotos de mascaradas de Costa Rica (2007)",
+   "en": "Contact person · Photos of Costa Rican masquerades (2007)",
+   "fr": "Référent · Photos de mascarades du Costa Rica (2007)",
+   "pt": "Referência · Fotos de mascaradas da Costa Rica (2007)"
+  }
+ }
+}

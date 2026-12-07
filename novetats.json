@@ -1,0 +1,89 @@
+{
+ "items": [
+  {
+   "d": "2026-12-05",
+   "s": "i",
+   "t": {
+    "ca": "Nova pàgina de col·laborador: en Tristan Sadones, fotògraf, investigador i aficionat de Bèlgica, ja té la seva pàgina a Altigran, amb la seva presentació i les seves fotos. Mira-la a altigran.org/tristan. Si vols una pàgina com aquesta, escriu-nos a info@altigran.org.",
+    "es": "Nueva página de colaborador: Tristan Sadones, fotógrafo, investigador y aficionado de Bélgica, ya tiene su página en Altigran, con su presentación y sus fotos. Mírala en altigran.org/tristan. Si quieres una página como esta, escríbenos a info@altigran.org.",
+    "en": "New collaborator page: Tristan Sadones, a photographer, researcher and enthusiast from Belgium, now has his own page on Altigran, with his introduction and photos. See it at altigran.org/tristan. If you would like a page like this, write to us at info@altigran.org.",
+    "fr": "Nouvelle page de collaborateur : Tristan Sadones, photographe, chercheur et passionné de Belgique, a désormais sa page sur Altigran, avec sa présentation et ses photos. Découvrez-la sur altigran.org/tristan. Si vous souhaitez une page comme celle-ci, écrivez-nous à info@altigran.org.",
+    "pt": "Nova página de colaborador: Tristan Sadones, fotógrafo, investigador e aficionado da Bélgica, já tem a sua página na Altigran, com a sua apresentação e as suas fotos. Veja-a em altigran.org/tristan. Se quiser uma página como esta, escreva-nos para info@altigran.org."
+   }
+  },
+  {
+   "d": "2026-12-02",
+   "s": "i",
+   "t": {
+    "ca": "Vols la teva pròpia pàgina a Altigran? És gratuïta, amb el teu logo (o te'l fem nosaltres), el teu vincle, els mateixos idiomes i una adreça de correu pròpia nom@altigran.org que reenvia a la teva bústia. Mira'n un exemple a altigran.org/jaume i escriu-nos a info@altigran.org.",
+    "es": "¿Quieres tu propia página en Altigran? Es gratuita, con tu logo (o te lo hacemos nosotros), tu enlace, los mismos idiomas y una dirección de correo propia nombre@altigran.org que reenvía a tu buzón. Mira un ejemplo en altigran.org/jaume y escríbenos a info@altigran.org.",
+    "en": "Would you like your own page on Altigran? It is free, with your logo (or we make one for you), your link, the same languages and an email address of your own, name@altigran.org, that forwards to your mailbox. See an example at altigran.org/jaume and write to us at info@altigran.org.",
+    "fr": "Vous voulez votre propre page sur Altigran ? Elle est gratuite, avec votre logo (ou nous le créons pour vous), votre lien, les mêmes langues et une adresse e-mail à vous, nom@altigran.org, qui renvoie vers votre boîte. Voyez un exemple sur altigran.org/jaume et écrivez-nous à info@altigran.org.",
+    "pt": "Quer a sua própria página na Altigran? É gratuita, com o seu logo (ou fazemo-lo nós), a sua ligação, os mesmos idiomas e um endereço de correio próprio, nome@altigran.org, que reencaminha para a sua caixa. Veja um exemplo em altigran.org/jaume e escreva-nos para info@altigran.org."
+   }
+  },
+  {
+   "d": "2026-11-26",
+   "s": "i",
+   "t": {
+    "ca": "Nou formulari «Participa»: envia'ns fotos, vídeos, història i enllaços de colles i gegants. És gratuït i Altigran és un projecte sense ànim de lucre; res no es publica sense el teu permís.",
+    "es": "Nuevo formulario «Participa»: envíanos fotos, vídeos, historia y enlaces de colles y gigantes. Es gratuito y Altigran es un proyecto sin ánimo de lucro; nada se publica sin tu permiso.",
+    "en": "New “Take part” form: send us photos, videos, history and links about giants groups and figures. It is free and Altigran is a non-profit project; nothing is published without your permission.",
+    "fr": "Nouveau formulaire « Participez » : envoyez-nous photos, vidéos, histoire et liens sur les groupes et les géants. C'est gratuit et Altigran est un projet sans but lucratif ; rien n'est publié sans votre autorisation.",
+    "pt": "Novo formulário «Participe»: envie-nos fotos, vídeos, história e ligações de grupos e gigantes. É gratuito e a Altigran é um projeto sem fins lucrativos; nada é publicado sem a sua autorização."
+   }
+  },
+  {
+   "d": "2026-11-26",
+   "t": {
+    "ca": "Capçalera més compacta: el logo passa a l'esquerra en pantalles amples per guanyar espai.",
+    "es": "Cabecera más compacta: el logo pasa a la izquierda en pantallas anchas para ganar espacio.",
+    "en": "More compact header: the logo moves to the left on wide screens to save space.",
+    "fr": "En-tête plus compact : le logo passe à gauche sur les grands écrans pour gagner de la place.",
+    "pt": "Cabeçalho mais compacto: o logo passa para a esquerda em ecrãs largos para ganhar espaço."
+   }
+  },
+  {
+   "d": "2026-11-25",
+   "s": "i",
+   "t": {
+    "ca": "Logo nou: ara es mou en 3D uns segons en carregar la pàgina.",
+    "es": "Logo nuevo: ahora se mueve en 3D unos segundos al cargar la página.",
+    "en": "New logo: it now moves in 3D for a few seconds when the page loads.",
+    "fr": "Nouveau logo : il bouge maintenant en 3D quelques secondes au chargement de la page.",
+    "pt": "Novo logo: agora mexe-se em 3D alguns segundos ao carregar a página."
+   }
+  },
+  {
+   "d": "2026-11-25",
+   "s": "i",
+   "t": {
+    "ca": "Comptador enrere cap a la nova web: s'obrirà el 15/12/2026 a les 12:00 (hora de Madrid).",
+    "es": "Cuenta atrás para la nueva web: se abrirá el 15/12/2026 a las 12:00 (hora de Madrid).",
+    "en": "Countdown to the new website: it opens on 15/12/2026 at 12:00 (Madrid time).",
+    "fr": "Compte à rebours pour le nouveau site : ouverture le 15/12/2026 à 12h00 (heure de Madrid).",
+    "pt": "Contagem regressiva para o novo site: abre a 15/12/2026 às 12:00 (hora de Madrid)."
+   }
+  },
+  {
+   "d": "2026-11-25",
+   "t": {
+    "ca": "Nova pestanya de Novetats: hi anotarem els canvis del web i les aparicions als mitjans.",
+    "es": "Nueva pestaña de Novedades: aquí anotaremos los cambios de la web y las apariciones en los medios.",
+    "en": "New News tab: we will list website changes and media mentions here.",
+    "fr": "Nouvel onglet Nouveautés : nous y noterons les changements du site et les mentions dans les médias.",
+    "pt": "Nova aba de Novidades: aqui anotaremos as mudanças do site e as aparições nos meios de comunicação."
+   }
+  },
+  {
+   "d": "2026-11-25",
+   "t": {
+    "ca": "Les franges de festes ara mostren les sigles del país (ESP, FRA, GTM…).",
+    "es": "Las franjas de fiestas ahora muestran las siglas del país (ESP, FRA, GTM…).",
+    "en": "The festival bars now show country codes (ESP, FRA, GTM…).",
+    "fr": "Les bandeaux de fêtes affichent maintenant le code du pays (ESP, FRA, GTM…).",
+    "pt": "As faixas de festas agora mostram a sigla do país (ESP, FRA, GTM…)."
+   }
+  }
+ ]
+}

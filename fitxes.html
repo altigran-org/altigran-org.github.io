@@ -1,0 +1,16 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran</title><link rel="icon" href="favicon.ico" sizes="any"><meta name="robots" content="noindex">
+<style>body{margin:0;background:#FBF6EE;color:#1F1F1F;font:18px/1.5 Arial,Helvetica,sans-serif}main{max-width:700px;margin:0 auto;padding:60px 20px;text-align:center}h1{color:#B5451B;font-family:Georgia,serif}a{color:#B5451B}</style></head>
+<body><main><h1 id="h">Records</h1><p id="p">We are preparing the records. They will be available soon.</p><p><a id="b" href="index.html">&larr; Altigran</a></p></main>
+<script>
+(function(){
+var T={ca:['Fitxes','Estem preparant les fitxes. Estaran disponibles aviat.'],es:['Fichas','Estamos preparando las fichas. Estar\u00e1n disponibles pronto.'],en:['Records','We are preparing the records. They will be available soon.'],fr:['Fiches','Nous pr\u00e9parons les fiches. Elles seront bient\u00f4t disponibles.'],pt:['Fichas','Estamos a preparar as fichas. Estar\u00e3o dispon\u00edveis em breve.']};
+var l=new URLSearchParams(location.search).get('l');
+if(!T[l]){try{l=localStorage.getItem('altigran-lang')}catch(_){}}
+if(!T[l])l='en';
+document.documentElement.lang=l;document.title='Altigran \u00b7 '+T[l][0];
+document.getElementById('h').textContent=T[l][0];document.getElementById('p').textContent=T[l][1];
+document.getElementById('b').href='index.html?lang='+l;
+})();
+</script></body></html>

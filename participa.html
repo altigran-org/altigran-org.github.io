@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Participa</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="canonical" href="https://altigran.org/participa">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+.lg a{margin-left:10px;font-weight:normal;color:var(--mut)}.lg a.on{color:var(--ac);font-weight:bold}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
+.sm{font-size:15px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+label{display:block;font-weight:bold;margin:14px 0 4px}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+textarea{min-height:110px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:16px 0}
+.ck input{margin-top:6px;transform:scale(1.3)}
+.bt{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer;text-decoration:none}
+.msg{margin:16px 0;padding:12px 14px;border-radius:8px;border:1px solid var(--ac)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+<style id="bad1">.bad{outline:2px solid #c0392b;outline-offset:1px;border-color:#c0392b!important;background:#fdecea}.msg.bad{background:#fdecea;color:#8a1f11;font-weight:600}</style></head>
+<body>
+<main>
+<div class="top"><a href="index.html" id="back"></a><span class="lg" id="lg"></span></div>
+<h1 id="h"></h1>
+<p id="intro"></p>
+<form id="f" class="card" novalidate>
+<label for="colla" id="l_colla"></label><input type="text" id="colla" name="colla" required>
+<label for="pob" id="l_pob"></label><input type="text" id="pob" name="poblacio" required>
+<label for="pais" id="l_pais"></label><input type="text" id="pais" name="pais">
+<label for="nom" id="l_nom"></label><input type="text" id="nom" name="contacte" required>
+<label for="em" id="l_em"></label><input type="email" id="em" name="email" required>
+<label for="txt" id="l_txt"></label><textarea id="txt" name="descripcio"></textarea>
+<label for="lnk" id="l_lnk"></label><textarea id="lnk" name="enllacos" placeholder="https://"></textarea>
+<label for="aut" id="l_aut"></label><input type="text" id="aut" name="autor">
+<label for="lic" id="l_lic"></label>
+<select id="lic" name="permis"></select>
+<div id="filesbox" hidden><label for="fil" id="l_fil"></label><input type="file" id="fil" name="fitxers" multiple accept="image/*,video/*,.pdf"><div class="sm" id="s_fil"></div></div>
+<div class="hp"><label for="web2">Web</label><input type="text" id="web2" name="web2" tabindex="-1" autocomplete="off"></div>
+<label class="ck"><input type="checkbox" id="ok" name="consentiment"><span id="l_ok"></span></label>
+<button class="bt" type="submit" id="go"></button>
+</form>
+<div class="msg" id="res" hidden></div>
+<p class="sm" id="priv"></p>
+</main>
+<script>(function(){
+/* Si es configura un servei de recepcio (p. ex. un Worker de Cloudflare), poseu aqui la seva URL: es pujaran tambe els fitxers. Si queda buit, el formulari obre el correu amb tot preparat. */
+var ENDPOINT='';
+var W3KEY='6ac68ede-afad-4bd2-b91a-2d376a57d000';
+var MAIL='info@altigran.org';
+var T={
+ca:{back:'← Inici',h:'Participa: envia’ns informació i fotos',intro:'Si sou una colla, un fotògraf o una persona que coneix uns gegants, aquí ens podeu enviar la seva informació, fotos, vídeos i enllaços perquè hi puguin ser representats a Altigran. Res no es publica sense el vostre permís. Participar és gratuït i Altigran és un projecte sense ànim de lucre.',colla:'Nom de la colla o dels gegants *',pob:'Població *',pais:'País',nom:'El vostre nom *',em:'El vostre correu *',txt:'Història, descripció, dates de festes…',lnk:'Enllaços (web, xarxes, vídeos, fotos en línia)',aut:'Autor/a de les fotos o vídeos',lic:'Permís de publicació',p0:'Trieu una opció',p1:'Permeteu publicar-ho a Altigran citant l’autor',p2:'Llicència lliure (Creative Commons / domini públic)',p3:'Només per a consulta interna, no publicar',fil:'Fotos, vídeos o documents',sfil:'Podeu pujar diverses fotos o vídeos.',ok:'Declaro que sóc l’autor o tinc permís per enviar aquest material, i autoritzo Altigran a conservar-lo i, segons el permís triat, a publicar-lo citant l’autor. *',go:'Envia',priv:'Les dades personals (nom, correu) només s’usen per contactar amb vosaltres i mai es publiquen.',err:'Falten camps obligatoris o cal marcar l’autorització.',sent:'Gràcies! Hem rebut la vostra informació. Us contestarem aviat.',mailn:'S’ha obert el vostre programa de correu amb el missatge preparat. Reviseu-lo, adjunteu les fotos i els vídeos (si en teniu) i premeu Envia; en rebre’l us enviarem un acusament de rebuda. Si no s’ha obert, escriviu-nos a '},
+es:{back:'← Inicio',h:'Participa: envíanos información y fotos',intro:'Si sois una comparsa, un fotógrafo o una persona que conoce unos gigantes, aquí nos podéis enviar su información, fotos, vídeos y enlaces para que estén representados en Altigran. Nada se publica sin vuestro permiso. Participar es gratuito y Altigran es un proyecto sin ánimo de lucro.',colla:'Nombre de la comparsa o de los gigantes *',pob:'Población *',pais:'País',nom:'Vuestro nombre *',em:'Vuestro correo *',txt:'Historia, descripción, fechas de fiestas…',lnk:'Enlaces (web, redes, vídeos, fotos en línea)',aut:'Autor/a de las fotos o vídeos',lic:'Permiso de publicación',p0:'Elegid una opción',p1:'Permitís publicarlo en Altigran citando al autor',p2:'Licencia libre (Creative Commons / dominio público)',p3:'Solo para consulta interna, no publicar',fil:'Fotos, vídeos o documentos',sfil:'Podéis subir varias fotos o vídeos.',ok:'Declaro que soy el autor o tengo permiso para enviar este material, y autorizo a Altigran a conservarlo y, según el permiso elegido, a publicarlo citando al autor. *',go:'Enviar',priv:'Los datos personales (nombre, correo) solo se usan para contactar con vosotros y nunca se publican.',err:'Faltan campos obligatorios o hay que marcar la autorización.',sent:'¡Gracias! Hemos recibido vuestra información. Os contestaremos pronto.',mailn:'Se ha abierto vuestro programa de correo con el mensaje preparado. Revisadlo, adjuntad las fotos y los vídeos (si tenéis) y pulsad Enviar; al recibirlo os enviaremos un acuse de recibo. Si no se ha abierto, escribidnos a '},
+en:{back:'← Home',h:'Take part: send us information and photos',intro:'If you are a giants group, a photographer or someone who knows about giants, you can send their information, photos, videos and links here so they are represented in Altigran. Nothing is published without your permission. Taking part is free and Altigran is a non-profit project.',colla:'Name of the group or giants *',pob:'Town *',pais:'Country',nom:'Your name *',em:'Your email *',txt:'History, description, festival dates…',lnk:'Links (website, social media, videos, online photos)',aut:'Author of the photos or videos',lic:'Publication permission',p0:'Choose an option',p1:'You allow Altigran to publish it, crediting the author',p2:'Free licence (Creative Commons / public domain)',p3:'For internal reference only, do not publish',fil:'Photos, videos or documents',sfil:'You can upload several photos or videos.',ok:'I declare that I am the author or have permission to send this material, and I authorise Altigran to keep it and, according to the permission chosen, to publish it crediting the author. *',go:'Send',priv:'Personal data (name, email) is only used to contact you and is never published.',err:'Required fields are missing or the authorisation box is not ticked.',sent:'Thank you! We have received your information. We will reply soon.',mailn:'Your email program has opened with the message ready. Check it, attach the photos and videos (if any) and press Send; once we receive it we will send you an acknowledgement. If it did not open, write to us at '},
+fr:{back:'← Accueil',h:'Participez : envoyez-nous informations et photos',intro:'Si vous êtes un groupe, un photographe ou une personne qui connaît des géants, vous pouvez nous envoyer ici leurs informations, photos, vidéos et liens afin qu’ils soient représentés sur Altigran. Rien n’est publié sans votre autorisation. Participer est gratuit et Altigran est un projet sans but lucratif.',colla:'Nom du groupe ou des géants *',pob:'Localité *',pais:'Pays',nom:'Votre nom *',em:'Votre e-mail *',txt:'Histoire, description, dates des fêtes…',lnk:'Liens (site web, réseaux sociaux, vidéos, photos en ligne)',aut:'Auteur des photos ou vidéos',lic:'Autorisation de publication',p0:'Choisissez une option',p1:'Vous autorisez la publication sur Altigran avec mention de l’auteur',p2:'Licence libre (Creative Commons / domaine public)',p3:'Pour consultation interne uniquement, ne pas publier',fil:'Photos, vidéos ou documents',sfil:'Vous pouvez envoyer plusieurs photos ou vidéos.',ok:'Je déclare être l’auteur ou avoir l’autorisation d’envoyer ce matériel, et j’autorise Altigran à le conserver et, selon l’autorisation choisie, à le publier en citant l’auteur. *',go:'Envoyer',priv:'Les données personnelles (nom, e-mail) ne servent qu’à vous contacter et ne sont jamais publiées.',err:'Des champs obligatoires manquent ou l’autorisation n’est pas cochée.',sent:'Merci ! Nous avons bien reçu vos informations. Nous vous répondrons bientôt.',mailn:'Votre messagerie s’est ouverte avec le message prêt. Vérifiez-le, joignez les photos et vidéos (le cas échéant) et appuyez sur Envoyer ; dès réception, nous vous enverrons un accusé de réception. Si elle ne s’est pas ouverte, écrivez-nous à '},
+pt:{back:'← Início',h:'Participe: envie-nos informações e fotos',intro:'Se é um grupo, um fotógrafo ou uma pessoa que conhece uns gigantes, pode enviar-nos aqui as suas informações, fotos, vídeos e ligações para que fiquem representados na Altigran. Nada é publicado sem a sua autorização. Participar é gratuito e a Altigran é um projeto sem fins lucrativos.',colla:'Nome do grupo ou dos gigantes *',pob:'Localidade *',pais:'País',nom:'O seu nome *',em:'O seu e-mail *',txt:'História, descrição, datas das festas…',lnk:'Ligações (site, redes sociais, vídeos, fotos online)',aut:'Autor das fotos ou vídeos',lic:'Autorização de publicação',p0:'Escolha uma opção',p1:'Autoriza a publicação na Altigran, citando o autor',p2:'Licença livre (Creative Commons / domínio público)',p3:'Apenas para consulta interna, não publicar',fil:'Fotos, vídeos ou documentos',sfil:'Pode enviar várias fotos ou vídeos.',ok:'Declaro que sou o autor ou que tenho autorização para enviar este material, e autorizo a Altigran a guardá-lo e, segundo a autorização escolhida, a publicá-lo citando o autor. *',go:'Enviar',priv:'Os dados pessoais (nome, e-mail) só são usados para contactar consigo e nunca são publicados.',err:'Faltam campos obrigatórios ou é preciso marcar a autorização.',sent:'Obrigado! Recebemos as suas informações. Responderemos em breve.',mailn:'O seu programa de e-mail abriu-se com a mensagem preparada. Reveja-a, anexe as fotos e os vídeos (se tiver) e carregue em Enviar; ao recebê-la, enviaremos um aviso de receção. Se não abriu, escreva-nos para '}
+};
+var H={fr:'FORMULAIRE WEB ALTIGRAN · Participez',pt:'FORMULÁRIO WEB ALTIGRAN · Participe',ca:'FORMULARI WEB ALTIGRAN · Participa',es:'FORMULARIO WEB ALTIGRAN · Participa',en:'ALTIGRAN WEB FORM · Take part'},P={fr:'Photos et vidéos : ce formulaire n’envoie que du texte. Pour les images et vidéos, collez dans le champ des liens un lien de votre nuage (Google Drive, WeTransfer, Dropbox…) ou envoyez-les par e-mail à info@altigran.org.',pt:'Fotos e vídeos: este formulário só envia texto. Para as imagens e os vídeos, escreva no campo das ligações uma ligação da sua nuvem (Google Drive, WeTransfer, Dropbox…) ou envie-os por e-mail para info@altigran.org.',ca:'Fotos i vídeos: aquest formulari només envia text. Per a les imatges i els vídeos, escriviu al camp d’enllaços un enllaç del vostre núvol (Google Drive, WeTransfer, Dropbox…) o envieu-los per correu a info@altigran.org.',es:'Fotos y vídeos: este formulario solo envía texto. Para las imágenes y los vídeos, escribid en el campo de enlaces un enlace de vuestra nube (Google Drive, WeTransfer, Dropbox…) o enviadlos por correo a info@altigran.org.',en:'Photos and videos: this form only sends text. For images and videos, paste in the links field a link from your cloud (Google Drive, WeTransfer, Dropbox…) or email them to info@altigran.org.'};
+var q=new URLSearchParams(location.search),L=q.get('l');if(!T[L])L=(navigator.language||'ca').slice(0,2);if(!T[L])L='ca';var t=T[L];
+function $(i){return document.getElementById(i)}
+document.documentElement.lang=L;
+$('back').textContent=t.back;$('h').textContent=t.h;$('intro').textContent=t.intro;
+['colla','pob','pais','nom','em','txt','lnk','aut','lic','fil','ok'].forEach(function(k){$('l_'+k).textContent=t[k]});
+$('s_fil').textContent=t.sfil;$('go').textContent=t.go;$('priv').textContent=t.priv;
+$('lic').innerHTML='<option value="">'+t.p0+'</option><option value="1">'+t.p1+'</option><option value="2">'+t.p2+'</option><option value="3">'+t.p3+'</option>';
+$('lg').innerHTML=['ca','es','en','fr','pt'].map(function(c){return '<a href="?l='+c+'"'+(c===L?' class="on"':'')+'>'+c.toUpperCase()+'</a>'}).join('');
+if(ENDPOINT)$('filesbox').hidden=false;else{$('s_fil').textContent=P[L];$('filesbox').hidden=false;$('fil').style.display='none';$('l_fil').style.display='none'}
+$('f').addEventListener('input',function(e){e.target.classList.remove('bad');if(e.target.parentNode)e.target.parentNode.classList.remove('bad')});
+$('f').addEventListener('submit',function(e){e.preventDefault();var r=$('res');r.hidden=true;
+ if($('web2').value)return;
+ var f=$('f'),bad=[];['colla','pob','nom','em','lic','ok'].forEach(function(k){var el=$(k);el.classList.remove('bad');var wrap=k==='ok'?el.parentNode:el;wrap.classList.remove('bad');var miss=k==='ok'?!el.checked:(k==='em'?!/.+@.+\..+/.test(el.value):!String(el.value).trim());if(miss){wrap.classList.add('bad');bad.push(el)}});
+ if(bad.length){r.textContent=t.err;r.hidden=false;r.classList.add('bad');bad[0].scrollIntoView({block:'center',behavior:'smooth'});try{bad[0].focus()}catch(x){}return}
+ r.classList.remove('bad');
+ var d={colla:$('colla').value,poblacio:$('pob').value,pais:$('pais').value,contacte:$('nom').value,email:$('em').value,descripcio:$('txt').value,enllacos:$('lnk').value,autor:$('aut').value,permis:$('lic').options[$('lic').selectedIndex].text,idioma:L};
+ if(ENDPOINT){var fd=new FormData(f);fd.append('idioma',L);fetch(ENDPOINT,{method:'POST',body:fd}).then(function(x){if(!x.ok)throw 0;r.textContent=t.sent;r.hidden=false;f.reset()}).catch(function(){r.textContent='Error. '+MAIL;r.hidden=false});return}
+ var b=H[L]+'\nOrigen: '+location.href.split('?')[0]+'\nIdioma: '+L.toUpperCase()+'\nData: '+new Date().toLocaleString('ca-ES')+'\n----------------------------------------\n\nColla / gegants: '+d.colla+'\nPoblacio: '+d.poblacio+'\nPais: '+d.pais+'\nContacte: '+d.contacte+' <'+d.email+'>\nAutor fotos/videos: '+d.autor+'\nPermis: '+d.permis+'\n\nDescripcio:\n'+d.descripcio+'\n\nEnllacos:\n'+d.enllacos+'\n\nDeclaro que soc l\'autor o tinc permis per enviar aquest material i autoritzo Altigran segons el permis indicat.';
+ function mailFallback(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('['+L.toUpperCase()+'] Altigran Participa · '+d.colla+' ('+d.poblacio+')')+'&body='+encodeURIComponent(b);
+ r.innerHTML='';r.appendChild(document.createTextNode(t.mailn));var a=document.createElement('a');a.href='mailto:'+MAIL;a.textContent=MAIL;r.appendChild(a);r.hidden=false;}
+ if(W3KEY){var sb=$('sub')||document.querySelector('#f button[type=submit]');if(sb)sb.disabled=true;fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'['+L.toUpperCase()+'] Altigran Participa \u00b7 '+d.colla+' ('+d.poblacio+')',from_name:'Altigran Participa',name:d.contacte,email:d.email,message:b,botcheck:''})}).then(function(x){return x.json()}).then(function(j){if(sb)sb.disabled=false;if(j&&j.success){r.classList.remove('bad');r.textContent=t.sent;r.hidden=false;f.reset()}else{mailFallback()}}).catch(function(){if(sb)sb.disabled=false;mailFallback()})}else{mailFallback()}
+});
+})();</script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- visites-hit --><script>try{if(/(^|\.)altigran\.org$/.test(location.hostname)){var p=location.pathname.replace(/\/$/,'')||'/';fetch('https://altigran-visites-hit.jaumevgn.workers.dev/hit?p='+encodeURIComponent(p),{method:'POST',mode:'no-cors',keepalive:true});}}catch(e){}</script>
+</body>
+</html>
