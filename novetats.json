@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "d": "2026-12-07",
+   "s": "i",
+   "t": {
+    "ca": "Nou calendari de sortides de gegants: ja pots veure les properes festes i sortides, amb foto i font. Les dates de Bèlgica i França vénen del Calendrier des Géants (Maison des Géants, Ath), cortesia de Tristan Sadones, i cada foto porta el nom del seu autor. Si saps d'una sortida que falta, envia-la pel formulari «Participa».",
+    "es": "Nuevo calendario de salidas de gigantes: ya puedes ver las próximas fiestas y salidas, con foto y fuente. Las fechas de Bélgica y Francia proceden del Calendrier des Géants (Maison des Géants, Ath), cortesía de Tristan Sadones, y cada foto lleva el nombre de su autor. Si conoces una salida que falta, envíanosla por el formulario «Participa».",
+    "en": "New calendar of giants' outings: you can now see the upcoming festivals and outings, with photo and source. The dates for Belgium and France come from the Calendrier des Géants (Maison des Géants, Ath), courtesy of Tristan Sadones, and each photo carries its author's name. If you know of an outing that is missing, send it through the “Take part” form.",
+    "fr": "Nouveau calendrier des sorties de géants : vous pouvez maintenant voir les prochaines fêtes et sorties, avec photo et source. Les dates de Belgique et de France viennent du Calendrier des Géants (Maison des Géants, Ath), courtoisie de Tristan Sadones, et chaque photo porte le nom de son auteur. Si vous connaissez une sortie qui manque, envoyez-la par le formulaire « Participez ».",
+    "pt": "Novo calendário de saídas de gigantes: já pode ver as próximas festas e saídas, com foto e fonte. As datas da Bélgica e de França vêm do Calendrier des Géants (Maison des Géants, Ath), cortesia de Tristan Sadones, e cada foto leva o nome do seu autor. Se souber de uma saída que falta, envie-a pelo formulário «Participe»."
+   }
+  },
+  {
    "d": "2026-12-05",
    "s": "i",
    "t": {
