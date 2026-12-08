@@ -19,21 +19,21 @@ var css='#cal-root{margin:18px 0;--cb:rgba(181,69,27,.08)}#cal-root *{box-sizing
 +'#cal-root .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}#cal-root .ch b{font-size:20px;text-transform:capitalize;text-align:center;flex:1}'
 +'#cal-root .cb{font:inherit;font-weight:bold;font-size:18px;background:transparent;color:var(--ac);border:2px solid var(--ac);border-radius:999px;padding:4px 14px;cursor:pointer;min-height:40px}#cal-root .cb:hover{background:var(--ac);color:#fff}'
 +'#cal-root .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}#cal-root .cw{text-align:center;font-size:13px;color:var(--mut);font-weight:bold;padding:2px 0}'
-+'#cal-root .cd{position:relative;min-height:52px;padding:4px 2px;border:1px solid rgba(128,128,128,.3);border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-size:15px;text-align:center;cursor:default}#cal-root .cd.e{border:0}'
-+'#cal-root .cd.on{background:var(--cb);border:2px solid var(--ac);cursor:pointer;font-weight:bold}#cal-root .cd.on:hover,#cal-root .cd.sel{background:var(--ac);color:#fff}#cal-root .cd.td{outline:2px dashed var(--mut);outline-offset:1px}'
-+'#cal-root .cd i{display:block;font-style:normal;font-size:12px;line-height:1.2;margin-top:3px}'
++'#cal-root .cdy{position:relative;min-height:52px;padding:4px 2px;border:1px solid rgba(128,128,128,.3);border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-size:15px;text-align:center;cursor:default}#cal-root .cdy.e{border:0}'
++'#cal-root .cdy.on{background:var(--cb);border:2px solid var(--ac);cursor:pointer;font-weight:bold}#cal-root .cdy.on:hover,#cal-root .cdy.sel{background:var(--ac);color:#fff}#cal-root .cdy.td{outline:2px dashed var(--mut);outline-offset:1px}'
++'#cal-root .cdy i{display:block;font-style:normal;font-size:12px;line-height:1.2;margin-top:3px}'
 +'#cal-root .cl{margin-top:14px}#cal-root .cl h3{margin:0 0 8px;font-size:18px}#cal-root .ev{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(128,128,128,.3)}#cal-root .ev img{width:96px;height:auto;max-height:140px;align-self:flex-start;object-fit:contain;border-radius:8px;flex:none}'
 +'#cal-root .ev .tx{flex:1;min-width:0}#cal-root .ev .nm{font-weight:bold}#cal-root .ev .pl{color:var(--mut);font-size:16px}#cal-root .ev .sr{color:var(--mut);font-size:14px;margin-top:2px}#cal-root .ev .ap{display:inline-block;font-size:13px;border:1px solid var(--mut);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--mut)}'
 +'#cal-root .hint{color:var(--mut);margin:10px 0}#cal-root .note{color:var(--mut);font-size:14px;margin-top:14px}'
-+'@media(max-width:520px){#cal-root .cf select,#cal-root .cf input{flex-basis:100%}#cal-root .cd{min-height:44px;font-size:14px}#cal-root .ev img{width:72px;height:auto;max-height:110px}}';
++'@media(max-width:520px){#cal-root .cf select,#cal-root .cf input{flex-basis:100%}#cal-root .cdy{min-height:44px;font-size:14px}#cal-root .ev img{width:72px;height:auto;max-height:110px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var D={rec:[],yr:[],col:{},src:[],fx:false},S={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null,cc:'',q:''};
 function jget(u){return fetch(u+'?'+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
 Promise.all([jget('festes.json'),jget('festes-mon.json'),jget('calendari-2027.json'),jget('calendari-colles.json'),fetch('fitxes-publiques.json',{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok}).catch(function(){return false})]).then(function(r){
  var f=r[0],mo=r[1],c27=r[2];D.col=r[3]||{};D.fx=r[4];
- ((f&&f.festes)||[]).forEach(function(x){D.rec.push({m:x.m,d:x.d,d2:x.d2,p:x.p,cc:NAME2CC[x.pa]||x.pa,n:x.n||'',a:!!x.a,s:'bd'})});
+ ((f&&f.festes)||[]).forEach(function(x){if(/[\\:]|\.(jpe?g|png)/i.test(String(x.p||'')))return;D.rec.push({m:x.m,d:x.d,d2:x.d2,p:x.p,cc:NAME2CC[x.pa]||x.pa,n:x.n||'',a:!!x.a,s:'bd'})});
  ((mo&&mo.festes)||[]).forEach(function(x){D.rec.push({m:x.m,d:x.d,d2:x.d2,p:x.p,cc:NAME2CC[x.pa]||x.pa,n:x.n||'',a:true,s:'in'})});
- if(c27){D.src=c27.fonts||[];(c27.acts||[]).forEach(function(x){D.yr.push({y:x.y,m:x.m,d:x.d,p:x.p,cc:x.c,n:x.n,a:false,s:0,t:1})})}
+ if(c27){D.src=c27.fonts||[];(c27.acts||[]).forEach(function(x){D.yr.push({y:x.y,m:x.m,d:x.d,p:x.p,cc:x.c,n:x.n,a:false,s:(x.c==='ES'?1:0),t:1})})}
  var seen={};D.yr.forEach(function(x){seen[x.y+'|'+norm(x.p)+'|'+x.m+'|'+x.d]=1});D.seen=seen;
  var n=new Date();var first=firstWith(S.y,S.m);S.sel=first;draw()});
 function evFor(y,m){var l=[];D.yr.forEach(function(x){if(x.y===y&&x.m===m+1)l.push(x)});
@@ -49,9 +49,9 @@ function draw(){var l=lang(),t=T[l],ev=evFor(S.y,S.m),days={},nod=[];
  h+='<div class="ch"><button type="button" class="cb" id="cal-p" aria-label="'+esc(t.prev)+'">‹</button><b>'+esc(t.mon[S.m])+' '+S.y+'</b><button type="button" class="cb" id="cal-n" aria-label="'+esc(t.next)+'">›</button></div><div style="text-align:center;margin-bottom:6px"><button type="button" class="cb" id="cal-t" style="font-size:14px;min-height:32px">'+esc(t.today)+'</button></div>';
  h+='<div class="cg">'+t.wd.map(function(w){return '<div class="cw">'+w+'</div>'}).join('');
  var f=(new Date(S.y,S.m,1).getDay()+6)%7,nd=new Date(S.y,S.m+1,0).getDate(),now=new Date();
- for(var i=0;i<f;i++)h+='<div class="cd e"></div>';
+ for(var i=0;i<f;i++)h+='<div class="cdy e"></div>';
  for(var d=1;d<=nd;d++){var n=days[d]?days[d].length:0,td=(now.getFullYear()===S.y&&now.getMonth()===S.m&&now.getDate()===d);
-  h+=n?'<button type="button" class="cd on'+(S.sel===d?' sel':'')+(td?' td':'')+'" data-d="'+d+'" aria-label="'+d+' '+esc(t.mon[S.m])+': '+esc(t.n(n))+'">'+d+'<i>'+n+'</i></button>':'<div class="cd'+(td?' td':'')+'">'+d+'</div>'}
+  h+=n?'<button type="button" class="cdy on'+(S.sel===d?' sel':'')+(td?' td':'')+'" data-d="'+d+'" aria-label="'+d+' '+esc(t.mon[S.m])+': '+esc(t.n(n))+'">'+d+'<i>'+n+'</i></button>':'<div class="cdy'+(td?' td':'')+'">'+d+'</div>'}
  h+='</div><div class="cl" aria-live="polite">';
  if(S.sel&&days[S.sel]){h+='<h3>'+S.sel+' '+esc(t.mon[S.m])+' '+S.y+' · '+esc(t.n(days[S.sel].length))+'</h3>'+days[S.sel].map(function(x){return evHtml(x,t,l)}).join('')}
  else h+='<div class="hint">'+esc(ev.length||nod.length?t.pick:t.nores)+'</div>';
@@ -63,8 +63,8 @@ function draw(){var l=lang(),t=T[l],ev=evFor(S.y,S.m),days={},nod=[];
  root.querySelector('#cal-t').onclick=function(){var n=new Date();S.y=n.getFullYear();S.m=n.getMonth();S.sel=firstWith(S.y,S.m);draw()};
  root.querySelector('#cal-cc').onchange=function(){S.cc=this.value;S.sel=firstWith(S.y,S.m);draw()};
  var qi=root.querySelector('#cal-q');qi.oninput=function(){S.q=this.value;var p=this.selectionStart;S.sel=firstWith(S.y,S.m);draw();var q2=root.querySelector('#cal-q');q2.focus();q2.setSelectionRange(p,p)};
- root.querySelectorAll('.cd.on').forEach(function(b){b.onclick=function(){S.sel=+b.dataset.d;draw();var li=root.querySelector('.cl');if(li&&li.scrollIntoView&&innerWidth<700)li.scrollIntoView({behavior:'smooth',block:'nearest'})}})}
-function evHtml(x,t,l){var c=col(x),s=x.s===0?(D.src[0]||''):x.s==='in'?t.sin:t.sbd,nm=x.n?esc(x.n)+'<br>':'';
+ root.querySelectorAll('.cdy.on').forEach(function(b){b.onclick=function(){S.sel=+b.dataset.d;draw();var li=root.querySelector('.cl');if(li&&li.scrollIntoView&&innerWidth<700)li.scrollIntoView({behavior:'smooth',block:'nearest'})}})}
+function evHtml(x,t,l){var c=col(x),s=typeof x.s==='number'?(D.src[x.s]||''):x.s==='in'?t.sin:t.sbd,nm=x.n?esc(x.n)+'<br>':'';
  var img=c&&c.t?'<img src="'+esc(c.t)+'" alt="'+esc(c.c?'© '+c.c:'')+'" loading="lazy">':'';
  if(img&&c.id&&D.fx)img='<a href="fitxa.html?id='+c.id+'&l='+l+'" title="'+esc(t.fx)+'">'+img+'</a>';
  var lk=(c&&c.id&&D.fx)?' · <a href="fitxa.html?id='+c.id+'&l='+l+'">'+esc(t.fx)+'</a>':'';

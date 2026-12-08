@@ -377,7 +377,7 @@ load();setInterval(load,3600000);
 var TARGET=Date.UTC(2026,11,15,11,0,0),DIES=10;
 function p2(n){return (n<10?'0':'')+n}
 function tick(){var ms=Math.max(0,TARGET-Date.now()),m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
-document.querySelectorAll('.cd').forEach(function(e){var u=(e.dataset.u||'dies|hores|minuts').split('|');e.querySelector('[data-cd]').textContent=p2(d)+' '+u[0]+' – '+p2(h)+' '+u[1]+' – '+p2(mi)+' '+u[2]})}
+document.querySelectorAll('.cd').forEach(function(e){var u=(e.dataset.u||'dies|hores|minuts').split('|');var z=e.querySelector('[data-cd]');if(!z)return;z.textContent=p2(d)+' '+u[0]+' – '+p2(h)+' '+u[1]+' – '+p2(mi)+' '+u[2]})}
 tick();setInterval(tick,15000);
 function lg(el){var s=el.closest('section.lang');return s?s.id.slice(2):'ca'}
 function load(){fetch('novetats.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
