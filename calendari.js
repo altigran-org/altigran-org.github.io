@@ -24,8 +24,8 @@ var css='#cal-root{margin:18px 0;--cb:rgba(181,69,27,.08)}#cal-root *{box-sizing
 +'#cal-root .cdy i{display:block;font-style:normal;font-size:12px;line-height:1.2;margin-top:3px}'
 +'#cal-root .cl{margin-top:14px}#cal-root .cl h3{margin:0 0 8px;font-size:18px}#cal-root .ev{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(128,128,128,.3)}#cal-root .ev img{width:96px;height:auto;max-height:140px;align-self:flex-start;object-fit:contain;border-radius:8px;flex:none}'
 +'#cal-root .ev .tx{flex:1;min-width:0}#cal-root .ev .nm{font-weight:bold}#cal-root .ev .pl{color:var(--mut);font-size:16px}#cal-root .ev .sr{color:var(--mut);font-size:14px;margin-top:2px}#cal-root .ev .ap{display:inline-block;font-size:13px;border:1px solid var(--mut);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--mut)}'
-+'#cal-root .hint{color:var(--mut);margin:10px 0}#cal-root .note{color:var(--mut);font-size:14px;margin-top:14px}'
-+'@media(max-width:520px){#cal-root .cf select,#cal-root .cf input{flex-basis:100%}#cal-root .cdy{min-height:44px;font-size:14px}#cal-root .ev img{width:72px;height:auto;max-height:110px}}';
++'#cal-root .hint{color:var(--mut);margin:10px 0}#cal-root .note{color:#b3261e;font-size:20px;font-weight:bold;margin-top:14px}'
++'@media(prefers-color-scheme:dark){#cal-root .note{color:#ff9e80}}@media(max-width:520px){#cal-root .note{font-size:18px}#cal-root .cf select,#cal-root .cf input{flex-basis:100%}#cal-root .cdy{min-height:44px;font-size:14px}#cal-root .ev img{width:72px;height:auto;max-height:110px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var D={rec:[],yr:[],col:{},src:[],fx:false},S={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null,cc:'',q:''};
 function jget(u){return fetch(u+'?'+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
