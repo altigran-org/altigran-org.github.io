@@ -377,7 +377,10 @@ load();setInterval(load,3600000);
 var TARGET=Date.UTC(2026,11,15,11,0,0),DIES=10;
 function p2(n){return (n<10?'0':'')+n}
 function tick(){var ms=Math.max(0,TARGET-Date.now()),m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
-document.querySelectorAll('.cd').forEach(function(e){var u=(e.dataset.u||'dies|hores|minuts').split('|');var z=e.querySelector('[data-cd]');if(!z)return;z.textContent=p2(d)+' '+u[0]+' – '+p2(h)+' '+u[1]+' – '+p2(mi)+' '+u[2]})}
+var DONE=Date.now()>=TARGET,JA={ca:'Ja la tenim aquí',es:'Ya la tenemos aquí',en:'It is here',fr:'Elle est là',pt:'Já a temos aqui',nl:'Hij is er'};
+document.querySelectorAll('.cd').forEach(function(e){var u=(e.dataset.u||'dies|hores|minuts').split('|');var z=e.querySelector('[data-cd]');if(!z)return;
+if(DONE){var s=e.closest('section.lang'),l=s?s.id.slice(2):'ca',c=e.querySelector('.cl');if(c)c.style.display='none';z.textContent=JA[l]||JA.ca;return}
+z.textContent=p2(d)+' '+u[0]+' – '+p2(h)+' '+u[1]+' – '+p2(mi)+' '+u[2]})}
 tick();setInterval(tick,15000);
 function lg(el){var s=el.closest('section.lang');return s?s.id.slice(2):'ca'}
 function load(){fetch('novetats.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
@@ -394,8 +397,11 @@ load();setInterval(load,600000);
 <script>setTimeout(function(){document.querySelectorAll('.l3d').forEach(function(e){var r=e.getBoundingClientRect();if(!e.classList.contains('on3d')&&!e.classList.contains('nogl')&&r.width>0&&r.top<innerHeight)e.classList.add('nogl')})},5000)</script>
 <style>#pt15{position:fixed;right:14px;bottom:14px;z-index:9999;background:#c8501e;color:#fff;font:600 16px Arial,sans-serif;padding:12px 18px;border-radius:28px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}#pt15:hover{background:#a63f14}</style><a id="pt15" href="participa.html"></a><script>(function(){var T={ca:'Participa: envia’ns fotos i informació',es:'Participa: envíanos fotos e información',en:'Take part: send us photos and info',fr:'Participez : envoyez-nous photos et infos',pt:'Participe: envie-nos fotos e informações'};var a=document.getElementById('pt15');function g(){var n=document.querySelector('nav[aria-label=Language] a.on'),v=document.querySelector('section.lang:not([hidden])');var l=(n&&n.dataset.l)||(v&&v.id&&v.id.slice(2))||new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'ca';l=l.slice(0,2);if(!T[l])l='ca';a.textContent=T[l];a.href='participa.html?l='+l}g();setInterval(g,700);})();</script><script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>#gcv{position:fixed;left:14px;bottom:14px;z-index:9998;background:rgba(0,0,0,.6);color:#fff;font:13px Arial,sans-serif;padding:6px 10px;border-radius:14px}</style><span id="gcv" title="altigran.org" hidden></span><script>fetch('https://altigran.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(j){var e=document.getElementById('gcv');e.textContent='\uD83D\uDC41 '+j.count;e.hidden=false}).catch(function(){})</script><!-- visites-hit --><script>try{if(/(^|\.)altigran\.org$/.test(location.hostname)){var p=location.pathname.replace(/\/$/,'')||'/';fetch('https://altigran-visites-hit.jaumevgn.workers.dev/hit?p='+encodeURIComponent(p),{method:'POST',mode:'no-cors',keepalive:true});}}catch(e){}</script>
 <style>
-@keyframes altpols{0%,100%{box-shadow:inset 0 0 0 2px #f4b08e}50%{box-shadow:inset 0 0 0 2px #fff}}
-.fest .go.lock{white-space:normal;line-height:19px;font-size:16px;font-weight:800;display:flex;align-items:center;max-width:46%;background:#b8480f;color:#fff;text-decoration:underline;text-underline-offset:3px;animation:altpols 2.4s ease-in-out infinite}
+@keyframes altpols{0%,100%{box-shadow:0 0 0 4px rgba(255,194,26,.55)}50%{box-shadow:0 0 0 10px rgba(255,194,26,0)}}
+.lockb{display:none;margin:12px auto;max-width:1120px;box-sizing:border-box;padding:16px 22px;background:#ffc21a;color:#1a1a1a!important;font-weight:800;font-size:clamp(18px,3.4vw,28px);line-height:1.25;text-align:center;text-decoration:none;border-radius:12px;animation:altpols 2.2s ease-in-out infinite}
+.lockb:hover{background:#ffd54d}
+.tabs a.ft{order:-1;background:var(--ac);color:#fff;font-size:20px;padding:10px 26px;box-shadow:0 0 0 4px rgba(232,132,95,.4)}
+.tabs a.ft:hover{background:#7d2f10}
 @media(max-width:560px){.fest .go.lock{max-width:none;font-size:13px;justify-content:center;text-align:center}}
 #cal-wrap[hidden]{display:none!important}
 </style>
@@ -411,9 +417,9 @@ var GATE=Date.UTC(2026,11,15,11,0,0);
 function locked(){return (Date.now()>=GATE||/[?&]prova=bloc/.test(location.search))&&!(window.ALT_NIVELL>=2)}
 var go=document.getElementById('fest-go'),tr=document.getElementById('fest-tr'),wrap=document.getElementById('cal-wrap');
 function upd(){var l=document.documentElement.lang;if(!G[l])l='ca';var lk=locked();
- if(lk){go.textContent=N[l];go.classList.add('lock');go.setAttribute('href','nivells.html?lang='+l);wrap.hidden=true;wrap.style.display='none'}
- else{go.textContent=G[l];go.classList.remove('lock');go.setAttribute('href','#cal-wrap');wrap.hidden=false;wrap.style.display=''}
- tr.style.paddingRight=(innerWidth>560?go.offsetWidth+20:0)+'px';
+ var lb=document.getElementById('fest-lock');if(!lb){lb=document.createElement('a');lb.id='fest-lock';lb.className='lockb';var fb=document.getElementById('fest');fb.parentNode.insertBefore(lb,fb.nextSibling)}
+ if(lk){lb.textContent=N[l];lb.setAttribute('href','nivells.html?lang='+l);lb.style.display='block';go.style.display='none';wrap.hidden=true;wrap.style.display='none';tr.style.paddingRight='0px'}
+ else{lb.style.display='none';go.style.display='';go.textContent=G[l];go.classList.remove('lock');go.setAttribute('href','#cal-wrap');wrap.hidden=false;wrap.style.display='';tr.style.paddingRight=(innerWidth>560?go.offsetWidth+20:0)+'px'}
  var sec=document.querySelector('section.lang:not([hidden])');if(sec){var f=sec.querySelector('.foot');if(f&&wrap.nextElementSibling!==f)sec.insertBefore(wrap,f)}}
 go.addEventListener('click',function(ev){if(locked())return;ev.preventDefault();wrap.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'','#calendari')}catch(e){}});
 new MutationObserver(function(){setTimeout(upd,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
