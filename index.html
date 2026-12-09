@@ -401,7 +401,7 @@ load();setInterval(load,600000);
 <script>
 /* Banda sempre oberta. Missatge clicable + calendari: fins al 15/12/2026 12:00 (hora de Madrid) el calendari es veu a sota (public);
    a partir d'aquesta hora el nivell public NOMES veu la banda amb la nota «per veure totes les trobades cal pujar al seguent nivell, consulta com, premen aqui»
-   (enllac a participa.html) i el calendari queda amagat. El nivell 2 (col·laborador) el mostrara quan el control d'acces estigui actiu: window.ALT_NIVELL>=2.
+   (enllac a nivells.html) i el calendari queda amagat. El nivell 2 (col·laborador) el mostrara quan el control d'acces estigui actiu: window.ALT_NIVELL>=2.
    Prova abans de la data: afegeix ?prova=bloc a l'adreca. */
 (function(){
 var G={ca:'Mira el calendari de sota ↓',es:'Mira el calendario de abajo ↓',en:'See the calendar below ↓',fr:'Voir le calendrier ci-dessous ↓',pt:'Veja o calendário abaixo ↓',nl:'Bekijk de kalender hieronder ↓'};
@@ -410,7 +410,7 @@ var GATE=Date.UTC(2026,11,15,11,0,0);
 function locked(){return (Date.now()>=GATE||/[?&]prova=bloc/.test(location.search))&&!(window.ALT_NIVELL>=2)}
 var go=document.getElementById('fest-go'),tr=document.getElementById('fest-tr'),wrap=document.getElementById('cal-wrap');
 function upd(){var l=document.documentElement.lang;if(!G[l])l='ca';var lk=locked();
- if(lk){go.textContent=N[l];go.classList.add('lock');go.setAttribute('href','participa.html?lang='+l);wrap.hidden=true;wrap.style.display='none'}
+ if(lk){go.textContent=N[l];go.classList.add('lock');go.setAttribute('href','nivells.html?lang='+l);wrap.hidden=true;wrap.style.display='none'}
  else{go.textContent=G[l];go.classList.remove('lock');go.setAttribute('href','#cal-wrap');wrap.hidden=false;wrap.style.display=''}
  tr.style.paddingRight=(innerWidth>560?go.offsetWidth+20:0)+'px';
  var sec=document.querySelector('section.lang:not([hidden])');if(sec){var f=sec.querySelector('.foot');if(f&&wrap.nextElementSibling!==f)sec.insertBefore(wrap,f)}}
