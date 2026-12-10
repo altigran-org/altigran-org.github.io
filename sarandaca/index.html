@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Sarandaca · Altigran</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .titol { flex:1; min-width:200px; } .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; } h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .galeria { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-top:14px; align-items:start; }
+  .galeria figure { margin:0; background:#fff; border:1px solid #d6e0ee; border-radius:6px; padding:8px; }
+  .galeria img { width:100%; height:auto; display:block; border-radius:3px; }
+  .galeria figcaption { font-size:14px; padding:8px 2px 2px; }
+  .galeria figcaption b { font-family:Georgia,serif; font-size:16px; display:block; }
+  ul { padding-left:22px; } a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <div class="titol"><b>Taller Sarandaca</b><span data-t="rol"></span></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1>Taller Sarandaca</h1>
+  <p class="rol" data-t="rol"></p>
+  <p data-t="p_qui"></p>
+  <h2 data-t="h_fig"></h2><ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li></ul>
+  
+  
+  <p><small data-t="credit"></small></p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Taller%20Sarandaca" data-t="b_mill"></a>
+  <h2 data-t="h_col"></h2><p data-t="p_col"></p>
+  <a class="boto" href="https://altigran.org/participa.html" data-t="visita"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)</footer>
+</main>
+<script>
+var T={"ca": {"h_mill": "Proposa millores", "p_mill": "Aquesta pàgina és vostra: si voleu canviar-la o afegir-hi seccions, fotos, vídeos, un logo o vincles, ens ho dieu i ho fem. Tot és gratuït, sense condicions ni quotes.", "b_mill": "Proposa una millora", "h_col": "Col·labora amb Altigran", "p_col": "Altigran és un arxiu obert dels gegants del món. Ens podeu enviar fotos, documents, vídeos, novetats i dates de sortides pel formulari «Participa».", "visita": "Envia material", "h_fig": "Les figures", "h_fotos": "Fotos", "h_dates": "Festes i dates", "rol": "Taller i companyia · Granollers (Catalunya)", "p_qui": "Proposta d'esborrany d'Altigran: la teva pàgina, feta amb informació pública. Digue'ns què canviar abans de publicar-la.<br><br>Sarandaca és un espai de creació que combina costums i música tradicionals en espectacles per a escoles, carrers i escenaris, i un taller que crea figures festives.", "f1": "<b>Gegants</b> i <b>capgrossos</b> del Taller Sarandaca: <a href=\"https://sarandaca.com/taller-sarandaca/gegants/llistat-de-gegants/\">llistat de gegants</a> · <a href=\"https://sarandaca.com/taller-sarandaca/capgrossosseriats/\">capgrossos</a>", "f2": "<b>Dracs</b> i <b>carnestoltes</b>: <a href=\"https://sarandaca.com/dracs/\">dracs</a> · <a href=\"https://sarandaca.com/taller-sarandaca/carnestoltes/\">carnestoltes</a>", "f3": "<b>Espectacles</b>: <a href=\"https://sarandaca.com/companyia\">sarandaca.com/companyia</a> · Web: <a href=\"https://sarandaca.com\">sarandaca.com</a>", "credit": "Aviat hi afegirem fotos amb el vostre permís i el crèdit que ens indiqueu. Si voleu, ens en podeu enviar vosaltres."}, "es": {"h_mill": "Propón mejoras", "p_mill": "Esta página es vuestra: si queréis cambiarla o añadir secciones, fotos, vídeos, un logo o enlaces, decídnoslo y lo hacemos. Todo es gratuito, sin condiciones ni cuotas.", "b_mill": "Propón una mejora", "h_col": "Colabora con Altigran", "p_col": "Altigran es un archivo abierto de los gigantes del mundo. Podéis enviarnos fotos, documentos, vídeos, novedades y fechas de salidas por el formulario «Participa».", "visita": "Enviar material", "h_fig": "Las figuras", "h_fotos": "Fotos", "h_dates": "Fiestas y fechas", "rol": "Taller y compañía · Granollers (Cataluña)", "p_qui": "Sarandaca es un espacio de creación que combina costumbres y música tradicionales en espectáculos para escuelas, calles y escenarios, y un taller que crea figuras festivas.<br><br>Propuesta de borrador de Altigran: vuestra página, hecha con información pública. Decidnos qué cambiar antes de publicarla.", "f1": "<b>Gigantes</b> y <b>cabezudos</b> del Taller Sarandaca: <a href=\"https://sarandaca.com/taller-sarandaca/gegants/llistat-de-gegants/\">listado de gigantes</a> · <a href=\"https://sarandaca.com/taller-sarandaca/capgrossosseriats/\">cabezudos</a>", "f2": "<b>Dragones</b> y <b>carnestoltes</b>: <a href=\"https://sarandaca.com/dracs/\">dragones</a> · <a href=\"https://sarandaca.com/taller-sarandaca/carnestoltes/\">carnestoltes</a>", "f3": "<b>Espectáculos</b>: <a href=\"https://sarandaca.com/companyia\">sarandaca.com/companyia</a> · Web: <a href=\"https://sarandaca.com\">sarandaca.com</a>", "credit": "Pronto añadiremos fotos con vuestro permiso y el crédito que nos indiquéis. Si queréis, podéis enviárnoslas."}, "en": {"h_mill": "Suggest improvements", "p_mill": "This page is yours: if you want to change it or add sections, photos, videos, a logo or links, tell us and we will do it. Everything is free, with no conditions or fees.", "b_mill": "Suggest an improvement", "h_col": "Work with Altigran", "p_col": "Altigran is an open archive of the giants of the world. You can send us photos, documents, videos, news and dates of outings through the «Participa» form.", "visita": "Send material", "h_fig": "The figures", "h_fotos": "Photos", "h_dates": "Festivals and dates", "rol": "Workshop and company · Granollers (Catalonia)", "p_qui": "Sarandaca is a creative space that combines traditional customs and music in shows for schools, streets and stages, and a workshop that makes festive figures.<br><br>Draft proposed by Altigran: your page, made with public information. Tell us what to change before it is published.", "f1": "<b>Giants</b> and <b>bigheads</b> of Taller Sarandaca: <a href=\"https://sarandaca.com/taller-sarandaca/gegants/llistat-de-gegants/\">list of giants</a> · <a href=\"https://sarandaca.com/taller-sarandaca/capgrossosseriats/\">bigheads</a>", "f2": "<b>Dragons</b> and <b>carnival figures</b>: <a href=\"https://sarandaca.com/dracs/\">dragons</a> · <a href=\"https://sarandaca.com/taller-sarandaca/carnestoltes/\">carnival figures</a>", "f3": "<b>Shows</b>: <a href=\"https://sarandaca.com/companyia\">sarandaca.com/companyia</a> · Website: <a href=\"https://sarandaca.com\">sarandaca.com</a>", "credit": "We will soon add photos with your permission and the credit you tell us. You can also send them to us."}, "fr": {"h_mill": "Proposez des améliorations", "p_mill": "Cette page est la vôtre : si vous voulez la modifier ou ajouter des rubriques, photos, vidéos, un logo ou des liens, dites-le-nous. Tout est gratuit, sans condition ni cotisation.", "b_mill": "Proposer une amélioration", "h_col": "Collaborer avec Altigran", "p_col": "Altigran est une archive ouverte des géants du monde. Vous pouvez nous envoyer photos, documents, vidéos, nouveautés et dates de sorties via le formulaire « Participa ».", "visita": "Envoyer du matériel", "h_fig": "Les figures", "h_fotos": "Photos", "h_dates": "Fêtes et dates", "rol": "Atelier et compagnie · Granollers (Catalogne)", "p_qui": "Sarandaca est un espace de création qui associe coutumes et musique traditionnelles dans des spectacles pour écoles, rues et scènes, et un atelier qui crée des figures festives.<br><br>Brouillon proposé par Altigran : votre page, faite à partir d'informations publiques. Dites-nous quoi changer avant de la publier.", "f1": "<b>Géants</b> et <b>grosses têtes</b> du Taller Sarandaca : <a href=\"https://sarandaca.com/taller-sarandaca/gegants/llistat-de-gegants/\">liste des géants</a> · <a href=\"https://sarandaca.com/taller-sarandaca/capgrossosseriats/\">grosses têtes</a>", "f2": "<b>Dragons</b> et <b>figures de carnaval</b> : <a href=\"https://sarandaca.com/dracs/\">dragons</a> · <a href=\"https://sarandaca.com/taller-sarandaca/carnestoltes/\">carnaval</a>", "f3": "<b>Spectacles</b> : <a href=\"https://sarandaca.com/companyia\">sarandaca.com/companyia</a> · Site : <a href=\"https://sarandaca.com\">sarandaca.com</a>", "credit": "Nous ajouterons bientôt des photos avec votre autorisation et le crédit que vous nous indiquerez. Vous pouvez aussi nous en envoyer."}, "pt": {"h_mill": "Proponha melhorias", "p_mill": "Esta página é vossa: se quiserem alterá-la ou acrescentar secções, fotos, vídeos, um logótipo ou ligações, digam-nos e fazemo-lo. Tudo é gratuito, sem condições nem quotas.", "b_mill": "Propor uma melhoria", "h_col": "Colabore com o Altigran", "p_col": "O Altigran é um arquivo aberto dos gigantes do mundo. Podem enviar-nos fotos, documentos, vídeos, novidades e datas de saídas pelo formulário «Participa».", "visita": "Enviar material", "h_fig": "As figuras", "h_fotos": "Fotos", "h_dates": "Festas e datas", "rol": "Oficina e companhia · Granollers (Catalunha)", "p_qui": "A Sarandaca é um espaço de criação que combina costumes e música tradicionais em espetáculos para escolas, ruas e palcos, e uma oficina que cria figuras festivas.<br><br>Rascunho proposto pela Altigran: a vossa página, feita com informação pública. Digam-nos o que alterar antes de a publicar.", "f1": "<b>Gigantes</b> e <b>cabeçudos</b> do Taller Sarandaca: <a href=\"https://sarandaca.com/taller-sarandaca/gegants/llistat-de-gegants/\">lista de gigantes</a> · <a href=\"https://sarandaca.com/taller-sarandaca/capgrossosseriats/\">cabeçudos</a>", "f2": "<b>Dragões</b> e <b>figuras de carnaval</b>: <a href=\"https://sarandaca.com/dracs/\">dragões</a> · <a href=\"https://sarandaca.com/taller-sarandaca/carnestoltes/\">carnaval</a>", "f3": "<b>Espetáculos</b>: <a href=\"https://sarandaca.com/companyia\">sarandaca.com/companyia</a> · Site: <a href=\"https://sarandaca.com\">sarandaca.com</a>", "credit": "Em breve acrescentaremos fotos com a vossa autorização e o crédito que nos indicarem. Se quiserem, podem enviá-las."}};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['ca','es','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
+ try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}
+ var n=(navigator.language||'').slice(0,2);if(T[n])return n;return 'ca';}
+posa(tria());
+</script>
+</body>
+</html>
