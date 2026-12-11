@@ -354,7 +354,7 @@ function paint(j){
 document.querySelectorAll('[data-ajuda]').forEach(function(box){var l=lg(box);box.className='aj';box.textContent='';
 var ll=(j.llista||[]).map(function(p){return {p:p,t:tr(TR.pais,p.pais,l)}}).sort(function(a,b){return cmp(a.t,b.t,l)});
 ll.forEach(function(o){var p=o.p;var d=document.createElement('details');var sm=document.createElement('summary');sm.textContent=o.t+' ('+p.n+')';d.appendChild(sm);var ul=document.createElement('ul');
-(p.gent||[]).slice().sort(function(a,b){return cmp(nom(a.nom),nom(b.nom),l)}).forEach(function(g){var li=document.createElement('li');var e=ext(g);if(/Consolat General de les Filipines/.test(g.nom)){li.style.cssText='background:#fff3b0;color:#222;border-radius:6px;padding:.2em .5em'}var url=g.url&&/^https?:/.test(g.url)?g.url:'';
+(p.gent||[]).slice().sort(function(a,b){return cmp(nom(a.nom),nom(b.nom),l)}).forEach(function(g){var li=document.createElement('li');var e=ext(g);var url=g.url&&/^https?:/.test(g.url)?g.url:'';
 if(e&&e.pagina){url='https://altigran.org/'+e.pagina}
 if(url){var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='gr';a.textContent=nom(g.nom);li.appendChild(a)}else{li.appendChild(document.createTextNode(nom(g.nom)))}
 if(g.rol){var s=document.createElement('span');s.className='sm';s.textContent=' · '+tr(TR.rol,g.rol,l);li.appendChild(s)}
