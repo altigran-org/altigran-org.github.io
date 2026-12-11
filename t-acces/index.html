@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Prova d'accés</title>
+<style>
+body{margin:0;background:#FBF6EE;color:#1F1F1F;font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px}
+h1{color:#B5451B;font-size:26px}h2{font-size:20px;margin-top:30px}
+input,button{font:18px Arial;padding:10px;margin:4px 0;width:100%;box-sizing:border-box}
+button{background:#B5451B;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+pre{background:#fff;border:1px solid #e6dccd;padding:12px;white-space:pre-wrap}
+.sm{font-size:15px;color:#5b5b5b}
+</style></head>
+<body><main>
+<h1>Prova d'accés (no públic)</h1>
+<p class="sm">Pàgina de prova, sense enllaç des del web. No hi ha cap contingut restringit encara: només comprova el codi i el nivell.</p>
+<h2>1. Comprova un codi</h2>
+<input id="c" placeholder="Codi (XXXXX-XXXXX)" autocomplete="off">
+<button id="b1">Comprova</button>
+<pre id="r1">—</pre>
+<h2>2. Posar a 1 (foto principal)</h2>
+<input id="f" placeholder="Número de fitxa" inputmode="numeric">
+<input id="p" placeholder="Nom de la foto o número">
+<input id="w" type="password" placeholder="Contrasenya" autocomplete="off">
+<button id="b2">Posar a 1</button>
+<pre id="r2">—</pre>
+<p class="sm">«Posar a 1» només deixa la petició en una cua; la BD no es toca des d'aquí (hi entra un script a Pendents).</p>
+</main>
+<script>
+const W='https://altigran-acces.jaumevgn.workers.dev';
+async function post(path,body){try{const r=await fetch(W+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return {s:r.status,j}}catch(e){return {s:0,j:{error:'sense connexió'}}}}
+document.getElementById('b1').onclick=async()=>{const o=await post('/acces/nivell',{codi:document.getElementById('c').value});
+ document.getElementById('r1').textContent=o.j.ok?('Hola '+o.j.nom+'\nNivell: '+o.j.nivell+'\nApartats: '+((o.j.apartats||[]).join(', ')||'(cap d\'especial)')):('Codi no vàlid o caducat ('+o.s+')');};
+document.getElementById('b2').onclick=async()=>{const o=await post('/posar1',{pwd:document.getElementById('w').value,fitxa:document.getElementById('f').value,foto:document.getElementById('p').value});
+ document.getElementById('r2').textContent=o.j.ok?'Petició rebuda (a la cua).':('Rebutjat ('+o.s+')');document.getElementById('w').value='';};
+</script></body></html>
