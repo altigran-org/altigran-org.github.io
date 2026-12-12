@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "d": "2026-12-12",
+      "s": "i",
+      "u": "https://altigran.org/agruca/",
+      "t": {
+        "ca": "Nova pàgina: AGruCA, l’Asociación Grupo Cultural Aserrí (Costa Rica), amb Alonso Murillo com a representant d’Altigran a Costa Rica.",
+        "es": "Nueva página: AGruCA, la Asociación Grupo Cultural Aserrí (Costa Rica), con Alonso Murillo como representante de Altigran en Costa Rica.",
+        "en": "New page: AGruCA, the Asociación Grupo Cultural Aserrí (Costa Rica), with Alonso Murillo as Altigran’s representative in Costa Rica.",
+        "fr": "Nouvelle page : AGruCA, l’Asociación Grupo Cultural Aserrí (Costa Rica), avec Alonso Murillo comme représentant d’Altigran au Costa Rica.",
+        "pt": "Nova página: AGruCA, a Asociación Grupo Cultural Aserrí (Costa Rica), com Alonso Murillo como representante do Altigran na Costa Rica."
+      }
+    },
+    {
       "d": "2026-12-11",
       "s": "i",
       "u": "https://altigran.org/?lang=tl",

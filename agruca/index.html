@@ -47,7 +47,7 @@
   <ul><li>(pendiente: las figuras y mascaradas que AGruCA quiera presentar)</li></ul>
   <h2 data-t="h_fotos"></h2><p data-t="p_fotos"></p><p><em>(pendiente: las fotos que nos envíen, con su crédito)</em></p>
     <h2 data-t="h_on"></h2>
-  <ul><li><span data-t="web"></span>: <a href="https://agrucacr.wixsite.com/agrucacr/inicio" target="_blank" rel="noopener">agrucacr.wixsite.com/agrucacr</a></li><li><span data-t="correu"></span>: <strong>agruca@altigran.org</strong><br><small data-t="correu_nota"></small></li></ul>
+  <ul><li><span data-t="web"></span>: <a href="https://agrucacr.wixsite.com/agrucacr/inicio" target="_blank" rel="noopener">agrucacr.wixsite.com/agrucacr</a></li><li><span data-t="correu"></span>: <a href="mailto:agruca@altigran.org">agruca@altigran.org</a> · <a href="mailto:grupoculturalaserri@gmail.com">grupoculturalaserri@gmail.com</a><br><small data-t="correu_nota"></small></li></ul>
   <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
   <a class="boto" href="mailto:info@altigran.org?subject=Proposta%20de%20millora" data-t="b_mill"></a>
   <h2 data-t="h_col"></h2><p data-t="p_col"></p>
@@ -67,7 +67,7 @@ function posa(l){document.documentElement.lang=l;
  document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});}
 var d=document.getElementById('idiomes');
 ['ca','es','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
-var OV={"nom": "AGruCA · Asociación Grupo Cultural Aserrí", "rol": "Aserrí, Costa Rica · Mascaradas de Costa Rica", "p_qui": "La Asociación Grupo Cultural Aserrí (AGruCA), de Aserrí (Costa Rica), nos presenta su trabajo y nos ofrece fotos de las mascaradas costarricenses. Su presidente es Alonso Murillo Valverde. (Texto de borrador: AGruCA lo corrige y añade lo que quiera.)"},MOS={"ca": "Esborrany proposat per Altigran: la teva pàgina, feta amb les dades i fotos que ja tenim. Digues-nos què canviar.", "es": "Borrador propuesto por Altigran: tu página, hecha con los datos y fotos que ya tenemos. Dinos qué cambiar.", "en": "Draft proposed by Altigran: your page, made with the data and photos we already have. Tell us what to change."};
+var OV={"nom": "AGruCA · Asociación Grupo Cultural Aserrí", "rol": "Aserrí, Costa Rica · Mascaradas de Costa Rica", "correu_nota": "La dirección agruca@altigran.org reenvía los mensajes al buzón de AGruCA; la otra es la habitual del grupo.", "p_qui": "La Asociación Grupo Cultural Aserrí (AGruCA), de Aserrí (Costa Rica), nos presenta su trabajo y nos ofrece fotos de las mascaradas costarricenses. Su presidente es Alonso Murillo Valverde, representante de Altigran en Costa Rica. (Texto de borrador: AGruCA lo corrige y añade lo que quiera.)"},MOS={"ca": "Esborrany proposat per Altigran: la teva pàgina, feta amb les dades i fotos que ja tenim. Digues-nos què canviar.", "es": "Borrador propuesto por Altigran: tu página, hecha con los datos y fotos que ya tenemos. Dinos qué cambiar.", "en": "Draft proposed by Altigran: your page, made with the data and photos we already have. Tell us what to change."};
 for(var _l in T){for(var _k in OV){T[_l][_k]=OV[_k];}T[_l].mostra=MOS[_l]||MOS.en;T[_l].pend=({ca:'(el teu vincle: pendent de confirmar)',es:'(tu enlace: pendiente de confirmar)'}[_l]||'(your link: to be confirmed)');}
 var PROPI='es';
 function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
