@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associació Joves Geganters de Manresa · Altigran</title>
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .titol { flex:1; min-width:200px; } .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; } h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .galeria { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-top:14px; align-items:start; }
+  .galeria figure { margin:0; background:#fff; border:1px solid #d6e0ee; border-radius:6px; padding:8px; }
+  .galeria img { width:100%; height:auto; display:block; border-radius:3px; }
+  .galeria figcaption { font-size:14px; padding:8px 2px 2px; }
+  .galeria figcaption b { font-family:Georgia,serif; font-size:16px; display:block; }
+  ul { padding-left:22px; } a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="titol"><b>Associació Joves Geganters de Manresa</b><span data-t="rol"></span></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1>Associació Joves Geganters de Manresa</h1>
+  <p class="rol" data-t="rol"></p>
+  <p data-t="p_qui"></p>
+  <h2 data-t="h_fig"></h2><ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li><li data-t="f5"></li><li data-t="f6"></li></ul>
+  
+  <h2 data-t="h_fotos"></h2>
+  <div class="galeria"><figure><img src="fotos/aura-marti.jpg" alt="aura-marti"><figcaption><b data-t="c1"></b></figcaption></figure><figure><img src="fotos/aura-petita.jpg" alt="aura-petita"><figcaption><b data-t="c2"></b></figcaption></figure><figure><img src="fotos/plomes-estarrufat.jpg" alt="plomes-estarrufat"><figcaption><b data-t="c3"></b></figcaption></figure><figure><img src="fotos/cep-vinya.jpg" alt="cep-vinya"><figcaption><b data-t="c4"></b></figcaption></figure><figure><img src="fotos/andreu.jpg" alt="andreu"><figcaption><b data-t="c5"></b></figcaption></figure><figure><img src="fotos/blanca.jpg" alt="blanca"><figcaption><b data-t="c6"></b></figcaption></figure><figure><img src="fotos/india.jpg" alt="india"><figcaption><b data-t="c7"></b></figcaption></figure><figure><img src="fotos/laia.jpg" alt="laia"><figcaption><b data-t="c8"></b></figcaption></figure></div>
+  <p><small data-t="credit"></small></p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Joves%20Geganters%20de%20Manresa" data-t="b_mill"></a>
+  <h2 data-t="h_col"></h2><p data-t="p_col"></p>
+  <a class="boto" href="https://altigran.org/participa.html" data-t="visita"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)</footer>
+</main>
+<script>
+var T={"ca": {"h_mill": "Proposa millores", "p_mill": "Aquesta pàgina és vostra: si voleu canviar-la o afegir-hi seccions, fotos, vídeos, un logo o vincles, ens ho dieu i ho fem. Tot és gratuït, sense condicions ni quotes.", "b_mill": "Proposa una millora", "h_col": "Col·labora amb Altigran", "p_col": "Altigran és un arxiu obert dels gegants del món. Ens podeu enviar fotos, documents, vídeos, novetats i dates de sortides pel formulari «Participa».", "visita": "Envia material", "h_fig": "Les figures", "h_fotos": "Fotos", "h_dates": "Festes i dates", "rol": "Colla gegantera · Manresa (Catalunya)", "p_qui": "L'Associació Joves Geganters de Manresa és una colla gegantera de la ciutat de Manresa, a Catalunya. Aquestes són les seves figures: gegants, geganta petita, gegantons, nans, capgròs i gegantones.", "f1": "<b>Aura i Martí</b>, gegants: obra de Toni Mujal (Martí, 2023; Aura, 2026).", "f2": "<b>Aura petita</b>, geganta petita: Toni Mujal, 2021.", "f3": "<b>Plomes i Estarrufat</b>, gegantons: Ventura &amp; Hosta (Plomes, 2022; Estarrufat, 2025).", "f4": "<b>Cep i Vinya</b>, nans: Eolian Castro, 2026.", "f5": "<b>Andreu</b>, capgròs: Ventura &amp; Hosta, 2020.", "f6": "<b>Blanca, India i Laia</b>, gegantones: Ventura &amp; Hosta (2018, 2019 i 2020).", "c1": "Aura i Martí", "c2": "Aura petita", "c3": "Plomes i Estarrufat", "c4": "Cep i Vinya", "c5": "Andreu", "c6": "Blanca", "c7": "India", "c8": "Laia", "credit": "Fotos: Associació Joves Geganters de Manresa. Publicades amb el seu permís. Gràcies per respectar-ho."}, "es": {"h_mill": "Propón mejoras", "p_mill": "Esta página es vuestra: si queréis cambiarla o añadir secciones, fotos, vídeos, un logo o enlaces, decídnoslo y lo hacemos. Todo es gratuito, sin condiciones ni cuotas.", "b_mill": "Propón una mejora", "h_col": "Colabora con Altigran", "p_col": "Altigran es un archivo abierto de los gigantes del mundo. Podéis enviarnos fotos, documentos, vídeos, novedades y fechas de salidas por el formulario «Participa».", "visita": "Enviar material", "h_fig": "Las figuras", "h_fotos": "Fotos", "h_dates": "Fiestas y fechas", "rol": "Comparsa gigantera · Manresa (Cataluña)", "p_qui": "La Associació Joves Geganters de Manresa es una comparsa gigantera de la ciudad de Manresa, en Cataluña. Estas son sus figuras: gigantes, gigante pequeña, gigantillos, enanos, cabezudo y gigantas.", "f1": "<b>Aura y Martí</b>, gigantes: obra de Toni Mujal (Martí, 2023; Aura, 2026).", "f2": "<b>Aura petita</b>, gigante pequeña: Toni Mujal, 2021.", "f3": "<b>Plomes y Estarrufat</b>, gigantillos: Ventura &amp; Hosta (Plomes, 2022; Estarrufat, 2025).", "f4": "<b>Cep y Vinya</b>, enanos: Eolian Castro, 2026.", "f5": "<b>Andreu</b>, cabezudo: Ventura &amp; Hosta, 2020.", "f6": "<b>Blanca, India y Laia</b>, gigantas: Ventura &amp; Hosta (2018, 2019 y 2020).", "c1": "Aura y Martí", "c2": "Aura petita", "c3": "Plomes i Estarrufat", "c4": "Cep i Vinya", "c5": "Andreu", "c6": "Blanca", "c7": "India", "c8": "Laia", "credit": "Fotos: Associació Joves Geganters de Manresa. Publicadas con su permiso. Gracias por respetarlo."}, "en": {"h_mill": "Suggest improvements", "p_mill": "This page is yours: if you want to change it or add sections, photos, videos, a logo or links, tell us and we will do it. Everything is free, with no conditions or fees.", "b_mill": "Suggest an improvement", "h_col": "Work with Altigran", "p_col": "Altigran is an open archive of the giants of the world. You can send us photos, documents, videos, news and dates of outings through the «Participa» form.", "visita": "Send material", "h_fig": "The figures", "h_fotos": "Photos", "h_dates": "Festivals and dates", "rol": "Giants group · Manresa (Catalonia)", "p_qui": "The Associació Joves Geganters de Manresa is a giants group in the city of Manresa, Catalonia. These are its figures: giants, a small giantess, small giants, dwarfs, a big head and giantesses.", "f1": "<b>Aura and Martí</b>, giants: by Toni Mujal (Martí, 2023; Aura, 2026).", "f2": "<b>Aura petita</b>, small giantess: Toni Mujal, 2021.", "f3": "<b>Plomes and Estarrufat</b>, small giants: Ventura &amp; Hosta (Plomes, 2022; Estarrufat, 2025).", "f4": "<b>Cep and Vinya</b>, dwarfs: Eolian Castro, 2026.", "f5": "<b>Andreu</b>, big head: Ventura &amp; Hosta, 2020.", "f6": "<b>Blanca, India and Laia</b>, giantesses: Ventura &amp; Hosta (2018, 2019 and 2020).", "c1": "Aura and Martí", "c2": "Aura petita", "c3": "Plomes i Estarrufat", "c4": "Cep i Vinya", "c5": "Andreu", "c6": "Blanca", "c7": "India", "c8": "Laia", "credit": "Photos: Associació Joves Geganters de Manresa. Published with their permission. Thank you for respecting it."}, "fr": {"h_mill": "Proposez des améliorations", "p_mill": "Cette page est la vôtre : si vous voulez la modifier ou ajouter des rubriques, photos, vidéos, un logo ou des liens, dites-le-nous. Tout est gratuit, sans condition ni cotisation.", "b_mill": "Proposer une amélioration", "h_col": "Collaborer avec Altigran", "p_col": "Altigran est une archive ouverte des géants du monde. Vous pouvez nous envoyer photos, documents, vidéos, nouveautés et dates de sorties via le formulaire « Participa ».", "visita": "Envoyer du matériel", "h_fig": "Les figures", "h_fotos": "Photos", "h_dates": "Fêtes et dates", "rol": "Groupe de géants · Manresa (Catalogne)", "p_qui": "L'Associació Joves Geganters de Manresa est un groupe de géants de la ville de Manresa, en Catalogne. Voici ses figures : géants, petite géante, petits géants, nains, grosse tête et géantes.", "f1": "<b>Aura et Martí</b>, géants : œuvre de Toni Mujal (Martí, 2023 ; Aura, 2026).", "f2": "<b>Aura petita</b>, petite géante : Toni Mujal, 2021.", "f3": "<b>Plomes et Estarrufat</b>, petits géants : Ventura &amp; Hosta (Plomes, 2022 ; Estarrufat, 2025).", "f4": "<b>Cep et Vinya</b>, nains : Eolian Castro, 2026.", "f5": "<b>Andreu</b>, grosse tête : Ventura &amp; Hosta, 2020.", "f6": "<b>Blanca, India et Laia</b>, géantes : Ventura &amp; Hosta (2018, 2019 et 2020).", "c1": "Aura et Martí", "c2": "Aura petita", "c3": "Plomes i Estarrufat", "c4": "Cep i Vinya", "c5": "Andreu", "c6": "Blanca", "c7": "India", "c8": "Laia", "credit": "Photos : Associació Joves Geganters de Manresa. Publiées avec leur autorisation. Merci de le respecter."}, "pt": {"h_mill": "Proponha melhorias", "p_mill": "Esta página é vossa: se quiserem alterá-la ou acrescentar secções, fotos, vídeos, um logótipo ou ligações, digam-nos e fazemo-lo. Tudo é gratuito, sem condições nem quotas.", "b_mill": "Propor uma melhoria", "h_col": "Colabore com o Altigran", "p_col": "O Altigran é um arquivo aberto dos gigantes do mundo. Podem enviar-nos fotos, documentos, vídeos, novidades e datas de saídas pelo formulário «Participa».", "visita": "Enviar material", "h_fig": "As figuras", "h_fotos": "Fotos", "h_dates": "Festas e datas", "rol": "Grupo de gigantes · Manresa (Catalunha)", "p_qui": "A Associació Joves Geganters de Manresa é um grupo de gigantes da cidade de Manresa, na Catalunha. Estas são as suas figuras: gigantes, gigante pequena, gigantones, anões, cabeçudo e gigantas.", "f1": "<b>Aura e Martí</b>, gigantes: obra de Toni Mujal (Martí, 2023; Aura, 2026).", "f2": "<b>Aura petita</b>, gigante pequena: Toni Mujal, 2021.", "f3": "<b>Plomes e Estarrufat</b>, gigantones: Ventura &amp; Hosta (Plomes, 2022; Estarrufat, 2025).", "f4": "<b>Cep e Vinya</b>, anões: Eolian Castro, 2026.", "f5": "<b>Andreu</b>, cabeçudo: Ventura &amp; Hosta, 2020.", "f6": "<b>Blanca, India e Laia</b>, gigantas: Ventura &amp; Hosta (2018, 2019 e 2020).", "c1": "Aura e Martí", "c2": "Aura petita", "c3": "Plomes i Estarrufat", "c4": "Cep i Vinya", "c5": "Andreu", "c6": "Blanca", "c7": "India", "c8": "Laia", "credit": "Fotos: Associació Joves Geganters de Manresa. Publicadas com a sua autorização. Obrigado por o respeitar."}};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['ca','es','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
+ try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}
+ var n=(navigator.language||'').slice(0,2);if(T[n])return n;return 'ca';}
+posa(tria());
+</script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

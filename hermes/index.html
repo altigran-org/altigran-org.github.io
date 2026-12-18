@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Arroyo · Casa de las Mojigangas · Altigran</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .titol { flex:1; min-width:200px; } .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; } h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .galeria { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-top:14px; align-items:start; }
+  .galeria figure { margin:0; background:#fff; border:1px solid #d6e0ee; border-radius:6px; padding:8px; }
+  .galeria img, .galeria video { width:100%; height:auto; display:block; border-radius:3px; }
+  .galeria figcaption { font-size:14px; padding:8px 2px 2px; }
+  .galeria figcaption b { font-family:Georgia,serif; font-size:16px; display:block; }
+  a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="titol"><b>Hermes Arroyo</b><span data-t="rol"></span></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1>Hermes Arroyo</h1>
+  <p class="rol" data-t="rol"></p>
+  <h2 data-t="h_qui"></h2><p data-t="p_qui"></p>
+  <h2 data-t="h_taller"></h2><p data-t="p_taller"></p>
+  <div class="galeria">
+    <figure><video controls preload="metadata" poster="fotos/taller-poster.jpg" playsinline><source src="fotos/taller-mini-mojigangas.mp4" type="video/mp4"></video><figcaption><b data-t="c_video"></b></figcaption></figure>
+    <figure><img src="fotos/mojigangas-mini.jpg" alt="Mojigangas"><figcaption><b data-t="c_mini"></b></figcaption></figure>
+  </div>
+  <h2 data-t="h_fotos"></h2>
+  <div class="galeria">
+    <figure><img src="fotos/catrin-desfile.jpg" alt="Calavera catrín"><figcaption><b data-t="c_desfile"></b></figcaption></figure>
+    <figure><img src="fotos/catrin-portal.jpg" alt="Calavera catrín"><figcaption><b data-t="c_portal"></b></figcaption></figure>
+    <figure><img src="fotos/mojigangas-musicos.jpg" alt="Mojigangas y músicos"><figcaption><b data-t="c_musicos"></b></figcaption></figure>
+  </div>
+  <p><small data-t="credit"></small></p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Hermes%20Arroyo" data-t="b_mill"></a>
+  <h2 data-t="h_col"></h2><p data-t="p_col"></p>
+  <a class="boto" href="https://altigran.org/participa.html" data-t="visita"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)</footer>
+</main>
+<script>
+var T={
+es:{rol:"Casa de las Mojigangas · San Miguel de Allende (México)",h_qui:"Quién es Hermes",p_qui:"Hermes Arroyo y Alfredo tienen la Casa de las Mojigangas, en San Miguel de Allende (México), un taller y casa de mojigangas, los gigantes de papel y tela de la tradición mexicana.",h_taller:"El taller",p_taller:"Visitantes pintan mini mojigangas en el taller de la Casa de las Mojigangas.",c_video:"Taller de mini mojigangas",c_mini:"Una mini mojiganga recién pintada",h_fotos:"Mojigangas y calaveras",c_desfile:"Calavera catrín en el desfile",c_portal:"La calavera catrín en el taller",c_musicos:"Mojigangas con músicos",credit:"Fotos y vídeo: Hermes Arroyo · Casa de las Mojigangas. Publicados con su permiso. Gracias por respetarlo.",h_mill:"Propón mejoras",p_mill:"Esta página es vuestra: si queréis cambiarla o añadir secciones, fotos, vídeos, un logo o enlaces, decídnoslo y lo hacemos. Todo es gratuito, sin condiciones ni cuotas.",b_mill:"Propón una mejora",h_col:"Colabora con Altigran",p_col:"Altigran es un archivo abierto de los gigantes del mundo. Podéis enviarnos fotos, documentos, vídeos, novedades y fechas de salidas por el formulario «Participa».",visita:"Enviar material"},
+ca:{rol:"Casa de las Mojigangas · San Miguel de Allende (Mèxic)",h_qui:"Qui és Hermes",p_qui:"Hermes Arroyo i Alfredo tenen la Casa de las Mojigangas, a San Miguel de Allende (Mèxic), un taller i casa de mojigangas, els gegants de paper i tela de la tradició mexicana.",h_taller:"El taller",p_taller:"Visitants pinten mini mojigangas al taller de la Casa de las Mojigangas.",c_video:"Taller de mini mojigangas",c_mini:"Una mini mojiganga recent pintada",h_fotos:"Mojigangas i calaveres",c_desfile:"Calavera catrín a la desfilada",c_portal:"La calavera catrín al taller",c_musicos:"Mojigangas amb músics",credit:"Fotos i vídeo: Hermes Arroyo · Casa de las Mojigangas. Publicats amb el seu permís. Gràcies per respectar-ho.",h_mill:"Proposa millores",p_mill:"Aquesta pàgina és vostra: si voleu canviar-la o afegir-hi seccions, fotos, vídeos, un logo o enllaços, ens ho dieu i ho fem. Tot és gratuït, sense condicions ni quotes.",b_mill:"Proposa una millora",h_col:"Col·labora amb Altigran",p_col:"Altigran és un arxiu obert dels gegants del món. Ens podeu enviar fotos, documents, vídeos, novetats i dates de sortides pel formulari «Participa».",visita:"Envia material"},
+en:{rol:"Casa de las Mojigangas · San Miguel de Allende (Mexico)",h_qui:"Who is Hermes",p_qui:"Hermes Arroyo and Alfredo run the Casa de las Mojigangas in San Miguel de Allende (Mexico), a workshop and home of mojigangas, the paper and cloth giants of Mexican tradition.",h_taller:"The workshop",p_taller:"Visitors paint mini mojigangas in the workshop of the Casa de las Mojigangas.",c_video:"Mini mojiganga workshop",c_mini:"A freshly painted mini mojiganga",h_fotos:"Mojigangas and skulls",c_desfile:"Catrín skeleton in the parade",c_portal:"The catrín skeleton in the workshop",c_musicos:"Mojigangas with musicians",credit:"Photos and video: Hermes Arroyo · Casa de las Mojigangas. Published with his permission. Thank you for respecting it.",h_mill:"Suggest improvements",p_mill:"This page is yours: if you want to change it or add sections, photos, videos, a logo or links, tell us and we will do it. Everything is free, with no conditions or fees.",b_mill:"Suggest an improvement",h_col:"Work with Altigran",p_col:"Altigran is an open archive of the giants of the world. You can send us photos, documents, videos, news and dates of outings through the «Participa» form.",visita:"Send material"},
+fr:{rol:"Casa de las Mojigangas · San Miguel de Allende (Mexique)",h_qui:"Qui est Hermes",p_qui:"Hermes Arroyo et Alfredo tiennent la Casa de las Mojigangas, à San Miguel de Allende (Mexique), atelier et maison de mojigangas, les géants de papier et de tissu de la tradition mexicaine.",h_taller:"L'atelier",p_taller:"Des visiteurs peignent de mini mojigangas dans l'atelier de la Casa de las Mojigangas.",c_video:"Atelier de mini mojigangas",c_mini:"Une mini mojiganga fraîchement peinte",h_fotos:"Mojigangas et crânes",c_desfile:"Squelette catrín dans le défilé",c_portal:"Le squelette catrín dans l'atelier",c_musicos:"Mojigangas avec des musiciens",credit:"Photos et vidéo : Hermes Arroyo · Casa de las Mojigangas. Publiées avec son autorisation. Merci de le respecter.",h_mill:"Proposez des améliorations",p_mill:"Cette page est la vôtre : si vous voulez la modifier ou ajouter des rubriques, photos, vidéos, un logo ou des liens, dites-le-nous. Tout est gratuit, sans condition ni cotisation.",b_mill:"Proposer une amélioration",h_col:"Collaborer avec Altigran",p_col:"Altigran est une archive ouverte des géants du monde. Vous pouvez nous envoyer photos, documents, vidéos, nouveautés et dates de sorties via le formulaire « Participa ».",visita:"Envoyer du matériel"},
+pt:{rol:"Casa de las Mojigangas · San Miguel de Allende (México)",h_qui:"Quem é Hermes",p_qui:"Hermes Arroyo e Alfredo têm a Casa de las Mojigangas, em San Miguel de Allende (México), oficina e casa de mojigangas, os gigantes de papel e tecido da tradição mexicana.",h_taller:"A oficina",p_taller:"Visitantes pintam mini mojigangas na oficina da Casa de las Mojigangas.",c_video:"Oficina de mini mojigangas",c_mini:"Uma mini mojiganga acabada de pintar",h_fotos:"Mojigangas e caveiras",c_desfile:"Caveira catrín no desfile",c_portal:"A caveira catrín na oficina",c_musicos:"Mojigangas com músicos",credit:"Fotos e vídeo: Hermes Arroyo · Casa de las Mojigangas. Publicados com a sua autorização. Obrigado por o respeitar.",h_mill:"Proponha melhorias",p_mill:"Esta página é vossa: se quiserem alterá-la ou acrescentar secções, fotos, vídeos, um logótipo ou ligações, digam-nos e fazemo-lo. Tudo é gratuito, sem condições nem quotas.",b_mill:"Propor uma melhoria",h_col:"Colabore com o Altigran",p_col:"O Altigran é um arquivo aberto dos gigantes do mundo. Podem enviar-nos fotos, documentos, vídeos, novidades e datas de saídas pelo formulário «Participa».",visita:"Enviar material"}
+};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['ca','es','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
+ try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}
+ var n=(navigator.language||'').slice(0,2);if(T[n])return n;return 'es';}
+posa(tria());
+</script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
