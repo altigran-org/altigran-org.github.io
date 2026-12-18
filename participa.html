@@ -31,7 +31,7 @@ textarea{min-height:110px}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 [hidden]{display:none!important}
 fieldset.nov{border:0;margin:.8em 0;padding:0}fieldset.nov legend{font-weight:600;margin-bottom:.3em}</style>
-<style id="bad1">.bad{outline:2px solid #c0392b;outline-offset:1px;border-color:#c0392b!important;background:#fdecea}.msg.bad{background:#fdecea;color:#8a1f11;font-weight:600}</style></head>
+<style id="bad1">.bad{outline:2px solid #c0392b;outline-offset:1px;border-color:#c0392b!important;background:#fdecea}.msg.bad{background:#fdecea;color:#8a1f11;font-weight:600}</style><style id="mob1">#filesbox{border:2px dashed var(--ac);border-radius:10px;padding:12px;margin:14px 0;background:#fffaf0}#filesbox label{font-weight:bold;font-size:17px}#filesbox label:before{content:"📷 "}#fil{width:100%;font-size:16px;padding:10px 0}#fil::file-selector-button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:bold 16px Arial;margin-right:10px}#fnames{font-size:14px;margin-top:6px;color:#333}.msg.okm{background:#e8f6ea;border:2px solid #2e7d32;color:#1b5e20;font-weight:700;font-size:18px;padding:18px}</style></head>
 <body>
 <main>
 <div class="top"><a href="index.html" id="back"></a><span class="lg" id="lg"></span></div>
@@ -48,7 +48,7 @@ fieldset.nov{border:0;margin:.8em 0;padding:0}fieldset.nov legend{font-weight:60
 <label for="aut" id="l_aut"></label><input type="text" id="aut" name="autor">
 <label for="lic" id="l_lic"></label>
 <select id="lic" name="permis"></select>
-<div id="filesbox" hidden><label for="fil" id="l_fil"></label><input type="file" id="fil" name="fitxers" multiple accept="image/*,video/*,.pdf"><div class="sm" id="s_fil"></div></div>
+<div id="filesbox" hidden><label for="fil" id="l_fil"></label><input type="file" id="fil" name="fitxers" multiple accept="image/*,video/*,.pdf"><div class="sm" id="s_fil"></div><div id="fnames"></div></div>
 <div class="hp"><label for="web2">Web</label><input type="text" id="web2" name="web2" tabindex="-1" autocomplete="off"></div>
 <fieldset class="nov" id="nov"><legend id="l_nov"></legend><label class="ck"><input type="radio" name="novetats" value="quan" checked><span id="l_nov1"></span></label><label class="ck"><input type="radio" name="novetats" value="15d"><span id="l_nov2"></span></label><label class="ck"><input type="radio" name="novetats" value="mes"><span id="l_nov3"></span></label></fieldset>
 <label class="ck"><input type="checkbox" id="ok" name="consentiment"><span id="l_ok"></span></label>
@@ -80,21 +80,23 @@ $('s_fil').textContent=t.sfil;$('go').textContent=t.go;$('priv').textContent=t.p
 $('lic').innerHTML='<option value="">'+t.p0+'</option><option value="1">'+t.p1+'</option><option value="2">'+t.p2+'</option><option value="3">'+t.p3+'</option>';
 $('lg').innerHTML=['ca','es','en','fr','pt','nl'].map(function(c){return '<a href="?l='+c+'"'+(c===L?' class="on"':'')+'>'+c.toUpperCase()+'</a>'}).join('');
 if(ENDPOINT)$('filesbox').hidden=false;else{$('s_fil').textContent=P[L];$('filesbox').hidden=false;$('fil').style.display='none';$('l_fil').style.display='none'}
+$('fil').addEventListener('change',function(){var a=[].map.call(this.files,function(x){return '✔ '+x.name});$('fnames').textContent=a.join('  ·  ')});
+function showOk(r,m){r.classList.remove('bad');r.classList.add('okm');r.textContent='✅ '+m;r.hidden=false;try{r.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}
 $('f').addEventListener('input',function(e){e.target.classList.remove('bad');if(e.target.parentNode)e.target.parentNode.classList.remove('bad')});
-$('f').addEventListener('submit',function(e){e.preventDefault();var r=$('res');r.hidden=true;
+$('f').addEventListener('submit',function(e){e.preventDefault();var r=$('res');r.hidden=true;r.classList.remove('okm');
  if($('web2').value)return;
  var f=$('f'),bad=[];['colla','pob','nom','em','lic','ok'].forEach(function(k){var el=$(k);el.classList.remove('bad');var wrap=k==='ok'?el.parentNode:el;wrap.classList.remove('bad');var miss=k==='ok'?!el.checked:(k==='em'?!/.+@.+\..+/.test(el.value):!String(el.value).trim());if(miss){wrap.classList.add('bad');bad.push(el)}});
  if(bad.length){r.textContent=t.err;r.hidden=false;r.classList.add('bad');bad[0].scrollIntoView({block:'center',behavior:'smooth'});try{bad[0].focus()}catch(x){}return}
  r.classList.remove('bad');
  var d={colla:$('colla').value,poblacio:$('pob').value,pais:$('pais').value,contacte:$('nom').value,email:$('em').value,descripcio:$('txt').value,enllacos:$('lnk').value,autor:$('aut').value,permis:$('lic').options[$('lic').selectedIndex].text,idioma:L,novetats:(document.querySelector('input[name=novetats]:checked')||{value:'quan'}).value};
  var fl=(ENDPOINT&&$('fil')&&$('fil').files)?$('fil').files:[];
- if(fl.length){var sb0=$('sub')||document.querySelector('#f button[type=submit]');if(sb0)sb0.disabled=true;var fd=new FormData();for(var i=0;i<fl.length;i++)fd.append('fitxers',fl[i]);fd.append('colla',d.colla);fd.append('poblacio',d.poblacio);fd.append('contacte',d.contacte);fd.append('email',d.email);fd.append('autor',d.autor);fd.append('permis',d.permis);fd.append('idioma',L);fetch(ENDPOINT,{method:'POST',body:fd}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){d.enllacos=(d.enllacos?d.enllacos+'\n':'')+'Fitxers pujats:\n'+((j&&j.urls)||[]).join('\n');if(sb0)sb0.disabled=false;envia()}).catch(function(){if(sb0)sb0.disabled=false;r.textContent='Error. '+MAIL;r.classList.add('bad');r.hidden=false});return}
+ if(fl.length){r.classList.remove('bad');r.textContent='⏳ …';r.hidden=false;var sb0=$('sub')||document.querySelector('#f button[type=submit]');if(sb0)sb0.disabled=true;var fd=new FormData();for(var i=0;i<fl.length;i++)fd.append('fitxers',fl[i]);fd.append('colla',d.colla);fd.append('poblacio',d.poblacio);fd.append('contacte',d.contacte);fd.append('email',d.email);fd.append('autor',d.autor);fd.append('permis',d.permis);fd.append('idioma',L);fetch(ENDPOINT,{method:'POST',body:fd}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){d.enllacos=(d.enllacos?d.enllacos+'\n':'')+'Fitxers pujats:\n'+((j&&j.urls)||[]).join('\n');if(sb0)sb0.disabled=false;envia()}).catch(function(){if(sb0)sb0.disabled=false;r.textContent='Error. '+MAIL;r.classList.add('bad');r.hidden=false});return}
  envia();
  function envia(){
  var b=H[L]+'\nOrigen: '+location.href.split('?')[0]+'\nIdioma: '+L.toUpperCase()+'\nData: '+new Date().toLocaleString('ca-ES')+'\n----------------------------------------\n\nColla / gegants: '+d.colla+'\nPoblacio: '+d.poblacio+'\nPais: '+d.pais+'\nContacte: '+d.contacte+' <'+d.email+'>\nAutor fotos/videos: '+d.autor+'\nPermis: '+d.permis+'\nNovetats per correu: '+({quan:'quan n\'hi hagi',"15d":'cada 15 dies',mes:'cada mes'})[d.novetats]+'\n\nDescripcio:\n'+d.descripcio+'\n\nEnllacos:\n'+d.enllacos+'\n\nDeclaro que soc l\'autor o tinc permis per enviar aquest material i autoritzo Altigran segons el permis indicat.';
  function mailFallback(){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('['+L.toUpperCase()+'] Altigran Participa · '+d.colla+' ('+d.poblacio+')')+'&body='+encodeURIComponent(b);
  r.innerHTML='';r.appendChild(document.createTextNode(t.mailn));var a=document.createElement('a');a.href='mailto:'+MAIL;a.textContent=MAIL;r.appendChild(a);r.hidden=false;}
- if(W3KEY){var sb=$('sub')||document.querySelector('#f button[type=submit]');if(sb)sb.disabled=true;fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'['+L.toUpperCase()+'] Altigran Participa \u00b7 '+d.colla+' ('+d.poblacio+')'+' [NOVETATS '+d.novetats+']',from_name:'Altigran Participa',name:d.contacte,email:d.email,message:b,botcheck:''})}).then(function(x){return x.json()}).then(function(j){if(sb)sb.disabled=false;if(j&&j.success){r.classList.remove('bad');r.textContent=t.sent;r.hidden=false;f.reset()}else{mailFallback()}}).catch(function(){if(sb)sb.disabled=false;mailFallback()})}else{mailFallback()}
+ if(W3KEY){var sb=$('sub')||document.querySelector('#f button[type=submit]');if(sb)sb.disabled=true;fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'['+L.toUpperCase()+'] Altigran Participa \u00b7 '+d.colla+' ('+d.poblacio+')'+' [NOVETATS '+d.novetats+']',from_name:'Altigran Participa',name:d.contacte,email:d.email,message:b,botcheck:''})}).then(function(x){return x.json()}).then(function(j){if(sb)sb.disabled=false;if(j&&j.success){showOk(r,t.sent);f.reset();$('fnames').textContent=''}else{mailFallback()}}).catch(function(){if(sb)sb.disabled=false;mailFallback()})}else{mailFallback()}
  }
 });
 })();</script>
