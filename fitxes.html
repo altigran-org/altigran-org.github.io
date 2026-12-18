@@ -95,7 +95,7 @@ function ok(u){return /^https?:\/\//i.test(u||'')}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function mk(f){
   var c=el('div','card'),nm=nz(f.colla)||nz(f.pob)||pn(f.pais)||(t.nn+' #'+f.id);
-  var h=el('h2'),k=cc(f.pais),ha=el('a','tl',nm);ha.href=FT+'?id='+f.id+'&l='+lang;h.appendChild(ha);if(k){var b=el('span','sg',k[1]);h.appendChild(b)}h.appendChild(el('span','nf','#'+f.id));c.appendChild(h);
+  var h=el('h2'),k=cc(f.pais),ha=el('a','tl',nm);ha.href=FT+'?id='+f.id+'&l='+lang;h.appendChild(ha);if(k){var b=el('span','sg',k[1]);h.appendChild(b)}h.appendChild(el('span','nf','#'+f.id));if(f.priv){var pv0=el('span','nf',' · PRIVAT: '+f.priv);pv0.style.cssText='color:#b00020;font-weight:700';h.appendChild(pv0)}c.appendChild(h);
   var w=[nz(f.pob),rg(f.pais),nz(f.prov),pn(f.pais)].filter(function(x,i,a){return x&&x!==nm&&a.indexOf(x)===i}).join(' · ');
   if(w)c.appendChild(el('p','w',w));
   (f.dates||[]).forEach(function(d){
@@ -136,6 +136,7 @@ function go(){
     if(q&&norm([f.colla,f.pob,f.prov,f.pais,pn(f.pais)].join(' ')).indexOf(q)<0)return false;
     return true;
   });
+  if(q){var sc0=function(f){var p=norm(f.pob||''),c=norm(f.colla||'');if(p===q)return 0;if(p.indexOf(q)===0)return 1;if(c.indexOf(q)>=0)return 2;if(p.indexOf(q)>=0)return 3;return 4};F=F.map(function(f,i){return [sc0(f),i,f]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]});}
   $('ll').textContent='';shown=0;$('cnt').textContent=F.length?t.cnt.replace('{n}',F.length):t.none;more();
 }
 function sc(s){s=''+(s||'');var L=s.replace(/[^A-Za-zÀ-ÿ]/g,'');if(L.length<12)return s;var U=L.replace(/[^A-ZÀ-Þ]/g,'').length;if(U/L.length<0.7)return s;
@@ -149,7 +150,7 @@ function init(d){
   var tm;$('q').oninput=function(){clearTimeout(tm);tm=setTimeout(go,200)};s.onchange=go;$('ck').onchange=go;$('mes').onclick=more;var pp=(new URLSearchParams(location.search).get('p')||'').toUpperCase();if(pp&&c[pp])s.value=pp;go();
 }
 if(window.__DADES)init(window.__DADES);
-else fetch('fitxes-publiques.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){window.__D=d;init(d)}).catch(function(){$('cnt').textContent='—'});
+else fetch('fitxes-publiques.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var o=null;try{o=JSON.parse(localStorage.getItem('altigran-acces')||'null')}catch(e){}if(!o||!o.codi||(o.nivell||0)<9)return d;return fetch('https://altigran-acces.jaumevgn.workers.dev/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:o.codi,id:'0'})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&j.camps){var seen={};d.fitxes.forEach(function(f){seen[f.id]=1});j.camps.forEach(function(c){var v=c.v;if(v&&!seen[v.id]){v.priv=v.est||'privat';v.fotos=[];d.fitxes.push(v)}})}return d}).catch(function(){return d})}).then(function(d){window.__D=d;init(d)}).catch(function(){$('cnt').textContent='—'});
 })();
 </script>
 <script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
