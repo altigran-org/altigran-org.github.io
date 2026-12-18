@@ -26,6 +26,7 @@ h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
 .fil label{font-size:16px;white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
 .card h2{font-size:20px;margin:0 0 2px}.card h2 a.tl{color:inherit;text-decoration:none}.card h2 a.tl:hover{color:var(--ac);text-decoration:underline}
+.nf{margin-left:10px;color:var(--mut);font:12px Arial;font-weight:normal;vertical-align:middle}
 .sg{display:inline-block;margin-left:10px;padding:1px 7px;border-radius:6px;background:var(--ac);color:#fff;font:bold 12px Arial;vertical-align:middle;letter-spacing:.5px}
 .card .w{color:var(--mut);font-size:16px;margin:0 0 6px}
 .dt{font-size:15px;margin:2px 0}
@@ -112,7 +113,7 @@ function show(d){
   if(!f||/^Context de pa/.test(f.pob||'')){m.appendChild(el('p',null,t.nf));return}
   var nm=nz(f.colla)||nz(f.pob)||pn(f.pais)||(t.nn+' #'+f.id);
   document.title='Altigran · '+nm;
-  var h=el('h1',null,nm),k=cc(f.pais);if(k){var sa=el('a','sg',k[1]);sa.href=FL+'?p='+k[0]+'&l='+lang;sa.title=pn(f.pais);sa.style.textDecoration='none';h.appendChild(sa)}m.appendChild(h);
+  var h=el('h1',null,nm),k=cc(f.pais);if(k){var sa=el('a','sg',k[1]);sa.href=FL+'?p='+k[0]+'&l='+lang;sa.title=pn(f.pais);sa.style.textDecoration='none';h.appendChild(sa)}h.appendChild(el('span','nf','#'+f.id));m.appendChild(h);
   var parts=[nz(f.pob),rg(f.pais),nz(f.prov),pn(f.pais)].filter(function(x,i,a){return x&&x!==nm&&a.indexOf(x)===i});
   if(parts.length)m.appendChild(el('p','fx',parts.join(' · ')));
   if((f.dates||[]).length){m.appendChild(el('h3',null,t.fe));
