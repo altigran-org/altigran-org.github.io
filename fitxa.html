@@ -107,6 +107,12 @@ var box=el('div',null,null);box.appendChild(el('h3',null,HT[lang]||HT.ca));var g
 j.fotos.forEach(function(x){var au=String(x.autor||x.origen||'Altigran').replace(/^\s*©\s*/,'');var it={f:'',autor:au,llic:x.permis||'—',n:x.comentari||''};arr.push(it);var b=el('button');b.type='button';var i=document.createElement('img');i.alt=nm+' · © '+au;b.appendChild(i);b.appendChild(el('span',null,'© '+au));b.onclick=function(){if(it.f)lb(arr,arr.indexOf(it),nm)};g.appendChild(b);
 fetch(W+'/acces/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:c,k:x.k})}).then(function(r){return r.ok?r.blob():null}).then(function(bl){if(bl){it.f=URL.createObjectURL(bl);i.src=it.f}else b.style.display='none'}).catch(function(){b.style.display='none'})});
 var ph=document.getElementById('pvf');if(ph)ph.appendChild(box)}).catch(function(){})}
+function privDades(f){var W='https://altigran-acces.jaumevgn.workers.dev',c='';try{var o=JSON.parse(localStorage.getItem('altigran-acces')||'null');c=o&&o.codi||''}catch(e){}if(!c)return;
+var HT={'coleccio':'Col·leccionisme','contacte':'Contactes (privat)','contacte-fitxa':'Contacte de la fitxa (privat)','contacte-ciag':'Contactes CIAG 2010 (privat)','arxiu-ciag-2010':'Arxiu CIAG 2010'},OR=['coleccio','arxiu-ciag-2010','contacte-fitxa','contacte','contacte-ciag'];
+fetch(W+'/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:c,id:f.id})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok||!j.camps||!j.camps.length)return;var box=$('pvd');if(!box)return;var by={};j.camps.forEach(function(x){(by[x.k]=by[x.k]||[]).push(x)});
+function val(p,v){String(v).split(/(https?:\/\/[^\s<>"']+)/).forEach(function(z,i){if(i%2){var a=el('a',null,z.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=z;a.target='_blank';a.rel='noopener nofollow';p.appendChild(a)}else if(z)p.appendChild(document.createTextNode(z))})}
+OR.concat(Object.keys(by).filter(function(k){return OR.indexOf(k)<0})).forEach(function(k){var a=by[k];if(!a)return;var h=el('h3',null,HT[k]||k);if(a.some(function(x){return x.n>=9}))h.appendChild(el('span','nf','privat · només Jaume'));else{var mn=Math.min.apply(null,a.map(function(x){return x.n||3}));h.appendChild(el('span','nf','nivell '+mn+'+'))}box.appendChild(h);
+a.forEach(function(x){var cd=el('div','card'),p=el('p','nt');var v=x.v;if(v&&typeof v==='object'){Object.keys(v).forEach(function(kk,i){if(i)p.appendChild(document.createElement('br'));var b=el('b',null,kk+': ');p.appendChild(b);val(p,v[kk])})}else val(p,v);cd.appendChild(p);box.appendChild(cd)})})}).catch(function(){})}
 function show(d){
   var f=null;(d.fitxes||[]).forEach(function(x){if(x.id===id)f=x});
   var m=$('fx');
@@ -127,7 +133,7 @@ function show(d){
   m.appendChild(el('h3',null,t.ph));
   if(f.fotos&&f.fotos.length){var g=el('div','gal');f.fotos.forEach(function(x){var b=el('button');b.type='button';var i=document.createElement('img');i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=function(){if(!i.dataset.r&&/^https?:/.test(i.src)){i.dataset.r=1;i.src=i.src.replace('Special:FilePath/','Special:Redirect/file/')}else{i.onerror=null;if(i.parentNode)i.parentNode.style.display='none'}};i.src=(/^https?:/.test(x.f)?x.f:'fotos/'+x.f);i.alt=nm+' · © '+String(x.autor).replace(/^\s*©\s*/,'');b.appendChild(i);b.appendChild(el('span',null,'© '+String(x.autor).replace(/^\s*©\s*/,'')));b.onclick=function(){lb(f.fotos,f.fotos.indexOf(x),nm)};g.appendChild(b)});m.appendChild(g)}
   else m.appendChild(el('p','sm',t.nofoto));
-  m.appendChild(el('div',null,null)).id='pvf';privFotos(f,nm,m);
+  m.appendChild(el('div',null,null)).id='pvf';privFotos(f,nm,m);m.appendChild(el('div',null,null)).id='pvd';privDades(f);
   var q=[nz(f.pob),nz(f.prov),pn(f.pais)].filter(Boolean).join(', ');
   var row=el('div','fx2');
   if(nz(f.pob)||nz(f.prov)){

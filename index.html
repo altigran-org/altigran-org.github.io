@@ -525,5 +525,7 @@ r.innerHTML='<span style="display:inline-block;width:10px;height:10px;border-rad
 a.parentNode.insertBefore(r,a.nextSibling)})}).catch(function(){})}
 document.addEventListener('altacces',go);go()})();
 </script>
+<style>#nivlink{position:fixed;top:4px;right:10px;z-index:61;font:11px Arial,sans-serif;color:#e9a24b;text-decoration:underline}@media(max-width:560px){#nivlink{display:none}}</style>
+<script>(function(){var T={ca:"Dades per nivell →",es:"Datos por nivel →",en:"Data by level →",fr:"Données par niveau →",pt:"Dados por nível →",nl:"Gegevens per niveau →",tl:"Data ayon sa antas →"};var a=document.createElement("a");a.id="nivlink";document.body.appendChild(a);function u(){var l=document.documentElement.lang;if(!T[l])l="ca";a.textContent=T[l];a.href="privat.html?lang="+l}document.addEventListener("altacces",u);new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});u()})();</script>
 </body>
 </html>
