@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Chapetones · Altigran</title>
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  .mostra { background:var(--blau); color:#fff; text-align:center; padding:8px 12px; font-size:15px; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .logo-colab { width:120px; height:90px; border:2px dashed var(--clar); background:#eef3fa; display:flex; align-items:center; justify-content:center; text-align:center; font-size:13px; color:#4a6a93; padding:4px; box-sizing:border-box; }
+  .logo-colab img { max-width:100%; max-height:100%; }
+  .titol { flex:1; min-width:200px; }
+  .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .titol a { font-size:15px; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; }
+  h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:12px; }
+  .foto { background:#dfe8f3; border:1px dashed var(--clar); height:140px; display:flex; align-items:center; justify-content:center; color:#4a6a93; font-size:14px; text-align:center; padding:6px; }
+  ul { padding-left:22px; }
+  a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="titol"></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1 data-t="nom"></h1>
+  <p class="rol" data-t="rol"></p>
+  <h2 data-t="h_qui"></h2><p data-t="p_qui"></p>
+  <h2 data-t="h_fit"></h2><p><a href="https://altigran.org/fitxa.html?id=455" data-t="fit"></a></p>
+  <h2 data-t="h_on"></h2>
+  <ul><li><a href="https://www.youtube.com/@mascaradasycimarronaloscha4834" target="_blank" rel="noopener">YouTube · Mascaradas y cimarrona los Chapetones official</a></li><li><a href="tel:+50688178684" data-t="tel"></a></li></ul>
+  <p><small data-t="font"></small></p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Proposta%20de%20millora%20-%20Los%20Chapetones" data-t="b_mill"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)<br><a href="mailto:info@altigran.org?subject=Baixa&body=Los%20Chapetones" style="color:#888;font-size:12px" data-t="baixa"></a></footer>
+</main>
+<script>
+var T={"ca": {"nom": "Los Chapetones · Familia Moreira", "rol": "Barva de Heredia, Costa Rica · Mascarada tradicional", "h_qui": "Qui som", "p_qui": "Los Chapetones són una mascarada tradicional de Barva de Heredia (Costa Rica) que dirigeix el mascarer i artesà Miquel Moreira Alfaro. Fan gegants, capgrossos i màscares tradicionals de paper maixé i fibra de vidre, i estan vinculats a CHACULTRA (Chapetones, Cultura y Tradiciones), creada el 2007, amb participacions internacionals documentades a Espanya, Nicaragua, Mèxic i Panamà.", "h_fit": "A l'arxiu d'Altigran", "fit": "Mira la fitxa 455: «Mascarada Los Chapetones» (Barva de Heredia)", "h_on": "On trobar-los", "tel": "Contacte per telèfon", "corr": "Correu", "h_mill": "Aquesta pàgina és vostra", "p_mill": "Pàgina creada per Altigran amb dades públiques i amb el permís d'en Jaume López Puigbó, mentre esperem la vostra confirmació. Digueu-nos què canviar, afegir fotos, vídeos o un logo. Tot és gratuït.", "b_mill": "Proposa una millora", "font": "Fonts: canal de l'agrupació i reportatge de Canal Trece (novembre de 2024).", "baixa": "Treure'm d'Altigran"}, "es": {"nom": "Los Chapetones · Familia Moreira", "rol": "Barva de Heredia, Costa Rica · Mascarada tradicional", "h_qui": "Quiénes somos", "p_qui": "Los Chapetones son una mascarada tradicional de Barva de Heredia (Costa Rica) dirigida por el mascarero y artesano Miguel Moreira Alfaro. Hacen gigantes, cabezudos y máscaras tradicionales de papel maché y fibra de vidrio, y están vinculados a CHACULTRA (Chapetones, Cultura y Tradiciones), creada en 2007, con participaciones internacionales documentadas en España, Nicaragua, México y Panamá.", "h_fit": "En el archivo de Altigran", "fit": "Mira la ficha 455: «Mascarada Los Chapetones» (Barva de Heredia)", "h_on": "Dónde encontrarlos", "tel": "Contacto por teléfono", "corr": "Correo", "h_mill": "Esta página es vuestra", "p_mill": "Página creada por Altigran con datos públicos y con el permiso de Jaume López Puigbó, mientras esperamos vuestra confirmación. Decidnos qué cambiar, añadir fotos, vídeos o un logo. Todo es gratuito.", "b_mill": "Propón una mejora", "font": "Fuentes: canal de la agrupación y reportaje de Canal Trece (noviembre de 2024).", "baixa": "Quitarme de Altigran"}, "en": {"nom": "Los Chapetones · Moreira family", "rol": "Barva de Heredia, Costa Rica · Traditional masquerade", "h_qui": "Who we are", "p_qui": "Los Chapetones are a traditional masquerade from Barva de Heredia (Costa Rica) led by mask-maker and craftsman Miguel Moreira Alfaro. They make giants, bigheads and traditional masks in papier-mâché and fibreglass, and are linked to CHACULTRA (Chapetones, Cultura y Tradiciones), founded in 2007, with international appearances documented in Spain, Nicaragua, Mexico and Panama.", "h_fit": "In the Altigran archive", "fit": "See record 455: “Mascarada Los Chapetones” (Barva de Heredia)", "h_on": "Where to find them", "tel": "Contact by phone", "corr": "Email", "h_mill": "This page is yours", "p_mill": "Page created by Altigran from public data and with the permission of Jaume López Puigbó, while we wait for your confirmation. Tell us what to change, or add photos, videos or a logo. Everything is free.", "b_mill": "Suggest an improvement", "font": "Sources: the group's channel and a Canal Trece report (November 2024).", "baixa": "Remove me from Altigran"}, "fr": {"nom": "Los Chapetones · Famille Moreira", "rol": "Barva de Heredia, Costa Rica · Mascarade traditionnelle", "h_qui": "Qui sommes-nous", "p_qui": "Los Chapetones sont une mascarade traditionnelle de Barva de Heredia (Costa Rica) dirigée par le masquier et artisan Miguel Moreira Alfaro. Ils fabriquent des géants, des grosses têtes et des masques traditionnels en papier mâché et fibre de verre, et sont liés à CHACULTRA (Chapetones, Cultura y Tradiciones), créée en 2007, avec des participations internationales documentées en Espagne, au Nicaragua, au Mexique et au Panama.", "h_fit": "Dans les archives d'Altigran", "fit": "Voir la fiche 455 : « Mascarada Los Chapetones » (Barva de Heredia)", "h_on": "Où les trouver", "tel": "Contact par téléphone", "corr": "Courriel", "h_mill": "Cette page est la vôtre", "p_mill": "Page créée par Altigran à partir de données publiques et avec l'accord de Jaume López Puigbó, en attendant votre confirmation. Dites-nous quoi changer, ou ajoutez des photos, des vidéos ou un logo. Tout est gratuit.", "b_mill": "Proposer une amélioration", "font": "Sources : la chaîne du groupe et un reportage de Canal Trece (novembre 2024).", "baixa": "Me retirer d'Altigran"}, "pt": {"nom": "Los Chapetones · Família Moreira", "rol": "Barva de Heredia, Costa Rica · Mascarada tradicional", "h_qui": "Quem somos", "p_qui": "Los Chapetones são uma mascarada tradicional de Barva de Heredia (Costa Rica) dirigida pelo mascareiro e artesão Miguel Moreira Alfaro. Fazem gigantes, cabeçudos e máscaras tradicionais de papel machê e fibra de vidro, e estão ligados à CHACULTRA (Chapetones, Cultura y Tradiciones), criada em 2007, com participações internacionais documentadas em Espanha, Nicarágua, México e Panamá.", "h_fit": "No arquivo da Altigran", "fit": "Veja a ficha 455: «Mascarada Los Chapetones» (Barva de Heredia)", "h_on": "Onde encontrá-los", "tel": "Contacto por telefone", "corr": "Correio", "h_mill": "Esta página é vossa", "p_mill": "Página criada pela Altigran com dados públicos e com a permissão de Jaume López Puigbó, enquanto esperamos a vossa confirmação. Digam-nos o que mudar, ou acrescentem fotos, vídeos ou um logótipo. Tudo é gratuito.", "b_mill": "Propor uma melhoria", "font": "Fontes: o canal do grupo e uma reportagem do Canal Trece (novembro de 2024).", "baixa": "Retirar-me da Altigran"}};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['es','ca','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l)};d.appendChild(b)});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}var n=(navigator.language||'').slice(0,2);return T[n]?n:'es'}
+posa(tria());
+</script>
+<script src="/enrere.js" defer></script>
+</body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Prekatado · Altigran</title>
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  .mostra { background:var(--blau); color:#fff; text-align:center; padding:8px 12px; font-size:15px; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .logo-colab { width:120px; height:90px; border:2px dashed var(--clar); background:#eef3fa; display:flex; align-items:center; justify-content:center; text-align:center; font-size:13px; color:#4a6a93; padding:4px; box-sizing:border-box; }
+  .logo-colab img { max-width:100%; max-height:100%; }
+  .titol { flex:1; min-width:200px; }
+  .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .titol a { font-size:15px; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; }
+  h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .video { position:relative; padding-top:56.25%; margin-top:12px; border-radius:6px; overflow:hidden; background:#000; } .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; } .peu-video { font-size:13px; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px; align-items:start; }
+  .foto { background:#dfe8f3; border:1px dashed var(--clar); height:140px; display:flex; align-items:center; justify-content:center; color:#4a6a93; font-size:14px; text-align:center; padding:6px; }
+  .fotos figure { margin:0; } .fotos img { width:100%; height:auto; max-height:340px; object-fit:contain; background:#eef2f8; border-radius:6px; display:block; } .fotos figcaption { font-size:13px; color:#4a6a93; margin-top:4px; }
+  ul { padding-left:22px; }
+  a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+  .logo-gdg{margin:0 0 10px} .logo-gdg img{max-width:300px;width:100%;height:auto;display:block}
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<div class="mostra" data-t="mostra"></div>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="logo-colab" data-t="logo"></div><div class="titol"><b data-t="nom"></b></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1 data-t="nom"></h1>
+  <p class="rol" data-t="rol"></p>
+  <h2 data-t="h_qui"></h2><p data-t="p_qui"></p>
+  <h2 data-t="h_obra"></h2><p data-t="p_obra"></p>
+  <h2 data-t="h_on"></h2>
+  <ul><li><span data-t="correu"></span>: <a href="mailto:bruno@altigran.org">bruno@altigran.org</a></li></ul>
+  <p class="peu-video" data-t="correu_nota"></p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Bruno%20Prekatado%20%C2%B7%20p%C3%A1gina" data-t="b_mill"></a>
+  <h2 data-t="h_col"></h2><p data-t="p_col"></p>
+  <a class="boto" href="https://altigran.org" data-t="visita"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)</footer>
+</main>
+<script>
+var T={"pt": {"mostra": "Página de exemplo preparada pelo Altigran para o Bruno: nada está publicado sem a sua autorização.", "logo": "O seu logótipo<br>(ou fazemo-lo nós)", "nom": "Bruno Prekatado", "rol": "Inventário dos gigantes de Portugal", "h_qui": "Quem é", "p_qui": "Autor de um inventário dos gigantes de Portugal, com quase mil já documentados.", "h_obra": "O seu trabalho no Altigran", "p_obra": "O Altigran propõe-se manter esta obra viva, sempre com o seu nome como autor, e publicar apenas o que o Bruno autorizar. Esta página é um esboço: pode alterar tudo.", "h_on": "Como contactar", "correu": "E-mail", "correu_nota": "É um endereço próprio do Altigran que reencaminha as mensagens para a sua caixa pessoal.", "h_mill": "Proponha melhorias", "p_mill": "Esta página é sua: se quiser alterá-la, acrescentar secções, fotos, um novo logótipo ou outra apresentação, diga-nos e nós fazemo-lo. Tudo é gratuito, sem condições nem quotas.", "b_mill": "Propor uma melhoria", "h_col": "Colabore com o Altigran", "p_col": "O Altigran é o arquivo livre dos gigantes e das máscaras festivas e religiosas do mundo. Pode enviar-nos documentação, fotos e vídeos com autorização através do formulário «Participa».", "visita": "Visite altigran.org"}, "ca": {"mostra": "Pàgina d'exemple preparada per Altigran per al Bruno: res no es publica sense la seva autorització.", "logo": "El teu logo<br>(o te'l fem nosaltres)", "nom": "Bruno Prekatado", "rol": "Inventari dels gegants de Portugal", "h_qui": "Qui és", "p_qui": "Autor d'un inventari dels gegants de Portugal, amb gairebé mil documentats.", "h_obra": "La seva obra a Altigran", "p_obra": "Altigran es proposa mantenir viva aquesta obra, sempre amb el seu nom com a autor, i publicar només el que el Bruno autoritzi. Aquesta pàgina és un esborrany: es pot canviar tot.", "h_on": "Com contactar", "correu": "Correu", "correu_nota": "És una adreça pròpia d'Altigran que reenvia els missatges a la seva bústia personal.", "h_mill": "Proposa millores", "p_mill": "Aquesta pàgina és seva: si vol canviar-la, afegir-hi seccions, fotos, un logo nou o una altra presentació, ens ho diu i ho fem. Tot és gratuït, sense condicions ni quotes.", "b_mill": "Proposa una millora", "h_col": "Col·labora amb Altigran", "p_col": "Altigran és l'arxiu lliure dels gegants i de les màscares festives i religioses del món. Pot enviar-nos documentació, fotos i vídeos amb autorització pel formulari «Participa».", "visita": "Visita altigran.org"}, "es": {"mostra": "Página de muestra preparada por Altigran para Bruno: nada se publica sin su autorización.", "logo": "Tu logo<br>(o te lo hacemos nosotros)", "nom": "Bruno Prekatado", "rol": "Inventario de los gigantes de Portugal", "h_qui": "Quién es", "p_qui": "Autor de un inventario de los gigantes de Portugal, con casi mil documentados.", "h_obra": "Su obra en Altigran", "p_obra": "Altigran se propone mantener viva esta obra, siempre con su nombre como autor, y publicar solo lo que Bruno autorice. Esta página es un borrador: se puede cambiar todo.", "h_on": "Cómo contactar", "correu": "Correo", "correu_nota": "Es una dirección propia de Altigran que reenvía los mensajes a su buzón personal.", "h_mill": "Propón mejoras", "p_mill": "Esta página es suya: si quiere cambiarla, añadir secciones, fotos, un logo nuevo u otra presentación, nos lo dice y lo hacemos. Todo es gratuito, sin condiciones ni cuotas.", "b_mill": "Propón una mejora", "h_col": "Colabora con Altigran", "p_col": "Altigran es el archivo libre de los gigantes y de las máscaras festivas y religiosas del mundo. Puede enviarnos documentación, fotos y vídeos con autorización mediante el formulario «Participa».", "visita": "Visita altigran.org"}, "en": {"mostra": "Sample page prepared by Altigran for Bruno: nothing is published without his authorisation.", "logo": "Your logo<br>(or we make it for you)", "nom": "Bruno Prekatado", "rol": "Inventory of the giants of Portugal", "h_qui": "Who he is", "p_qui": "Author of an inventory of the giants of Portugal, with nearly a thousand documented.", "h_obra": "His work at Altigran", "p_obra": "Altigran aims to keep this work alive, always with his name as author, and to publish only what Bruno authorises. This page is a draft: everything can be changed.", "h_on": "How to get in touch", "correu": "Email", "correu_nota": "It is an Altigran address that forwards messages to his personal mailbox.", "h_mill": "Suggest improvements", "p_mill": "This page is yours: if you want to change it or add sections, photos, a new logo or a different layout, tell us and we will do it. Everything is free, with no conditions or fees.", "b_mill": "Suggest an improvement", "h_col": "Collaborate with Altigran", "p_col": "Altigran is the free archive of the giants and the festive and religious masks of the world. You can send us documents, photos and videos with permission through the «Participa» form.", "visita": "Visit altigran.org"}, "fr": {"mostra": "Page d'exemple préparée par Altigran pour Bruno : rien n'est publié sans son autorisation.", "logo": "Votre logo<br>(ou nous le créons)", "nom": "Bruno Prekatado", "rol": "Inventaire des géants du Portugal", "h_qui": "Qui il est", "p_qui": "Auteur d'un inventaire des géants du Portugal, avec près de mille documentés.", "h_obra": "Son travail dans Altigran", "p_obra": "Altigran se propose de maintenir cette œuvre vivante, toujours avec son nom comme auteur, et de ne publier que ce que Bruno autorise. Cette page est un brouillon : tout peut être modifié.", "h_on": "Comment contacter", "correu": "Courriel", "correu_nota": "C'est une adresse d'Altigran qui transfère les messages vers sa boîte personnelle.", "h_mill": "Proposez des améliorations", "p_mill": "Cette page est la vôtre : si vous voulez la modifier, ajouter des rubriques, des photos, un nouveau logo ou une autre présentation, dites-le-nous et nous le ferons. Tout est gratuit, sans condition ni cotisation.", "b_mill": "Proposer une amélioration", "h_col": "Collaborez avec Altigran", "p_col": "Altigran est l'archive libre des géants et des masques festifs et religieux du monde. Vous pouvez nous envoyer documentation, photos et vidéos avec autorisation via le formulaire « Participa ».", "visita": "Visitez altigran.org"}};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});}
+var d=document.getElementById('idiomes');
+['pt','ca','es','en','fr'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+var PROPI='pt';
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;return PROPI;}
+posa(tria());
+</script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/enrere.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Fitxa</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+html{color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+.lg a{margin-left:10px;font-weight:normal;color:var(--mut)}.lg a.on{color:var(--ac);font-weight:bold}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
+.sm{font-size:15px;color:var(--mut)}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.fil input[type=search],.fil select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0}
+.fil input[type=search]{flex:1 1 220px}
+.fil label{font-size:16px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h2{font-size:20px;margin:0 0 2px}.card h2 a.tl{color:inherit;text-decoration:none}.card h2 a.tl:hover{color:var(--ac);text-decoration:underline}
+.nf{margin-left:10px;color:var(--mut);font:12px Arial;font-weight:normal;vertical-align:middle}
+.sg{display:inline-block;margin-left:10px;padding:1px 7px;border-radius:6px;background:var(--ac);color:#fff;font:bold 12px Arial;vertical-align:middle;letter-spacing:.5px}
+.card .w{color:var(--mut);font-size:16px;margin:0 0 6px}
+.dt{font-size:15px;margin:2px 0}
+.ln{margin:6px 0 0;font-size:16px}.ln a{margin-right:14px}
+.ph{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
+.ph button{flex:0 0 130px;border:0;padding:0;background:none;cursor:zoom-in}
+.ph img{width:130px;height:100px;object-fit:contain;border-radius:8px;display:block;background:#8883}
+.mes[hidden]{display:none}
+.mes{display:block;margin:20px auto;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:78vh;border-radius:6px}
+#lb p{color:#eee;font-size:15px;text-align:center;margin:10px 0 0;max-width:700px}
+#lb button{position:absolute;top:12px;right:16px;font-size:30px;background:none;border:0;color:#fff;cursor:pointer}
+#lb .lp,#lb .ln{top:50%;transform:translateY(-50%);right:auto;font-size:44px;line-height:1;padding:10px 14px;background:rgba(0,0,0,.45);border-radius:8px}
+#lb .lp{left:10px}#lb .ln{right:10px}
+#lb .lp[hidden],#lb .ln[hidden]{display:none}
+
+h1 .sg{font-size:14px}
+.fx{margin:6px 0 14px;color:var(--mut);font-size:18px}
+.fx2{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.bt{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:bold 16px Arial;cursor:pointer;text-decoration:none}
+.bt.s{background:none;color:var(--ac);border:1px solid var(--ac)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.gal button{border:0;padding:0;background:none;cursor:zoom-in;text-align:left;color:var(--mut);font:13px Arial}
+.gal img{width:100%;height:150px;object-fit:contain;border-radius:8px;display:block;background:#8883}
+.gal span{display:block;margin-top:3px}
+#mp iframe{width:100%;height:340px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+h3{font-size:19px;margin:22px 0 6px}
+.nt{white-space:pre-line;margin:6px 0 0;font-size:17px}
+.ok{color:var(--ac);font-size:15px}
+.ct{border-left:5px solid var(--ac);padding:12px 16px}.ctn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:18px}.ctn b{font-family:Georgia,serif}.ctc{color:var(--mut);font-size:14px;font-style:italic}.cti{display:inline-block;width:26px;text-align:center}.ctr{margin:5px 0;font-size:16px;display:flex;gap:4px}.ctr a{color:var(--ac);text-decoration:none;border-bottom:1px dotted var(--ac)}.ctr a:hover{border-bottom-style:solid}.ctt{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.tag{background:#f3e7d6;color:#7a3515;border-radius:99px;padding:2px 10px;font:12px Arial}.tg2{background:#e8eef5;color:#27415f}.ctnt{margin:8px 0 0;color:var(--mut);font-size:14px}@media(prefers-color-scheme:dark){.tag{background:#4a3a2a;color:#f0cfae}.tg2{background:#2c3a4a;color:#bcd1e8}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="fitxes.html" id="back"></a><span class="lg" id="lg"></span></div>
+<div id="fx"></div>
+</main>
+<div id="lb" role="dialog" aria-modal="true"><button id="lbx" aria-label="×">×</button><button id="lbp0" class="lp" type="button" aria-label="‹">‹</button><img id="lbi" alt=""><button id="lbn0" class="ln" type="button" aria-label="›">›</button><p id="lbp"></p></div>
+<script>(function(){
+var T={"ca": {"nt": "Notes i història", "back": "← Totes les fitxes", "nn": "Fitxa sense nom", "map": "Mostra el mapa", "omap": "Obre al mapa gran", "cp": "Copia l’enllaç", "cd": "Enllaç copiat", "fe": "Festes i trobades", "ph": "Fotos", "pl": "Enllaços", "web": "Web", "app": "aprox.", "lic": "Llicència", "nf": "No hem trobat aquesta fitxa.", "mn": "Mapa orientatiu: es cerca pel nom del lloc.", "nofoto": "Encara no hi ha fotos amb permís o llicència lliure."}, "es": {"nt": "Notas e historia", "back": "← Todas las fichas", "nn": "Ficha sin nombre", "map": "Mostrar el mapa", "omap": "Abrir en mapa grande", "cp": "Copiar el enlace", "cd": "Enlace copiado", "fe": "Fiestas y encuentros", "ph": "Fotos", "pl": "Enlaces", "web": "Web", "app": "aprox.", "lic": "Licencia", "nf": "No hemos encontrado esta ficha.", "mn": "Mapa orientativo: se busca por el nombre del lugar.", "nofoto": "Aún no hay fotos con permiso o licencia libre."}, "en": {"nt": "Notes and history", "back": "← All records", "nn": "Unnamed record", "map": "Show the map", "omap": "Open in large map", "cp": "Copy the link", "cd": "Link copied", "fe": "Festivals and meetings", "ph": "Photos", "pl": "Links", "web": "Website", "app": "approx.", "lic": "Licence", "nf": "We could not find this record.", "mn": "Approximate map: searched by place name.", "nofoto": "No photos with permission or free licence yet."}, "fr": {"nt": "Notes et histoire", "back": "← Toutes les fiches", "nn": "Fiche sans nom", "map": "Afficher la carte", "omap": "Ouvrir en grande carte", "cp": "Copier le lien", "cd": "Lien copié", "fe": "Fêtes et rencontres", "ph": "Photos", "pl": "Liens", "web": "Site web", "app": "approx.", "lic": "Licence", "nf": "Nous n’avons pas trouvé cette fiche.", "mn": "Carte indicative : recherche par nom du lieu.", "nofoto": "Pas encore de photos avec autorisation ou licence libre."}, "pt": {"nt": "Notas e história", "back": "← Todas as fichas", "nn": "Ficha sem nome", "map": "Mostrar o mapa", "omap": "Abrir em mapa grande", "cp": "Copiar a ligação", "cd": "Ligação copiada", "fe": "Festas e encontros", "ph": "Fotos", "pl": "Ligações", "web": "Site", "app": "aprox.", "lic": "Licença", "nf": "Não encontrámos esta ficha.", "mn": "Mapa indicativo: pesquisa pelo nome do local.", "nofoto": "Ainda não há fotos com autorização ou licença livre."}, "nl": {"nt": "Notities en geschiedenis", "back": "← Alle fiches", "nn": "Fiche zonder naam", "map": "Kaart tonen", "omap": "Openen op grote kaart", "cp": "Link kopiëren", "cd": "Link gekopieerd", "fe": "Feesten en bijeenkomsten", "ph": "Foto’s", "pl": "Links", "web": "Website", "app": "ca.", "lic": "Licentie", "nf": "We hebben deze fiche niet gevonden.", "mn": "Indicatieve kaart: gezocht op plaatsnaam.", "nofoto": "Nog geen foto’s met toestemming of vrije licentie.", "tr": "Automatische vertaling, nog niet nagelezen."}, "tl": {"nt": "Mga tala at kasaysayan", "back": "← Lahat ng talaan", "nn": "Talaang walang pangalan", "map": "Ipakita ang mapa", "omap": "Buksan sa malaking mapa", "cp": "Kopyahin ang link", "cd": "Nakopya ang link", "fe": "Mga pista at pagtitipon", "ph": "Mga larawan", "pl": "Mga link", "web": "Website", "app": "humigit-kumulang", "lic": "Lisensya", "nf": "Hindi namin natagpuan ang talaang ito.", "mn": "Tinatayang mapa: hinahanap ayon sa pangalan ng lugar.", "nofoto": "Wala pang mga larawang may pahintulot o malayang lisensya.", "tr": "Awtomatikong salin, hindi pa nasusuri."}};
+var L=['ca','es','en','fr','pt','nl','tl'],P=new URLSearchParams(location.search),p=P.get('l'),lang=L.indexOf(p)>=0?p:null;
+if(!lang){var n=(navigator.language||'en').slice(0,2);lang=L.indexOf(n)>=0?n:'en'}
+var t=T[lang],$=function(i){return document.getElementById(i)},id=parseInt(P.get('id'),10),FL=window.__FL||'fitxes.html';
+document.documentElement.lang=lang;
+$('back').textContent=t.back;$('back').href=FL+'?l='+lang;
+$('lg').innerHTML=L.map(function(l){return '<a href="?id='+id+'&l='+l+'"'+(l===lang?' class="on"':'')+'>'+l.toUpperCase()+'</a>'}).join('');
+var MP={"alemania":["DE","DEU"],"andorra":["AD","AND"],"anglaterra":["GB","GBR"],"angola":["AO","AGO"],"argelia":["DZ","DZA"],"argentina":["AR","ARG"],"australia":["AU","AUS"],"austria":["AT","AUT"],"benin":["BJ","BEN"],"bhutan":["BT","BTN"],"bolivia":["BO","BOL"],"brasil":["BR","BRA"],"bulgaria":["BG","BGR"],"burkina faso":["BF","BFA"],"belgica":["BE","BEL"],"cambodja":["KH","KHM"],"camboya":["KH","KHM"],"camerun":["CM","CMR"],"canada":["CA","CAN"],"chile":["CL","CHL"],"china":["CN","CHN"],"colombia":["CO","COL"],"costa rica":["CR","CRI"],"costa de marfil":["CI","CIV"],"cuba":["CU","CUB"],"ecuador":["EC","ECU"],"el salvador":["SV","SLV"],"eslovenia":["SI","SVN"],"espana":["ES","ESP"],"estados unidos":["US","USA"],"estats units":["US","USA"],"filipinas":["PH","PHL"],"francia":["FR","FRA"],"ghana":["GH","GHA"],"gran breta":["GB","GBR"],"gran bretana":["GB","GBR"],"grecia":["GR","GRC"],"guatemala":["GT","GTM"],"guayana francesa":["GF","GUF"],"guinea":["GN","GIN"],"guinea bissau":["GW","GNB"],"guyana":["GY","GUY"],"haiti":["HT","HTI"],"holanda":["NL","NLD"],"paisos baixos":["NL","NLD"],"honduras":["HN","HND"],"hungria":["HU","HUN"],"india":["IN","IND"],"indonesia":["ID","IDN"],"irlanda":["IE","IRL"],"israel":["IL","ISR"],"italia":["IT","ITA"],"jamaica":["JM","JAM"],"japon":["JP","JPN"],"kenia":["KE","KEN"],"mali":["ML","MLI"],"malta":["MT","MLT"],"martinica":["MQ","MTQ"],"mongolia":["MN","MNG"],"myanmar":["MM","MMR"],"mexic":["MX","MEX"],"mexico":["MX","MEX"],"nepal":["NP","NPL"],"nicaragua":["NI","NIC"],"nigeria":["NG","NGA"],"panama":["PA","PAN"],"papua nueva guinea":["PG","PNG"],"peru":["PE","PER"],"polinesia francesa":["PF","PYF"],"polonia":["PL","POL"],"portugal":["PT","PRT"],"puerto rico":["PR","PRI"],"republica checa":["CZ","CZE"],"republica dominicana":["DO","DOM"],"rumania":["RO","ROU"],"rusia":["RU","RUS"],"sierra leona":["SL","SLE"],"sri lanka":["LK","LKA"],"sudafrica":["ZA","ZAF"],"suiza":["CH","CHE"],"tailandia":["TH","THA"],"taiwan":["TW","TWN"],"tibet":["CN","CHN"],"togo":["TG","TGO"],"trinidad y tobago":["TT","TTO"],"uganda":["UG","UGA"],"uruguay":["UY","URY"],"vanuatu":["VU","VUT"],"venezuela":["VE","VEN"],"vietnam":["VN","VNM"]};
+var REG={tibet:{ca:'Tibet',es:'Tíbet',en:'Tibet',fr:'Tibet',pt:'Tibete',nl:'Tibet',tl:'Tibet'},anglaterra:{ca:'Anglaterra',es:'Inglaterra',en:'England',fr:'Angleterre',pt:'Inglaterra',nl:'Engeland',tl:'Inglatera'}};
+
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function bad(s){s=(s||'').trim();return !s||s.toLowerCase()==='x'||/^xxx/i.test(s)}
+function nz(s){return bad(s)?'':s.trim()}
+function ok(u){return /^https?:\/\//i.test(u||'')}
+function cc(p){return MP[norm(p)]||null}
+function rg(p){var r=REG[norm(p)];return r?r[lang]:''}
+var RN=null;try{RN=new Intl.DisplayNames([lang],{type:'region'})}catch(e){}
+function pn(p){var c=cc(p);if(!c)return nz(p);try{return RN?RN.of(c[0]):nz(p)}catch(e){return nz(p)}}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var LBS=[],LBI=0,LBN='';
+function lb(arr,i,nm){if(arr)LBS=arr;if(nm!==undefined)LBN=nm;var n=LBS.length;if(!n)return;LBI=Math.max(0,Math.min(n-1,i));var x=LBS[LBI];$('lbi').src=(/^(https?|blob):/.test(x.f)?x.f:'fotos/'+x.f);$('lbi').alt=LBN;$('lbp').textContent=LBN+(x.n?' · '+x.n:'')+' · © '+String(x.autor).replace(/^\s*©\s*/,'')+' · '+t.lic+': '+x.llic+(n>1?' · '+(LBI+1)+' / '+n:'');$('lbp0').hidden=(n<2||LBI===0);$('lbn0').hidden=(n<2||LBI===n-1);$('lb').classList.add('on')}
+$('lbx').onclick=function(){$('lb').classList.remove('on')};
+$('lbp0').onclick=function(e){e.stopPropagation();lb(null,LBI-1)};
+$('lbn0').onclick=function(e){e.stopPropagation();lb(null,LBI+1)};
+$('lb').onclick=function(e){if(e.target===$('lb'))$('lb').classList.remove('on')};
+(function(){var sx=null;$('lb').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)lb(null,LBI+(d<0?1:-1))},{passive:true})})();
+document.addEventListener('keydown',function(e){if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft')lb(null,LBI-1);if(e.key==='ArrowRight')lb(null,LBI+1)});
+function nett(s){s=''+(s||'');s=s.replace(/CASCOMENTARIS\s*(FOTO-?\d*)?\s*:?\s*/gi,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|whatsapp)?\s*(?:al banner\s*)?\+\d[\d ]{7,}\d(?:\s*\/\s*\d[\d ]{6,}\d)*(?:\s*\((?:WhatsApp|whatsapp)[^)]*\))?/gi,'');s=s.replace(/\b\d{3} \d{3} \d{3}\b/g,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|fax|whatsapp)?\s*:?\s*\(\d{2,4}\)\s?\d[\d \-]{5,}\d/gi,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|fax|whatsapp)?\s*:?\s*\b\d{2}\/\d{3} \d{2} \d{2}\b/gi,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|fax|whatsapp)?\s*:?\s*\b0\d{9}\b/gi,'');s=s.replace(/\b\d{3}[,.]\d{2}[,.]\d{2}[,.]\d{2}\b/g,'');s=s.replace(/\b\d{3} \d{2} \d{2}\b/g,'');return s.replace(/ {2,}/g,' ').replace(/\s*\|\s*(?=\||\s*$)/g,'')}
+function sc(s){s=''+(s||'');var L=s.replace(/[^A-Za-zÀ-ÿ]/g,'');if(L.length<12)return s;var U=L.replace(/[^A-ZÀ-Þ]/g,'').length;if(U/L.length<0.7)return s;
+if(!window.__NP){var np={};try{(window.__D.fitxes||[]).forEach(function(f){[f.pob,f.colla,f.pais,f.prov].join(' ').split(/[\s,()\/\-]+/).forEach(function(w){if(w.length>2&&w[0]!==w[0].toLowerCase()&&w!==w.toUpperCase())np[w.toLowerCase()]=w;});});}catch(e){}window.__NP=np;}
+var o=s.toLowerCase().replace(/(^|[.!?]\s+|\(\s*)([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()});
+return o.replace(/[A-Za-zÀ-ÿ]{3,}/g,function(w){var k=window.__NP[w.toLowerCase()];return k?k:w;});}
+function privFotos(f,nm,m){var W='https://altigran-acces.jaumevgn.workers.dev',c='';try{var o=JSON.parse(localStorage.getItem('altigran-acces')||'null');c=o&&o.codi||''}catch(e){}if(!c)return;
+var HT={ca:'Fotos privades (amb invitació)',es:'Fotos privadas (con invitación)',en:'Private photos (by invitation)',fr:'Photos privées (sur invitation)',pt:'Fotos privadas (por convite)',nl:'Privéfoto’s (op uitnodiging)',tl:'Mga pribadong larawan (may imbitasyon)'};
+fetch(W+'/acces/fotos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:c,id:f.id})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok||!j.fotos||!j.fotos.length)return;
+var pb={};(f.fotos||[]).forEach(function(x){pb[String(x.f).split('/').pop()]=1});j.fotos=j.fotos.filter(function(x){return !pb[String(x.k).split('/').pop()]});if(!j.fotos.length)return;
+var box=el('div',null,null);box.appendChild(el('h3',null,HT[lang]||HT.ca));var g=el('div','gal');box.appendChild(g);var arr=[];
+j.fotos.forEach(function(x){var au=String(x.autor||x.origen||'Altigran').replace(/^\s*©\s*/,'');var it={f:'',autor:au,llic:x.permis||'—',n:x.comentari||''};arr.push(it);var b=el('button');b.type='button';var i=document.createElement('img');i.alt=nm+' · © '+au;b.appendChild(i);b.appendChild(el('span',null,'© '+au));b.onclick=function(){if(it.f)lb(arr,arr.indexOf(it),nm)};g.appendChild(b);
+fetch(W+'/acces/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:c,k:x.k})}).then(function(r){return r.ok?r.blob():null}).then(function(bl){if(bl){it.f=URL.createObjectURL(bl);i.src=it.f}else b.style.display='none'}).catch(function(){b.style.display='none'})});
+var ph=document.getElementById('pvf');if(ph)ph.appendChild(box)}).catch(function(){})}
+
+function ctCard(v,k){var g=function(){for(var i=0;i<arguments.length;i++){var z=v[arguments[i]];if(z)return String(z)}return''},cd=el('div','card ct');
+var nom=g('Nom','Responsable','nom'),car=g('Càrrec'),adr=g('Adreça','adreca'),cp=g('CP','cp'),pob=g('Població','poblacio'),pro=g('Província','provincia'),pai=g('País','pais'),tel=g('Telèfon','Telefon','telefon','Tfn contacte'),mob=g('Mòbil','Mobil'),cor=g('Correu','Email','mail'),web=g('Web','web'),cat=g('Categoria','categoria'),nt=g('Notes','Contactes coment','comentari'),ori=g('Origen','origen'),ctc=g('Contacte','contacte');
+var h=el('div','ctn');var ic=el('span','cti','\u{1F464}');h.appendChild(ic);h.appendChild(el('b',null,nom||ctc||'Contacte'));if(car)h.appendChild(el('span','ctc',car));cd.appendChild(h);
+function row(i,fn){var r=el('div','ctr');r.appendChild(el('span','cti',i));var s=el('span');fn(s);r.appendChild(s);cd.appendChild(r)}
+var ln=[adr,[cp,pob].filter(Boolean).join(' '),pro,pai==='Espana'?'España':pai].filter(Boolean).join(', ');
+if(ln)row('\u{1F4CD}',function(s){var a=el('a',null,ln);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ln);a.target='_blank';a.rel='noopener nofollow';s.appendChild(a)});
+[['\u{260E}\u{FE0F}',tel],['\u{1F4F1}',mob]].forEach(function(p){if(p[1])row(p[0],function(s){p[1].split(' / ').forEach(function(n,i){if(i)s.appendChild(document.createTextNode(' · '));var a=el('a',null,n);a.href='tel:'+n.replace(/[^\d+]/g,'');s.appendChild(a)})})});
+if(cor)row('\u{2709}\u{FE0F}',function(s){cor.split(/\s*[\/;,]\s*/).forEach(function(m,i){if(!m)return;if(i)s.appendChild(document.createTextNode(' · '));var a=el('a',null,m);a.href='mailto:'+m;s.appendChild(a)})});
+if(web)row('\u{1F310}',function(s){var u=/^https?:/.test(web)?web:'https://'+web;var a=el('a',null,web.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=u;a.target='_blank';a.rel='noopener nofollow';s.appendChild(a)});
+if(cat||ori){var tg=el('div','ctt');if(cat)tg.appendChild(el('span','tag',cat));if(ori)tg.appendChild(el('span','tag tg2',ori));cd.appendChild(tg)}
+if(nt)cd.appendChild(el('p','ctnt',nt));return cd}
+function privDades(f){var W='https://altigran-acces.jaumevgn.workers.dev',c='';try{var o=JSON.parse(localStorage.getItem('altigran-acces')||'null');c=o&&o.codi||''}catch(e){}if(!c)return;
+var HT={'coleccio':'Col·leccionisme','contacte':'Contactes (privat)','contacte-fitxa':'Contacte de la fitxa (privat)','contacte-ciag':'Contactes CIAG 2010 (privat)','arxiu-ciag-2010':'Arxiu CIAG 2010'},OR=['coleccio','arxiu-ciag-2010','contacte-fitxa','contacte','contacte-ciag'];var LB={'Titol':'Títol','Pais':'País','Poblacio':'Població','Descripcio':'Descripció','Ubicacio':'Ubicació','Pais origen':'País d\'origen','Provincia':'Província','Observacions':'Observacions','Data':'Data','Numero':'Número','Serie':'Sèrie','Any':'Any'};
+fetch(W+'/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:c,id:f.id})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok||!j.camps||!j.camps.length)return;var box=$('pvd');if(!box)return;var by={};j.camps.forEach(function(x){(by[x.k]=by[x.k]||[]).push(x)});
+function val(p,v){String(v).split(/(https?:\/\/[^\s<>"']+)/).forEach(function(z,i){if(i%2){var a=el('a',null,z.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=z;a.target='_blank';a.rel='noopener nofollow';p.appendChild(a)}else if(z)p.appendChild(document.createTextNode(z))})}
+OR.concat(Object.keys(by).filter(function(k){return OR.indexOf(k)<0})).forEach(function(k){var a=by[k];if(!a)return;var h=el('h3',null,HT[k]||k);if(a.some(function(x){return x.n>=9}))h.appendChild(el('span','nf','privat · només Jaume'));else{var mn=Math.min.apply(null,a.map(function(x){return x.n||3}));h.appendChild(el('span','nf','nivell '+mn+'+'))}box.appendChild(h);
+a.forEach(function(x){var v=x.v;if(v&&typeof v==='object'&&/^contacte/.test(x.k)){box.appendChild(ctCard(v,x.k));return}var cd=el('div','card'),p=el('p','nt');if(v&&typeof v==='object'){Object.keys(v).forEach(function(kk,i){if(i)p.appendChild(document.createElement('br'));var b=el('b',null,(LB[kk]||kk)+': ');p.appendChild(b);val(p,kk==='Pais'&&v[kk]==='Espana'?'España':v[kk])})}else val(p,v);cd.appendChild(p);box.appendChild(cd)})})}).catch(function(){})}
+function show(d){
+  var f=null;(d.fitxes||[]).forEach(function(x){if(x.id===id)f=x});
+  var m=$('fx');
+  if(!f||/^Context de pa/.test(f.pob||'')){m.appendChild(el('p',null,t.nf));return}
+  var nm=nz(f.colla)||nz(f.pob)||pn(f.pais)||(t.nn+' #'+f.id);
+  document.title='Altigran · '+nm;
+  var h=el('h1',null,nm),k=cc(f.pais);if(k){var sa=el('a','sg',k[1]);sa.href=FL+'?p='+k[0]+'&l='+lang;sa.title=pn(f.pais);sa.style.textDecoration='none';h.appendChild(sa)}h.appendChild(el('span','nf','#'+f.id));if(f.priv){var pv0=el('span','nf',' · PRIVAT: '+f.priv);pv0.style.color='#c0392b';h.appendChild(pv0)}m.appendChild(h);
+  var parts=[nz(f.pob),rg(f.pais),nz(f.prov),pn(f.pais)].filter(function(x,i,a){return x&&x!==nm&&a.indexOf(x)===i});
+  if(parts.length)m.appendChild(el('p','fx',parts.join(' · ')));
+  if((f.dates||[]).length){m.appendChild(el('h3',null,t.fe));
+    f.dates.forEach(function(x){m.appendChild(el('p','dt',x.d+'/'+x.m+(x.y>1900?'/'+x.y:'')+(x.a?' ('+t.app+')':'')+(x.c?' — '+sc(x.c):'')))})}
+  var cm=sc(nett(((lang==='nl'&&f.comentnl?f.comentnl:f.coment)||'').trim()));
+  if(cm){m.appendChild(el('h3',null,t.nt));var np=el('p','nt');
+    cm.split(/(https?:\/\/[^\s<>"']+)/).forEach(function(z,i){if(i%2){var a=el('a',null,z.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=z;a.target='_blank';a.rel='noopener nofollow';np.appendChild(a)}else if(z)np.appendChild(document.createTextNode(z))});
+    m.appendChild(np);if(lang==='nl'&&f.comentnl&&t.tr){var qq=el('p',null,t.tr);qq.style.cssText='font-size:13px;opacity:.7';m.appendChild(qq)}}
+  var ln=[['web',t.web],['fb','Facebook'],['ig','Instagram'],['yt','YouTube']].filter(function(q){return ok(f[q[0]])});
+  if(ln.length){m.appendChild(el('h3',null,t.pl));var d=el('p','ln');ln.forEach(function(q){var a=el('a',null,q[1]);a.href=f[q[0]];a.target='_blank';a.rel='noopener';d.appendChild(a)});m.appendChild(d)}
+  m.appendChild(el('h3',null,t.ph));
+  if(f.fotos&&f.fotos.length){var g=el('div','gal');f.fotos.forEach(function(x){var b=el('button');b.type='button';var i=document.createElement('img');i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=function(){if(!i.dataset.r&&/^https?:/.test(i.src)){i.dataset.r=1;i.src=i.src.replace('Special:FilePath/','Special:Redirect/file/')}else{i.onerror=null;if(i.parentNode)i.parentNode.style.display='none'}};i.src=(/^https?:/.test(x.f)?x.f:'fotos/'+x.f);i.alt=nm+' · © '+String(x.autor).replace(/^\s*©\s*/,'');b.appendChild(i);b.appendChild(el('span',null,'© '+String(x.autor).replace(/^\s*©\s*/,'')));b.onclick=function(){lb(f.fotos,f.fotos.indexOf(x),nm)};g.appendChild(b)});m.appendChild(g)}
+  else m.appendChild(el('p','sm',t.nofoto));
+  m.appendChild(el('div',null,null)).id='pvf';privFotos(f,nm,m);m.appendChild(el('div',null,null)).id='pvd';privDades(f);
+  var q=[nz(f.pob),nz(f.prov),pn(f.pais)].filter(Boolean).join(', ');
+  var row=el('div','fx2');
+  if(nz(f.pob)||nz(f.prov)){
+    var mb=el('button','bt',t.map);mb.type='button';
+    mb.onclick=function(){var fr=document.createElement('iframe');fr.loading='lazy';fr.referrerPolicy='no-referrer';fr.title=q;fr.src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=9&output=embed';$('mp').appendChild(fr);$('mp').appendChild(el('p','sm',t.mn));mb.hidden=true};
+    row.appendChild(mb);
+    var oa=el('a','bt s',t.omap);oa.href='https://www.openstreetmap.org/search?query='+encodeURIComponent(q);oa.target='_blank';oa.rel='noopener';row.appendChild(oa);
+  }
+  var cb=el('button','bt s',t.cp);cb.type='button';cb.onclick=function(){try{navigator.clipboard.writeText(location.href).then(function(){cb.textContent=t.cd})}catch(e){}};row.appendChild(cb);
+  m.appendChild(row);m.appendChild(el('div',null,null)).id='mp';
+}
+if(window.__DADES)show(window.__DADES);
+else fetch('fitxes-publiques.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var o=null;try{o=JSON.parse(localStorage.getItem('altigran-acces')||'null')}catch(e){}var f0=null;(d.fitxes||[]).forEach(function(x){if(x.id===id)f0=x});if(f0||!o||!o.codi||(o.nivell||0)<9)return d;return fetch('https://altigran-acces.jaumevgn.workers.dev/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:o.codi,id:'0'})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&j.camps){var seen={};d.fitxes.forEach(function(f){seen[f.id]=1});j.camps.forEach(function(c){var v=c.v;if(v&&!seen[v.id]){v.priv=v.est||'privat';v.fotos=[];d.fitxes.push(v)}})}return d}).catch(function(){return d})}).then(function(d){window.__D=d;show(d)}).catch(function(){$('fx').textContent='—'});
+})();</script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

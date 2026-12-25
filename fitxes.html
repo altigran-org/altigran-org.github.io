@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Fitxes</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+html{color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+.lg a{margin-left:10px;font-weight:normal;color:var(--mut)}.lg a.on{color:var(--ac);font-weight:bold}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
+.sm{font-size:15px;color:var(--mut)}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.fil input[type=search],.fil select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0}
+.fil input[type=search]{flex:1 1 220px}
+.fil label{font-size:16px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h2{font-size:20px;margin:0 0 2px}.card h2 a.tl{color:inherit;text-decoration:none}.card h2 a.tl:hover{color:var(--ac);text-decoration:underline}
+.nf{margin-left:10px;color:var(--mut);font:12px Arial;font-weight:normal;vertical-align:middle}
+.sg{display:inline-block;margin-left:10px;padding:1px 7px;border-radius:6px;background:var(--ac);color:#fff;font:bold 12px Arial;vertical-align:middle;letter-spacing:.5px}
+.card .w{color:var(--mut);font-size:16px;margin:0 0 6px}
+.dt{font-size:15px;margin:2px 0}
+.ln{margin:6px 0 0;font-size:16px}.ln a{margin-right:14px}
+.ph{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
+.ph button{flex:0 0 130px;border:0;padding:0;background:none;cursor:zoom-in}
+.ph img{width:130px;height:100px;object-fit:contain;border-radius:8px;display:block;background:#8883}
+.mes[hidden]{display:none}
+.mes{display:block;margin:20px auto;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer}
+/* visor de fotos: barra a dalt amb enrere, amunt i endavant (24/12/2026) */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;flex-direction:column;z-index:20}
+#lb.on{display:flex}
+#lbt{flex:none;display:flex;align-items:center;gap:8px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));background:#111}
+#lbt button{min-width:52px;height:48px;border:1px solid #666;border-radius:8px;background:#2b2b2b;color:#fff;font:bold 24px/1 Arial;cursor:pointer;touch-action:manipulation}
+#lbt button:disabled{opacity:.3;cursor:default}#lbt button:focus-visible{outline:3px solid #e98a5b;outline-offset:1px}
+#lbc{flex:1;text-align:center;color:#eee;font:16px Arial;white-space:nowrap}
+#lbm{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#lbp{flex:none;color:#eee;font-size:15px;text-align:center;margin:0 auto;padding:4px 12px 12px;max-width:700px;max-height:24vh;overflow:auto;overflow-wrap:anywhere}
+@media(min-width:701px){#lbt{justify-content:center}#lbc{flex:0 0 110px}#lbt button{min-width:64px}}
+.card{scroll-margin-top:calc(var(--c9,0px) + 8px);overflow-wrap:anywhere}
+.nv{display:flex;justify-content:center;gap:14px;margin:8px 0 40px}.nv a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;font:bold 26px Arial;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="index.html" id="back"></a><span class="lg" id="lg"></span></div>
+<h1 id="h1"></h1>
+<p class="sm" id="intro"></p>
+<div class="fil">
+  <input type="search" id="q" autocomplete="off">
+  <select id="pa"></select>
+  <select id="ord" aria-label="Ordena"></select>
+  <label><input type="checkbox" id="ck"> <span id="cklab"></span></label>
+  <label id="cvl" hidden><input type="checkbox" id="cv"> <span id="cvlab"></span></label>
+</div>
+<p class="sm" id="cnt" role="status"></p>
+<div id="cx"></div>
+<div id="ll"></div>
+<button class="mes" id="mes" hidden></button>
+<nav class="nv"><a href="#" id="nvup" title="↑" aria-label="↑">↑</a><a href="index.html" id="nvhome" title="Altigran" aria-label="Altigran">⌂</a></nav>
+</main>
+<script>document.getElementById("nvup").addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})})</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto"><div id="lbt"><button id="lbp0" type="button">‹</button><button id="lbu" type="button">↑</button><button id="lbn0" type="button">›</button><span id="lbc"></span><button id="lbx" type="button">×</button></div><div id="lbm"><img id="lbi" alt=""></div><p id="lbp"></p></div>
+<script>
+(function(){
+var T={
+ca:{back:'← Altigran',nn:'Fitxa sense nom',h1:'Fitxes',intro:'Colles i figures de gegants del món. Només es mostren les dades públiques i les fotos amb llicència lliure o permís, amb el seu autor.',q:'Cerca per colla, població o país…',pa:'Tots els països',ck:'Només amb foto',cnt:'{n} fitxes',mes:'Mostra’n més',web:'Web',app:'aprox.',none:'Cap fitxa coincideix.',lic:'Llicència'},
+es:{back:'← Altigran',nn:'Ficha sin nombre',h1:'Fichas',intro:'Colles y figuras de gigantes del mundo. Solo se muestran los datos públicos y las fotos con licencia libre o permiso, con su autor.',q:'Busca por colla, población o país…',pa:'Todos los países',ck:'Solo con foto',cnt:'{n} fichas',mes:'Mostrar más',web:'Web',app:'aprox.',none:'Ninguna ficha coincide.',lic:'Licencia'},
+en:{back:'← Altigran',nn:'Unnamed record',h1:'Records',intro:'Giant groups and figures around the world. Only public data and photos with a free licence or permission are shown, with their author.',q:'Search by group, town or country…',pa:'All countries',ck:'With photo only',cnt:'{n} records',mes:'Show more',web:'Website',app:'approx.',none:'No record matches.',lic:'Licence'},
+fr:{back:'← Altigran',nn:'Fiche sans nom',h1:'Fiches',intro:'Groupes et figures de géants du monde entier. Seules les données publiques et les photos sous licence libre ou avec autorisation sont affichées, avec leur auteur.',q:'Cherchez par groupe, ville ou pays…',pa:'Tous les pays',ck:'Avec photo seulement',cnt:'{n} fiches',mes:'Voir plus',web:'Site web',app:'approx.',none:'Aucune fiche ne correspond.',lic:'Licence'},
+pt:{back:'← Altigran',nn:'Ficha sem nome',h1:'Fichas',intro:'Grupos e figuras de gigantes do mundo. Mostram-se apenas os dados públicos e as fotos com licença livre ou autorização, com o seu autor.',q:'Procure por grupo, localidade ou país…',pa:'Todos os países',ck:'Só com foto',cnt:'{n} fichas',mes:'Ver mais',web:'Site',app:'aprox.',none:'Nenhuma ficha corresponde.',lic:'Licença'},
+nl:{back:'← Altigran',nn:'Fiche zonder naam',h1:'Fiches',intro:'Groepen en figuren van reuzen uit de hele wereld. Alleen openbare gegevens en foto’s met een vrije licentie of toestemming worden getoond, met vermelding van de maker.',q:'Zoek op groep, plaats of land…',pa:'Alle landen',ck:'Alleen met foto',cnt:'{n} fiches',mes:'Meer tonen',web:'Website',app:'ca.',none:'Geen enkele fiche komt overeen.',lic:'Licentie'},
+tl:{back:'← Altigran',nn:'Talaang walang pangalan',h1:'Mga talaan',intro:'Mga grupo at pigura ng mga higante sa buong mundo. Ipinapakita lamang ang pampublikong datos at ang mga larawang may malayang lisensya o pahintulot, kasama ang kanilang may-akda.',q:'Maghanap ayon sa grupo, bayan o bansa…',pa:'Lahat ng bansa',ck:'Mga may larawan lamang',cnt:'{n} talaan',mes:'Magpakita pa',web:'Website',app:'humigit-kumulang',none:'Walang talaang tumutugma.',lic:'Lisensya'}
+};
+var L=['ca','es','en','fr','pt','nl','tl'],p=new URLSearchParams(location.search).get('l'),lang=L.indexOf(p)>=0?p:null;
+if(!lang){var n=(navigator.language||'en').slice(0,2);lang=L.indexOf(n)>=0?n:'en'}
+var t=T[lang],$=function(i){return document.getElementById(i)};
+document.documentElement.lang=lang;
+$('back').textContent=t.back;$('back').href=(window.__IX||'index.html')+'?lang='+lang;$('h1').textContent=t.h1;$('intro').textContent=t.intro;$('q').placeholder=t.q;$('cklab').textContent=t.ck;var N9=false;try{N9=(JSON.parse(localStorage.getItem('altigran-acces')||'null')||{}).nivell>=9}catch(e){}$('cvlab').textContent={ca:'Només amb vídeo',es:'Solo con vídeo',en:'With video only',fr:'Avec vidéo seulement',pt:'Só com vídeo',nl:'Alleen met video',tl:'Mga may video lamang'}[lang]||'Només amb vídeo';if(N9){$('cvl').hidden=false;$('cvl').style.marginLeft='16px'}$('mes').textContent=t.mes;
+$('lg').innerHTML=L.map(function(l){return '<a href="?l='+l+(new URLSearchParams(location.search).get('p')?'&p='+new URLSearchParams(location.search).get('p'):'')+'"'+(l===lang?' class="on"':'')+'>'+l.toUpperCase()+'</a>'}).join('');
+var MP={"alemania":["DE","DEU"],"andorra":["AD","AND"],"anglaterra":["GB","GBR"],"angola":["AO","AGO"],"argelia":["DZ","DZA"],"argentina":["AR","ARG"],"australia":["AU","AUS"],"austria":["AT","AUT"],"benin":["BJ","BEN"],"bhutan":["BT","BTN"],"bolivia":["BO","BOL"],"brasil":["BR","BRA"],"bulgaria":["BG","BGR"],"burkina faso":["BF","BFA"],"belgica":["BE","BEL"],"cambodja":["KH","KHM"],"camboya":["KH","KHM"],"camerun":["CM","CMR"],"canada":["CA","CAN"],"chile":["CL","CHL"],"china":["CN","CHN"],"colombia":["CO","COL"],"costa rica":["CR","CRI"],"costa de marfil":["CI","CIV"],"cuba":["CU","CUB"],"ecuador":["EC","ECU"],"el salvador":["SV","SLV"],"eslovenia":["SI","SVN"],"espana":["ES","ESP"],"estados unidos":["US","USA"],"estats units":["US","USA"],"filipinas":["PH","PHL"],"francia":["FR","FRA"],"ghana":["GH","GHA"],"gran breta":["GB","GBR"],"gran bretana":["GB","GBR"],"grecia":["GR","GRC"],"guatemala":["GT","GTM"],"guayana francesa":["GF","GUF"],"guinea":["GN","GIN"],"guinea bissau":["GW","GNB"],"guyana":["GY","GUY"],"haiti":["HT","HTI"],"holanda":["NL","NLD"],"paisos baixos":["NL","NLD"],"honduras":["HN","HND"],"hungria":["HU","HUN"],"india":["IN","IND"],"indonesia":["ID","IDN"],"irlanda":["IE","IRL"],"israel":["IL","ISR"],"italia":["IT","ITA"],"jamaica":["JM","JAM"],"japon":["JP","JPN"],"kenia":["KE","KEN"],"mali":["ML","MLI"],"malta":["MT","MLT"],"martinica":["MQ","MTQ"],"mongolia":["MN","MNG"],"myanmar":["MM","MMR"],"mexic":["MX","MEX"],"mexico":["MX","MEX"],"nepal":["NP","NPL"],"nicaragua":["NI","NIC"],"nigeria":["NG","NGA"],"panama":["PA","PAN"],"papua nueva guinea":["PG","PNG"],"peru":["PE","PER"],"polinesia francesa":["PF","PYF"],"polonia":["PL","POL"],"portugal":["PT","PRT"],"puerto rico":["PR","PRI"],"republica checa":["CZ","CZE"],"republica dominicana":["DO","DOM"],"rumania":["RO","ROU"],"rusia":["RU","RUS"],"sierra leona":["SL","SLE"],"sri lanka":["LK","LKA"],"sudafrica":["ZA","ZAF"],"suiza":["CH","CHE"],"tailandia":["TH","THA"],"taiwan":["TW","TWN"],"tibet":["CN","CHN"],"togo":["TG","TGO"],"trinidad y tobago":["TT","TTO"],"uganda":["UG","UGA"],"uruguay":["UY","URY"],"vanuatu":["VU","VUT"],"venezuela":["VE","VEN"],"vietnam":["VN","VNM"]};
+var REG={tibet:{ca:'Tibet',es:'Tíbet',en:'Tibet',fr:'Tibet',pt:'Tibete',nl:'Tibet',tl:'Tibet'},anglaterra:{ca:'Anglaterra',es:'Inglaterra',en:'England',fr:'Angleterre',pt:'Inglaterra',nl:'Engeland',tl:'Inglatera'}};
+function rg(p){var r=REG[norm(p)];return r?r[lang]:''}
+var CX=[],D=[],F=[],shown=0,PAGE=40,FT=window.__FT||'fitxa.html';
+function cc(p){return MP[norm(p)]||null}
+var RN=null;try{RN=new Intl.DisplayNames([lang],{type:'region'})}catch(e){}
+function pn(p){var c=cc(p);if(!c)return nz(p);try{return RN?RN.of(c[0]):nz(p)}catch(e){return nz(p)}}
+function bad(s){s=(s||'').trim();return !s||s.toLowerCase()==='x'||/^xxx/i.test(s)}
+function nz(s){return bad(s)?'':s.trim()}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function ok(u){return /^https?:\/\//i.test(u||'')}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function nett(s){s=''+(s||'');s=s.replace(/\bxxx-?\s*/gi,'');s=s.replace(/CASCOMENTARIS\s*(FOTO-?\d*)?\s*:?\s*/gi,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|whatsapp)?\s*(?:al banner\s*)?\+\d[\d ]{7,}\d(?:\s*\/\s*\d[\d ]{6,}\d)*(?:\s*\((?:WhatsApp|whatsapp)[^)]*\))?/gi,'');s=s.replace(/\b\d{3} \d{3} \d{3}\b/g,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|fax|whatsapp)?\s*:?\s*\(\d{2,4}\)\s?\d[\d \-]{5,}\d/gi,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|fax|whatsapp)?\s*:?\s*\b\d{2}\/\d{3} \d{2} \d{2}\b/gi,'');s=s.replace(/(?:tel(?:[eè]fon[o]?)?\.?|tlf\.?|m[oò]bil|fax|whatsapp)?\s*:?\s*\b0\d{9}\b/gi,'');s=s.replace(/\b\d{3}[,.]\d{2}[,.]\d{2}[,.]\d{2}\b/g,'');s=s.replace(/\b\d{3} \d{2} \d{2}\b/g,'');return s.replace(/ {2,}/g,' ').replace(/\s*\|\s*(?=\||\s*$)/g,'')}
+var VDt={ca:'Vídeos i reels',es:'Vídeos y reels',en:'Videos and reels',fr:'Vidéos et reels',pt:'Vídeos e reels',nl:"Video's en reels",tl:'Mga video at reel'},VNt={ca:'Vincles i documents',es:'Vínculos y documentos',en:'Links and documents',fr:'Liens et documents',pt:'Vínculos e documentos',nl:'Links en documenten',tl:'Mga link at dokumento'},CTt={ca:'Contactes (privat)',es:'Contactos (privado)',en:'Contacts (private)',fr:'Contacts (privé)',pt:'Contactos (privado)',nl:'Contacten (privé)',tl:'Mga contact (pribado)'};
+function lnk(p,z){var a=el('a',null,z.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=z;a.target='_blank';a.rel='noopener nofollow';p.appendChild(a)}
+function txt(p,s){String(s).split(/(https?:\/\/[^\s<>"']+)/).forEach(function(z,i){if(i%2)lnk(p,z);else if(z)p.appendChild(document.createTextNode(z))})}
+function extras(c,f,cod,nm){
+  var cm=sc(nett(((lang==='nl'&&f.comentnl?f.comentnl:f.coment)||'').trim()));
+  if(cm){var p=el('p','nt');p.style.cssText='margin-top:12px;white-space:pre-line';txt(p,cm);c.appendChild(p)}
+  if(f.videos&&f.videos.length){var vs=f.videos.filter(function(x){return ok(x.u)||/^videos\//.test(x.u)});if(vs.length){var h=el('h3',null,VDt[lang]||VDt.ca);h.style.cssText='font-size:15px;margin:12px 0 4px';c.appendChild(h);var g=el('div','ph');vs.forEach(function(x){var a=el('a');a.href=x.u;a.target='_blank';a.rel='noopener nofollow';a.style.cssText='flex:0 0 150px;position:relative;text-decoration:none;color:inherit;font:12px Arial';var i=document.createElement('img');i.loading='lazy';i.referrerPolicy='no-referrer';i.style.cssText='width:150px;height:100px;object-fit:contain;border-radius:8px;background:#8883';if(/^k:/.test(x.th||'')){var ck9='';try{ck9=JSON.parse(localStorage.getItem('altigran-acces')||'null').codi}catch(e){}var cg=function(){fetch('https://altigran-acces.jaumevgn.workers.dev/acces/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:ck9,k:x.th.slice(2)})}).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)i.src=URL.createObjectURL(b)}).catch(function(){})};if(window.IntersectionObserver){var io=new IntersectionObserver(function(z){if(z.some(function(q){return q.isIntersecting})){io.disconnect();cg()}},{rootMargin:'300px'});io.observe(a)}else cg()}else if(x.th){i.src=/^https?:/.test(x.th)?x.th:'fotos/'+x.th;i.onerror=function(){i.style.visibility='hidden'}}else i.style.visibility='hidden';if(/^videos\//.test(x.u)){var vm=document.createElement('video');vm.muted=true;vm.playsInline=true;vm.preload='metadata';vm.src=x.u+'#t=1';vm.style.cssText='display:block;width:100%;height:100px;object-fit:contain;border-radius:8px;background:#8883;pointer-events:none';vm.onerror=function(){if(vm.parentNode)vm.parentNode.replaceChild(i,vm)};a.classList.remove('vn');a.appendChild(vm)}else a.appendChild(i);var pl=el('b',null,'▶');pl.style.cssText='position:absolute;left:50%;top:50px;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#000a;color:#fff;font:16px/38px Arial;text-align:center';a.appendChild(pl);a.title=x.n||'';var vr=el('span',null,{ca:'Veure',es:'Ver',en:'Watch',fr:'Voir',pt:'Ver',nl:'Bekijken',tl:'Panoorin'}[lang]||'Veure');vr.style.cssText='display:block;text-align:center;font:bold 15px Arial;color:#e98a5b;margin-top:4px';a.appendChild(vr);g.appendChild(a)});c.appendChild(g)}}
+  if(f.vincles&&f.vincles.length){var vl=f.vincles.filter(function(x){return ok(x.u)});if(vl.length){var h2=el('h3',null,VNt[lang]||VNt.ca);h2.style.cssText='font-size:15px;margin:12px 0 4px';c.appendChild(h2);vl.forEach(function(x){var p=el('p','ln');var a=el('a',null,x.n||x.u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70));a.href=x.u;a.target='_blank';a.rel='noopener nofollow';p.appendChild(a);c.appendChild(p)})}}
+  if(cod){var box=el('div');c.appendChild(box);var W='https://altigran-acces.jaumevgn.workers.dev';
+    var go=function(){fetch(W+'/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:cod,id:f.id})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok)return;var cs=(j.camps||[]).filter(function(x){return /^contacte/.test(x.k)&&x.v&&typeof x.v==='object'});if(!cs.length)return;var h=el('h3',null,CTt[lang]||CTt.ca);h.style.cssText='font-size:15px;margin:12px 0 4px';box.appendChild(h);
+      var seenC={};cs.forEach(function(x){var v=x.v,g=function(){for(var i=0;i<arguments.length;i++){if(v[arguments[i]])return String(v[arguments[i]])}return''};var d=el('div');d.style.cssText='border-top:1px solid #8883;padding:6px 0;font-size:15px';var nmc=g('Nom','Responsable','nom')||g('Contacte','contacte')||'Contacte',car=g('Càrrec');var sgc=(nmc+'|'+g('Web','web','Pàgina web')+'|'+g('Correu','Email','mail')).toLowerCase();if(sgc.length>1&&seenC[sgc])return;seenC[sgc]=1;d.appendChild(el('b',null,nmc+(car?' · '+car:'')));
+        var ad=[g('Adreça','adreca'),[g('CP','cp'),g('Població','poblacio')].filter(Boolean).join(' '),g('Província','provincia'),g('País','pais')].filter(Boolean).join(', ');if(ad)d.appendChild(el('div',null,'📍 '+ad));
+        [['☎️',g('Telèfon','Telefon','telefon','Tfn contacte')],['📱',g('Mòbil','Mobil')]].forEach(function(q){if(q[1]){var r=el('div',null,q[0]+' ');var a=el('a',null,q[1]);a.href='tel:'+q[1].replace(/[^\d+]/g,'');r.appendChild(a);d.appendChild(r)}});
+        var cor=g('Correu','Email','mail');if(cor){var r2=el('div',null,'✉️ ');cor.split(/\s*[\/;,]\s*/).forEach(function(m,i){if(!m)return;if(i)r2.appendChild(document.createTextNode(' · '));var a=el('a',null,m);a.href='mailto:'+m;r2.appendChild(a)});d.appendChild(r2)}
+        var w=g('Web','web');if(w){var r3=el('div',null,'🌐 ');lnk(r3,/^https?:/.test(w)?w:'https://'+w);d.appendChild(r3)}
+        var nt=g('Notes','Contactes coment','comentari');if(nt){var r4=el('div');r4.style.opacity='.8';txt(r4,nt);d.appendChild(r4)}box.appendChild(d)})}).catch(function(){})};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();go()}})},{rootMargin:'300px'});io.observe(c)}else go()}
+}
+var SEMC={ca:['Fotos','Vídeos','Història','Fonts','Festes'],es:['Fotos','Vídeos','Historia','Fuentes','Fiestas'],en:['Photos','Videos','Story','Sources','Festivals'],fr:['Photos','Vidéos','Histoire','Sources','Fêtes'],pt:['Fotos','Vídeos','História','Fontes','Festas'],nl:["Foto's","Video's",'Verhaal','Bronnen','Feesten'],tl:['Larawan','Video','Kasaysayan','Source','Pista']};
+function semc(f){var nf=Math.max((f.fotos||[]).length,+f.nfp||0),nv=(f.videos||[]).filter(function(x){return ok(x.u)||/^videos\//.test(x.u)}).length,cm=nett(((f.coment)||'').trim()).length,nl=(f.vincles||[]).filter(function(x){return ok(x.u)}).length+['web','fb','ig','yt'].filter(function(k){return ok(f[k])}).length,nd=(f.dates||[]).length;
+var R=[nf>=3?2:nf>=1?1:0,nv>=1?2:0,cm>=300?2:cm>=1?1:0,nl>=1?2:0,nd>=1?2:0],N=SEMC[lang]||SEMC.ca,p=el('p','sm');p.style.cssText='margin:4px 0 8px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px';
+R.forEach(function(v,i){p.appendChild(el('span',null,['🔴','🟡','🟢'][v]+' '+N[i]))});return p}
+function mk(f){
+  var c=el('div','card'),nm=nz(f.colla)||(/^per documentar/i.test(f.pob||'')?(f.colla||'').replace(/^xxx-?\s*/i,'').trim():'')||nz(f.pob)||pn(f.pais)||(t.nn+' #'+f.id);
+  var h=el('h2'),k=cc(f.pais),ha=el('a','tl',nm);ha.href=FT+'?id='+f.id+'&l='+lang;h.appendChild(ha);if(k){var b=el('span','sg',k[1]);h.appendChild(b)}h.appendChild(el('span','nf','#'+f.id));if(f.priv){var pv0=el('span','nf',' · PRIVAT: '+f.priv);pv0.style.cssText='color:#b00020;font-weight:700';h.appendChild(pv0)}c.appendChild(h);
+  var w=[nz(f.pob),rg(f.pais),nz(f.prov),pn(f.pais)].filter(function(x,i,a){return x&&x!==nm&&!/^per documentar/i.test(x)&&a.indexOf(x)===i}).join(' · ');
+  if(w)c.appendChild(el('p','w',w));
+  c.appendChild(semc(f));
+  (f.dates||[]).forEach(function(d){
+    var s=d.d+'/'+d.m+(d.y>1900?'/'+d.y:'')+(d.a?' ('+t.app+')':'')+(d.c?' — '+sc(d.c):'');
+    c.appendChild(el('p','dt',s));
+  });
+  var ln=[['web',t.web],['fb','Facebook'],['ig','Instagram'],['yt','YouTube']].filter(function(k){return ok(f[k[0]])});
+  if(ln.length){var d=el('p','ln');ln.forEach(function(k){var a=el('a',null,k[1]);a.href=f[k[0]];a.target='_blank';a.rel='noopener';d.appendChild(a)});c.appendChild(d)}
+  var PV=[];
+  if(f.fotos&&f.fotos.length){
+    var ph=el('div','ph');
+    f.fotos.forEach(function(x){var b=el('button');b.type='button';var i=document.createElement('img');i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=function(){if(!i.dataset.r&&/^https?:/.test(i.src)){i.dataset.r=1;i.src=i.src.replace('Special:FilePath/','Special:Redirect/file/')}else{i.onerror=null;if(i.parentNode)i.parentNode.style.display='none'}};i.src='fotos/'+x.f;i.alt=nm+' · © '+String(x.autor).replace(/^\s*©\s*/,'');b.appendChild(i);b.onclick=function(){lb(f.fotos.concat(PV),f.fotos.indexOf(x),nm)};ph.appendChild(b)});
+    c.appendChild(ph);
+  }
+  var cod='';try{var oo=JSON.parse(localStorage.getItem('altigran-acces')||'null');cod=oo&&oo.codi||''}catch(e){}
+  if(cod){var pv=el('div','ph');pv.style.display='none';c.appendChild(pv);var W='https://altigran-acces.jaumevgn.workers.dev';
+    var go=function(){fetch(W+'/acces/fotos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:cod,id:f.id})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.ok||!j.fotos||!j.fotos.length)return;var pb={};(f.fotos||[]).forEach(function(x){pb[String(x.f).split('/').pop()]=1});j.fotos=j.fotos.filter(function(x){return !pb[String(x.k).split('/').pop()]&&!((f.videos||[]).length&&/^\W*(fotograma|captura d.{0,3}un v)|miniatura\b.{0,30}http/i.test(x.comentari||''))});if(!j.fotos.length)return;pv.style.display='';var arr=PV;
+      j.fotos.slice(0,6).forEach(function(x){var au=String(x.autor||x.origen||'Altigran').replace(/^\s*©\s*/,'');var it={f:'',autor:au,llic:x.permis||'—',n:x.comentari||''};arr.push(it);var b=el('button');b.type='button';var i=document.createElement('img');i.alt=nm+' · © '+au;b.appendChild(i);
+        fetch(W+'/acces/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:cod,k:x.k})}).then(function(r){return r.ok?r.blob():null}).then(function(bl){if(bl){it.f=URL.createObjectURL(bl);i.src=it.f}else b.style.display='none'}).catch(function(){b.style.display='none'});
+        b.onclick=function(){if(it.f)lb((f.fotos||[]).concat(arr),(f.fotos||[]).length+arr.indexOf(it),nm)};pv.appendChild(b)});
+      if(j.fotos.length>6){var pa=el('a',null,'+'+(j.fotos.length-6)+' →');pa.href=FT+'?id='+f.id+'&l='+lang;pa.style.cssText='align-self:center;font-size:14px;margin-left:8px';pv.appendChild(pa)}}).catch(function(){})};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();go()}})},{rootMargin:'300px'});io.observe(c)}else go()}
+  extras(c,f,cod,nm);
+  var MO={ca:'Veure la fitxa completa: textos, vídeos, vincles i contactes →',es:'Ver la ficha completa: textos, vídeos, vínculos y contactos →',en:'Open the full record: texts, videos, links and contacts →',fr:'Voir la fiche complète : textes, vidéos, liens et contacts →',pt:'Ver a ficha completa: textos, vídeos, ligações e contactos →',nl:'Volledige fiche: teksten, video’s, links en contacten →',tl:'Buksan ang buong talaan: teksto, video, link at contact →'};
+  var mo=el('a',null,MO[lang]||MO.ca);mo.href=FT+'?id='+f.id+'&l='+lang;mo.style.cssText='display:block;margin-top:12px;font-size:16px;font-weight:bold';c.appendChild(mo);
+  return c;
+}
+var LBS=[],LBI=0,LBN='';
+function lb(arr,i,nm){if(arr)LBS=arr;if(nm!==undefined)LBN=nm;var n=LBS.length;if(!n)return;LBI=Math.max(0,Math.min(n-1,i));var x=LBS[LBI];$('lbi').src=(/^(https?|blob):/.test(x.f)?x.f:'fotos/'+x.f);$('lbi').alt=LBN;$('lbp').textContent=LBN+(x.n?' · '+x.n:'')+' · © '+String(x.autor).replace(/^\s*©\s*/,'')+' · '+t.lic+': '+x.llic;$('lbc').textContent=(LBI+1)+' / '+n;$('lbp0').disabled=lbs(-1)===LBI;$('lbn0').disabled=lbs(1)===LBI;if(!$('lb').classList.contains('on')){LBO=document.activeElement;$('lb').classList.add('on');document.documentElement.style.overflow='hidden';$('lbx').focus()}}
+var LBO=null,LBT={ca:['Foto anterior','Torna a dalt de la fitxa','Foto següent','Tanca'],es:['Foto anterior','Volver arriba de la ficha','Foto siguiente','Cerrar'],en:['Previous photo','Back to top of the record','Next photo','Close'],fr:['Photo précédente','Retour en haut de la fiche','Photo suivante','Fermer'],pt:['Foto anterior','Voltar ao topo da ficha','Foto seguinte','Fechar'],nl:['Vorige foto','Terug naar boven','Volgende foto','Sluiten'],tl:['Nakaraang larawan','Bumalik sa itaas','Susunod na larawan','Isara']};
+['lbp0','lbu','lbn0','lbx'].forEach(function(k,i){$(k).title=(LBT[lang]||LBT.ca)[i];$(k).setAttribute('aria-label',$(k).title)});
+function lbf(up){$('lb').classList.remove('on');document.documentElement.style.overflow='';var o=LBO;LBO=null;if(o&&o.focus)o.focus({preventScroll:true});if(up){var c=o&&o.closest&&o.closest('.card');if(c)c.scrollIntoView();else window.scrollTo(0,0)}}
+$('lbu').onclick=function(){lbf(true)};
+$('lbx').onclick=function(){lbf()};
+function lbs(d){var i=LBI+d;while(i>=0&&i<LBS.length&&!LBS[i].f)i+=d;return(i<0||i>=LBS.length)?LBI:i}
+$('lbp0').onclick=function(e){e.stopPropagation();lb(null,lbs(-1))};
+$('lbn0').onclick=function(e){e.stopPropagation();lb(null,lbs(1))};
+$('lb').onclick=function(e){if(e.target===$('lb')||e.target===$('lbm'))lbf()};
+(function(){var sx=null;$('lb').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)lb(null,lbs(d<0?1:-1))},{passive:true})})();
+document.addEventListener('keydown',function(e){if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')lbf();if(e.key==='ArrowUp'){e.preventDefault();lbf(true)}if(e.key==='Tab'){var bs=[].filter.call($('lbt').querySelectorAll('button'),function(b){return !b.disabled}),k=bs.indexOf(document.activeElement);e.preventDefault();bs[(k+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}if(e.key==='ArrowLeft')lb(null,lbs(-1));if(e.key==='ArrowRight')lb(null,lbs(1))});
+function ctxNet(s){s=String(s||'').trim();if(!s||/^Hist[oò]ria i context dels gegants a [\s\S]{0,60}pendent d'investigar/.test(s))return '';return s.split(/\r?\n/).filter(function(x){return x.trim()&&!/^\s*(Fils? oberts?\b|\[|\d{1,2}\/\d{1,2}\/\d{4}\s*:)/i.test(x)}).join('\n').replace(/\s*Text reescrit\.?/g,'').trim()}
+var CXT={ca:'Els gegants del país',es:'Los gigantes del país',en:'Giants in this country',fr:'Les géants du pays',pt:'Os gigantes do país',nl:'De reuzen van het land',tl:'Mga higante ng bansa'},CXN={es:'Texto en catalán',en:'Text in Catalan',fr:'Texte en catalan',pt:'Texto em catalão',nl:'Tekst in het Catalaans',tl:'Teksto sa Catalan'};
+function kp(f){var k=cc(f.pais);return k?k[0]:nz(f.pais)}
+function ctx(){
+  var bx=$('cx'),pa=$('pa').value,q=norm($('q').value).trim();bx.textContent='';
+  CX.filter(function(f){return q?(q===norm(f.pais)||q===norm(pn(f.pais)))&&(!pa||kp(f)===pa):!!pa&&kp(f)===pa}).forEach(function(f){
+    var c=el('div','card cx');c.appendChild(el('h2',null,(CXT[lang]||CXT.ca)+': '+(rg(f.pais)||pn(f.pais))));
+    if(CXN[lang])c.appendChild(el('p','sm',CXN[lang]));
+    f.cx.split('\n').forEach(function(s){var p=el('p',/^Fonts?\b/.test(s)?'sm':null);p.lang='ca';p.style.margin='8px 0 0';
+      s.split(/(fitxa \d+)/).forEach(function(z,i){var n=i%2?+z.slice(6):0;if(n&&D.some(function(x){return +x.id===n})){var a=el('a',null,z);a.href=FT+'?id='+n+'&l='+lang;p.appendChild(a)}else if(z)txt(p,z)});c.appendChild(p)});
+    bx.appendChild(c)});
+}
+function more(){var ll=$('ll'),e=Math.min(shown+PAGE,F.length);for(var i=shown;i<e;i++)ll.appendChild(mk(F[i]));shown=e;$('mes').hidden=shown>=F.length}
+function go(){
+  var q=norm($('q').value),pa=$('pa').value,ck=$('ck').checked,cv=N9&&$('cv').checked;
+  F=D.filter(function(f){
+    if(pa&&(cc(f.pais)?cc(f.pais)[0]:nz(f.pais))!==pa)return false;
+    if(ck&&!(f.fotos&&f.fotos.length)&&!(N9&&+f.nfp>0))return false;
+    if(cv&&!(f.videos||[]).some(function(x){return ok(x.u)||/^videos\//.test(x.u)}))return false;
+    if(q&&$('q').value.trim().replace(/^#/,'')!==String(f.id)&&norm([f.colla,f.pob,f.prov,f.pais,pn(f.pais)].join(' ')).indexOf(q)<0)return false;
+    return true;
+  });
+  if(q){var sc0=function(f){var p=norm(f.pob||''),c=norm(f.colla||'');if($('q').value.trim().replace(/^#/,'')===String(f.id))return -1;if(p===q)return 0;if(p.indexOf(q)===0)return 1;if(c.indexOf(q)>=0)return 2;if(p.indexOf(q)>=0)return 3;return 4};F=F.map(function(f,i){return [sc0(f),i,f]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]});}
+  var od=$('ord').value;if(od&&od!=='pais'){var ky=function(f){return od==='nom'?(nz(f.colla)||nz(f.pob)||nz(f.pais)):(nz(f.pob)||nz(f.colla)||nz(f.pais))};F=F.slice().sort(function(a,b){return ky(a).localeCompare(ky(b),lang==='tl'?'en':lang)})}
+  ctx();$('ll').textContent='';shown=0;$('cnt').textContent=F.length?t.cnt.replace('{n}',F.length):t.none;more();
+}
+function sc(s){s=''+(s||'');var L=s.replace(/[^A-Za-zÀ-ÿ]/g,'');if(L.length<12)return s;var U=L.replace(/[^A-ZÀ-Þ]/g,'').length;if(U/L.length<0.7)return s;
+if(!window.__NP){var np=Object.create(null);try{(window.__D.fitxes||[]).forEach(function(f){[f.pob,f.colla,f.pais,f.prov].join(' ').split(/[\s,()\/\-]+/).forEach(function(w){if(w.length>2&&w[0]!==w[0].toLowerCase()&&w!==w.toUpperCase())np[w.toLowerCase()]=w;});});}catch(e){}window.__NP=np;}
+var o=s.toLowerCase().replace(/(^|[.!?]\s+|\(\s*)([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()});
+return o.replace(/[A-Za-zÀ-ÿ]{3,}/g,function(w){var k=window.__NP[w.toLowerCase()];return typeof k==='string'?k:w;});}
+var OC=new Intl.Collator(lang==='tl'?'en':lang),PK={};function pk(f){var k=nz(f.pais);if(!k)return '\uffff';return PK[k]||(PK[k]=pn(k))}
+function init(d){
+  CX=d.fitxes.filter(function(f){return f.pob==='Context de país'&&!f.priv&&(f.cx=ctxNet(f.coment))});
+  D=d.fitxes.filter(function(f){var p=f.pob||'';return p!=='Context de país'&&!/\(Pais\)\s*$/i.test(p)&&(nz(f.colla)||nz(f.pob)||nz(f.pais))}).sort(function(a,b){return OC.compare(pk(a),pk(b))||OC.compare(nz(a.pob)||'\uffff',nz(b.pob)||'\uffff')||OC.compare(nz(a.colla),nz(b.colla))});
+  var c={},nmk={};D.forEach(function(f){var k=cc(f.pais),key=k?k[0]:nz(f.pais);if(key){c[key]=(c[key]||0)+1;nmk[key]=pn(f.pais)}});
+  var s=$('pa');s.appendChild(new Option(t.pa,''));Object.keys(c).sort(function(a,b){return nmk[a].localeCompare(nmk[b],lang)}).forEach(function(k){s.appendChild(new Option(nmk[k]+' ('+c[k]+')',k))});
+  var OR={ca:['Ordena: per país','Ordena: per nom (A–Z)','Ordena: per població (A–Z)'],es:['Orden: por país','Orden: por nombre (A–Z)','Orden: por población (A–Z)'],en:['Sort: by country','Sort: by name (A–Z)','Sort: by town (A–Z)'],fr:['Tri : par pays','Tri : par nom (A–Z)','Tri : par ville (A–Z)'],pt:['Ordem: por país','Ordem: por nome (A–Z)','Ordem: por localidade (A–Z)'],nl:['Sorteer: op land','Sorteer: op naam (A–Z)','Sorteer: op plaats (A–Z)'],tl:['Ayos: ayon sa bansa','Ayos: ayon sa pangalan (A–Z)','Ayos: ayon sa bayan (A–Z)']},od0=OR[lang]||OR.ca;['pais','nom','pob'].forEach(function(v,i){$('ord').appendChild(new Option(od0[i],v))});var sv=function(){try{sessionStorage.setItem('altigran-sel',JSON.stringify({q:$('q').value,pa:$('pa').value,ord:$('ord').value,ck:$('ck').checked,cv:$('cv').checked}))}catch(e){}},go2=function(){sv();go()};$('ord').onchange=go2;
+  var tm;$('q').oninput=function(){clearTimeout(tm);tm=setTimeout(go2,200)};s.onchange=go2;$('ck').onchange=go2;$('cv').onchange=go2;$('mes').onclick=more;var pp=(new URLSearchParams(location.search).get('p')||'').toUpperCase();if(pp&&c[pp])s.value=pp;if(new URLSearchParams(location.search).get('sel')==='1'||((performance.getEntriesByType('navigation')[0]||{}).type==='back_forward')){try{var sl=JSON.parse(sessionStorage.getItem('altigran-sel')||'null');if(sl){$('q').value=sl.q||'';if(sl.pa)s.value=sl.pa;if(sl.ord)$('ord').value=sl.ord;$('ck').checked=!!sl.ck;$('cv').checked=!!sl.cv}}catch(e){}}go();
+}
+if(window.__DADES)init(window.__DADES);
+else fetch('fitxes-publiques.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var o=null;try{o=JSON.parse(localStorage.getItem('altigran-acces')||'null')}catch(e){}if(!o||!o.codi||(o.nivell||0)<9)return d;return fetch('https://altigran-acces.jaumevgn.workers.dev/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:o.codi,id:'0'})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&j.camps){var seen={};d.fitxes.forEach(function(f){seen[f.id]=1});j.camps.forEach(function(c){var v=c.v;if(v&&!seen[v.id]){v.priv=v.est||'privat';v.nfp=Math.max(+v.nfp||0,(v.fotos||[]).length);v.fotos=[];d.fitxes.push(v)}})}return d}).catch(function(){return d})}).then(function(d){window.__D=d;init(d)}).catch(function(){$('cnt').textContent='—'});
+})();
+</script>
+<script src="cursor9.js?v=ac2f6c9d" defer></script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/enrere.js?v=07c7a547" defer></script>
+</body>
+</html>

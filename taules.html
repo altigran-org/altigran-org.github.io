@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Taules de la base de dades</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+html{color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac);overflow-wrap:anywhere}
+.sm{font-size:15px;color:var(--mut)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+input{font:inherit;width:100%;margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.tl{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+.tl:hover{border-color:var(--ac)}.tl small{color:var(--mut);font-size:15px;white-space:nowrap}
+.rg{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0;padding:10px 16px}
+dl{display:grid;grid-template-columns:minmax(90px,190px) minmax(0,1fr);gap:4px 14px;margin:0}
+dt{color:var(--mut);font-size:15px;overflow-wrap:anywhere}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+button{display:block;margin:20px auto;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="privat.html" id="bk">← Col·leccions i arxius</a><span class="sm" id="st"></span></div>
+<h1 id="h1">Taules de la base de dades</h1>
+<p class="sm" id="sub" role="status"></p>
+<input type="search" id="q" hidden>
+<div id="lst"></div>
+</main>
+<script src="acces.js?v=01a947f1"></script>
+<script>(function(){
+var W='https://altigran-acces.jaumevgn.workers.dev',$=function(i){return document.getElementById(i)},T=new URLSearchParams(location.search).get('t'),torn=0;
+function codi(){try{return (JSON.parse(localStorage.getItem('altigran-acces')||'null')||{}).codi||''}catch(e){return ''}}
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function pla(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function num(n){return n.toLocaleString('ca')}
+async function treu(id){var r=await fetch(W+'/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:codi(),id:id})});if(!r.ok)throw 0;var j=await r.json();if(!j.camps||!j.camps.length)throw 0;return j.camps[0].v}
+function error(){$('sub').textContent='No s\u2019han pogut carregar les dades. Torna-ho a provar d\u2019aqu\u00ed a una estona.'}
+async function inici(){var meu=++torn;$('lst').textContent='';$('q').hidden=true;
+ if((window.ALT_NIVELL||0)<9){$('st').textContent='';$('sub').textContent='Aquest apartat nom\u00e9s es veu amb el nivell 9.';return}
+ $('st').textContent='Nivell 9';$('sub').textContent='Carregant\u2026';
+ try{var ix=await treu(90000000);if(meu!==torn)return;
+  if(!T)return llista(ix);
+  var t=ix.taules.filter(function(x){return x.t===T})[0];if(!t){$('sub').textContent='Aquesta taula no existeix.';return}
+  await taula(t,ix,meu)}catch(e){if(meu===torn)error()}}
+function llista(ix){var q=$('q');$('sub').textContent=ix.taules.length+' taules. Dades del '+ix.data+'.';q.placeholder='Cerca una taula\u2026';q.setAttribute('aria-label','Cerca una taula');q.hidden=false;
+ function pinta(){var v=pla(q.value.trim());$('lst').textContent='';ix.taules.forEach(function(t){if(v&&pla(t.t).indexOf(v)<0)return;var a=el('a',null,'tl');a.href='?t='+encodeURIComponent(t.t);a.appendChild(el('b',t.t));a.appendChild(el('small',t.n===1?'1 registre':num(t.n)+' registres'));$('lst').appendChild(a)})}
+ q.oninput=pinta;pinta()}
+async function taula(t,ix,meu){document.title='Altigran \u00b7 '+t.t;$('h1').textContent=t.t;$('bk').href='taules.html';$('bk').textContent='\u2190 Totes les taules';
+ var parts=[],seg=1,fets=0;function id(p){return +('90'+String(t.i).padStart(3,'0')+String(p).padStart(3,'0'))}
+ async function fil(){while(seg<=t.p){var p=seg++;parts[p]=await treu(id(p));fets++;if(meu===torn&&t.p>1)$('sub').textContent='Carregant\u2026 '+fets+' de '+t.p}}
+ await Promise.all([fil(),fil(),fil(),fil()]);if(meu!==torn)return;
+ var R=[].concat.apply([],parts.slice(1)),P=R.map(function(r){return pla(r.join('\n'))}),q=$('q'),k=t.c.indexOf('Ident'),max=40;
+ q.placeholder='Cerca dins de la taula\u2026';q.setAttribute('aria-label','Cerca dins de la taula');q.hidden=R.length<2;
+ function pinta(){var v=pla(q.value.trim()).split(/\s+/).filter(Boolean),n=0,b=$('lst');b.textContent='';
+  R.forEach(function(r,i){if(!v.every(function(x){return P[i].indexOf(x)>=0}))return;if(n++>=max)return;var c=el('div',null,'rg'),d=el('dl');
+   r.forEach(function(x,j){if(x==='')return;d.appendChild(el('dt',t.c[j]));var dd=el('dd');if(j===k&&+x>0){var a=el('a',x+' \u2192');a.href='fitxa.html?id='+x;dd.appendChild(a)}else dd.textContent=x;d.appendChild(dd)});c.appendChild(d);b.appendChild(c)});
+  $('sub').textContent=(v.length?num(n)+' de '+num(R.length):num(R.length))+' registres. Dades del '+ix.data+'.';
+  if(n>max){var m=el('button','Mostra\u2019n m\u00e9s');m.type='button';m.onclick=function(){max+=40;pinta()};b.appendChild(m)}}
+ var tm;q.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){max=40;pinta()},200)};pinta()}
+var ult=null;function mira(){var n=window.ALT_NIVELL||0;if(n===ult)return;ult=n;inici()}
+document.addEventListener('altacces',mira);mira();
+})();</script>
+<script src="/enrere.js?v=07c7a547" defer></script>
+</body></html>

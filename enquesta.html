@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Enquestes</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 20px 60px}a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.top a{text-decoration:none;font-weight:bold}
+.lg a{margin-left:10px;font-weight:normal;color:var(--mut)}.lg a.on{color:var(--ac);font-weight:bold}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac);display:flex;gap:12px;align-items:center}
+.ico{width:34px;height:34px;color:var(--ac);flex:none}
+.card{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:bold;margin-bottom:8px}
+.opt{display:inline-flex;margin:0 8px 8px 0}.opt input{position:absolute;opacity:0}
+.opt span{border:2px solid var(--ac);border-radius:999px;padding:6px 18px;font-weight:bold;cursor:pointer}
+.opt input:checked+span{background:var(--ac);color:#fff}.opt input:focus-visible+span{outline:3px solid var(--fg)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.bt{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 24px;font:bold 17px Arial;cursor:pointer;margin-top:12px}
+.bt.l{display:inline-block;text-decoration:none}.msg{margin-top:12px;font-weight:bold}.sm{color:var(--mut)}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+<symbol id="i-enquesta" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M15 15l3 3 5-6M27 15h8M15 26l3 3 5-6M27 26h8M15 37l3 3 5-6M27 37h8" transform="translate(0 -3)"/></symbol>
+<symbol id="i-calendari" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 19h36M15 5v8M33 5v8"/><circle cx="17" cy="28" r="1.8" fill="currentColor"/><circle cx="24" cy="28" r="1.8" fill="currentColor"/><circle cx="31" cy="28" r="1.8" fill="currentColor"/><circle cx="17" cy="35" r="1.8" fill="currentColor"/><circle cx="24" cy="35" r="1.8" fill="currentColor"/></symbol>
+<symbol id="i-mapa" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43S10 30 10 19a14 14 0 0128 0c0 11-14 24-14 24z"/><circle cx="24" cy="19" r="5"/></symbol>
+<symbol id="i-fotos" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="30" rx="4"/><circle cx="17" cy="20" r="3.5"/><path d="M5 35l11-9 8 7 7-6 12 9"/></symbol>
+<symbol id="i-cadenat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21v-6a9 9 0 0118 0v6"/><circle cx="24" cy="32" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-ajuda" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 30 7 18a9 9 0 0117-4 9 9 0 0117 4c0 12-17 23-17 23z"/></symbol>
+</svg>
+
+<main>
+<div class="top"><a href="index.html" id="b"></a><span class="lg" id="lg"></span></div>
+<h1><svg class="ico" aria-hidden="true"><use href="#i-enquesta"/></svg><span id="t"></span></h1>
+<p><a id="ll" href="enquesta.html" hidden></a></p>
+<p id="p"></p>
+<div class="card" id="lock" hidden><p><svg class="ico" aria-hidden="true" style="width:26px;height:26px;vertical-align:middle"><use href="#i-cadenat"/></svg> <span id="lk"></span></p><a class="bt l" id="lb" href="nivells.html#acces"></a></div>
+<div id="ls" hidden></div>
+<form class="card" id="f" hidden>
+<p class="sm" id="hi"></p>
+<div id="qs"></div>
+<button class="bt" id="s" type="submit"></button> <a class="bt l" id="bk" href="index.html" hidden style="margin-left:8px;background:transparent;color:var(--ac);border:2px solid var(--ac)"></a><div class="msg" id="m" role="status"></div>
+</form>
+</main>
+<script src="acces.js?v=01a947f1"></script>
+<script>
+var T={"ca": {"t": "Enquestes d'Altigran", "b": "Torna a altigran.org", "lk": "Aquest apartat és per a qui té un codi d'accés personal. Si encara no en tens, mira com aconseguir-lo.", "lb": "Com pujar de nivell", "hi": "Hola {n}.", "o": ["Sí", "Ara no", "No"], "s": "Enviar", "ok": "Gràcies! Pots canviar la resposta quan vulguis.", "er": "No s'ha pogut desar. Torna-ho a provar.", "ex": "Ja has respost. Pots canviar-ho i tornar a enviar.", "all": "Totes les enquestes", "rp": "Respondre", "ja": "Ja has respost · canvia-ho", "tn": "Tancada", "nh": "Ara no hi ha enquestes obertes.", "cq": "Aquesta enquesta està tancada."}, "es": {"t": "Encuestas de Altigran", "b": "Volver a altigran.org", "lk": "Este apartado es para quien tiene un código de acceso personal. Si aún no tienes, mira cómo conseguirlo.", "lb": "Cómo subir de nivel", "hi": "Hola {n}.", "o": ["Sí", "Ahora no", "No"], "s": "Enviar", "ok": "¡Gracias! Puedes cambiar la respuesta cuando quieras.", "er": "No se ha podido guardar. Inténtalo de nuevo.", "ex": "Ya has respondido. Puedes cambiarlo y volver a enviar.", "all": "Todas las encuestas", "rp": "Responder", "ja": "Ya has respondido · cámbialo", "tn": "Cerrada", "nh": "Ahora no hay encuestas abiertas.", "cq": "Esta encuesta está cerrada."}, "en": {"t": "Altigran surveys", "b": "Back to altigran.org", "lk": "This section is for people with a personal access code. If you don't have one yet, see how to get it.", "lb": "How to move up a level", "hi": "Hello {n}.", "o": ["Yes", "Not now", "No"], "s": "Send", "ok": "Thank you! You can change your answer at any time.", "er": "Could not save. Please try again.", "ex": "You have already answered. You can change it and send again.", "all": "All surveys", "rp": "Answer", "ja": "Already answered · change it", "tn": "Closed", "nh": "There are no open surveys right now.", "cq": "This survey is closed."}, "fr": {"t": "Enquêtes d'Altigran", "b": "Retour à altigran.org", "lk": "Cette rubrique est réservée aux personnes ayant un code d'accès personnel. Si vous n'en avez pas encore, voyez comment l'obtenir.", "lb": "Comment passer au niveau supérieur", "hi": "Bonjour {n}.", "o": ["Oui", "Pas maintenant", "Non"], "s": "Envoyer", "ok": "Merci ! Vous pouvez modifier votre réponse à tout moment.", "er": "Enregistrement impossible. Réessayez.", "ex": "Vous avez déjà répondu. Vous pouvez modifier et renvoyer.", "all": "Toutes les enquêtes", "rp": "Répondre", "ja": "Déjà répondu · modifier", "tn": "Clôturée", "nh": "Aucune enquête ouverte pour le moment.", "cq": "Cette enquête est clôturée."}, "pt": {"t": "Inquéritos do Altigran", "b": "Voltar a altigran.org", "lk": "Esta secção é para quem tem um código de acesso pessoal. Se ainda não tem, veja como obtê-lo.", "lb": "Como subir de nível", "hi": "Olá {n}.", "o": ["Sim", "Agora não", "Não"], "s": "Enviar", "ok": "Obrigado! Pode alterar a resposta quando quiser.", "er": "Não foi possível guardar. Tente de novo.", "ex": "Já respondeu. Pode alterar e enviar de novo.", "all": "Todos os inquéritos", "rp": "Responder", "ja": "Já respondeu · alterar", "tn": "Encerrada", "nh": "Não há inquéritos abertos de momento.", "cq": "Este inquérito está encerrado."}, "nl": {"t": "Altigran-enquêtes", "b": "Terug naar altigran.org", "lk": "Dit onderdeel is voor wie een persoonlijke toegangscode heeft. Heb je er nog geen, kijk dan hoe je er een krijgt.", "lb": "Hoe stijg je een niveau", "hi": "Hallo {n}.", "o": ["Ja", "Nu niet", "Nee"], "s": "Versturen", "ok": "Dank je! Je kunt je antwoord altijd wijzigen.", "er": "Opslaan is niet gelukt. Probeer opnieuw.", "ex": "Je hebt al geantwoord. Je kunt wijzigen en opnieuw versturen.", "all": "Alle enquêtes", "rp": "Beantwoorden", "ja": "Al beantwoord · wijzigen", "tn": "Gesloten", "nh": "Er zijn nu geen open enquêtes.", "cq": "Deze enquête is gesloten."}, "tl": {"t": "Mga sarbey ng Altigran", "b": "Bumalik sa altigran.org", "lk": "Ang bahaging ito ay para sa may personal na access code. Kung wala ka pa, alamin kung paano ito makukuha.", "lb": "Paano umakyat ng antas", "hi": "Kumusta {n}.", "o": ["Oo", "Hindi pa ngayon", "Hindi"], "s": "Ipadala", "ok": "Salamat! Maaari mong baguhin ang sagot anumang oras.", "er": "Hindi na-save. Subukan muli.", "ex": "Nakasagot ka na. Maaari mo itong baguhin at ipadala muli.", "all": "Lahat ng sarbey", "rp": "Sumagot", "ja": "Nakasagot na · baguhin", "tn": "Sarado", "nh": "Walang bukas na sarbey sa ngayon.", "cq": "Sarado na ang sarbey na ito."}};
+var W='https://altigran-acces.jaumevgn.workers.dev',L='ca',D=[],ID=new URLSearchParams(location.search).get('id')||'',carregat='',$=function(i){return document.getElementById(i)};
+function tx(o){return o&&(o[L]||o.ca)||''}
+function tria(){var q=new URLSearchParams(location.search).get('l')||new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}var n=(navigator.language||'').slice(0,2);return T[n]?n:'ca'}
+function codi(){try{var o=JSON.parse(localStorage.getItem('altigran-acces')||'null');return o&&o.codi||''}catch(e){return ''}}
+function post(p,b){return fetch(W+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function viva(s){var h=new Date().toISOString().slice(0,10);return s.estat!=='tancada'&&(!s.inici||s.inici<=h)&&(!s.fi||s.fi>=h)}
+function trova(id){for(var i=0;i<D.length;i++)if(D[i].id===id)return D[i];return null}
+function vals(){var r={};[].forEach.call($('qs').querySelectorAll('[data-k]'),function(e){var k=e.dataset.k;if(e.tagName==='TEXTAREA')r[k]=e.value;else{var x=e.querySelector('input:checked');r[k]=x?x.value:''}});return r}
+function formulari(s,cur){var t=T[L],q=$('qs');q.innerHTML='';var v=['si','ara no','no'];
+ s.preguntes.forEach(function(p,n){if(p.tipus==='sino'){var fs=document.createElement('fieldset'),lg=document.createElement('legend'),sp=document.createElement('span');lg.textContent=tx(p.text);sp.dataset.k=p.k;v.forEach(function(val,j){var l=document.createElement('label');l.className='opt';l.innerHTML='<input type="radio" value="'+val+'"><span></span>';var i=l.querySelector('input');i.name=p.k;if(cur[p.k]===val)i.checked=true;l.querySelector('span').textContent=t.o[j];sp.appendChild(l)});fs.appendChild(lg);fs.appendChild(sp);q.appendChild(fs)}
+ else{var lb=document.createElement('label'),ta=document.createElement('textarea');lb.style.fontWeight='bold';lb.textContent=tx(p.text);lb.htmlFor='ta'+n;ta.id='ta'+n;ta.maxLength=2000;ta.dataset.k=p.k;ta.value=cur[p.k]||'';q.appendChild(lb);q.appendChild(ta)}})}
+function pinta(){L=tria();var t=T[L];document.documentElement.lang=L;$('b').textContent=t.b;$('bk').textContent=t.b;$('bk').href='index.html?l='+L;$('lk').textContent=t.lk;$('lb').textContent=t.lb;$('lb').href='nivells.html?lang='+L+'#acces';$('s').textContent=t.s;
+ var lg=$('lg');lg.innerHTML='';Object.keys(T).forEach(function(c){var a=document.createElement('a');a.href='?l='+c+(ID?'&id='+ID:'');a.textContent=c.toUpperCase();if(c===L)a.className='on';a.onclick=function(e){e.preventDefault();try{localStorage.setItem('altigran-lang',c)}catch(_){}var cur=vals();history.replaceState(0,'','?l='+c+(ID?'&id='+ID:''));pinta();vista(cur)};lg.appendChild(a)});
+ var n=(window.altEstat&&altEstat().nom)||'';$('hi').textContent=t.hi.replace('{n}',n).replace(' .','.');$('ll').textContent=t.all;$('ll').href='enquesta.html?l='+L}
+function vista(cur){var t=T[L],nv=window.ALT_NIVELL||0,ok=nv>=1&&codi();$('lock').hidden=!!ok;$('f').hidden=true;$('ls').hidden=true;$('p').textContent='';$('t').textContent=t.t;document.title='Altigran · '+t.t;$('ll').hidden=true;
+ if(!ok||!D.length)return;
+ var id=ID,vs=D.filter(viva);if(!id&&vs.length===1)id=vs[0].id;var s=id&&trova(id);
+ if(s){$('t').textContent=tx(s.titol);document.title='Altigran · '+tx(s.titol);$('ll').hidden=D.length<2;$('p').textContent=tx(s.intro);
+  if(!viva(s)){$('p').textContent=t.cq;return}
+  $('f').hidden=false;formulari(s,cur||{});$('m').textContent='';$('bk').hidden=true;
+  if(carregat!==s.id){carregat=s.id;post('/acces/enquesta',{codi:codi(),id:s.id}).then(function(j){if(j&&j.ok&&j.resp&&carregat===s.id){formulari(s,j.resp);$('m').textContent=T[L].ex}}).catch(function(){})}
+  return}
+ var h=$('ls');h.hidden=false;h.innerHTML='';var tots=vs.concat(D.filter(function(x){return !viva(x)}));
+ if(!vs.length){$('p').textContent=t.nh}
+ tots.forEach(function(x){var c=document.createElement('div');c.className='card';var a=document.createElement('h2');a.style.cssText='font-size:20px;margin:0 0 6px;color:var(--ac)';a.textContent=tx(x.titol);var p=document.createElement('p');p.className='sm';p.textContent=tx(x.intro);c.appendChild(a);c.appendChild(p);
+  if(viva(x)){var b=document.createElement('a');b.className='bt l';b.href='enquesta.html?l='+L+'&id='+encodeURIComponent(x.id);b.textContent=t.rp;c.appendChild(b);var st=document.createElement('span');st.className='sm';st.style.marginLeft='12px';c.appendChild(st);
+   post('/acces/enquesta',{codi:codi(),id:x.id}).then(function(j){if(j&&j.ok&&j.resp){st.textContent='✓ '+T[L].ja}}).catch(function(){})}
+  else{var z=document.createElement('span');z.className='sm';z.textContent=t.tn;c.appendChild(z)}
+  h.appendChild(c)})}
+fetch('enquestes.json?t='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).then(function(j){D=j.enquestes||[];pinta();vista()}).catch(function(){pinta();vista()});
+document.addEventListener('altacces',function(){pinta();vista(vals())});pinta();
+$('f').onsubmit=function(e){e.preventDefault();var s=trova(ID||(D.filter(viva)[0]||{}).id);if(!s)return;
+ post('/acces/enquesta',{codi:codi(),id:s.id,resp:vals()}).then(function(j){$('m').textContent=j&&j.ok?T[L].ok:T[L].er;if(j&&j.ok)$('bk').hidden=false}).catch(function(){$('m').textContent=T[L].er})};
+</script>
+<script src="/enrere.js?v=07c7a547" defer></script>
+</body></html>

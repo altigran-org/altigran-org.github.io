@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Segons el teu nivell</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+html{color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
+h2{font-size:21px;margin:26px 0 6px}
+.sm{font-size:15px;color:var(--mut)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+.lv{list-style:none;padding:0;margin:14px 0}
+.lv li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.lv li.off{opacity:.62}
+.lv b{color:var(--ac)}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--ac);color:#fff;font:bold 12px Arial;vertical-align:middle}
+.tag.g{background:#777}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fil input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);flex:1 1 220px;min-width:0}
+.rs a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:6px 0;text-decoration:none;color:inherit}
+.rs a:hover{border-color:var(--ac)}
+.rs small{color:var(--mut)}
+.mes{display:block;margin:20px auto;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="index.html" id="bk">← Altigran</a><span class="sm" id="st"></span></div>
+<h1 id="h1">El que pots veure segons el teu nivell</h1>
+<p class="sm" id="sub">Les dades secundàries (col·leccionisme, arxiu CIAG 2010, contactes) estan enllaçades a cada fitxa. Segons el teu codi d’accés, en veus més o menys.</p>
+<ul class="lv" id="lv"></ul>
+<div id="lst"></div>
+</main>
+<script src="acces.js?v=01a947f1"></script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var NIV=[
+ {n:0,t:'Nivell 0 · Visitant',d:'Fitxes públiques, fotos amb llicència lliure i dates de festes.',l:'fitxes.html'},
+ {n:2,t:'Nivell 2 · Col·laborador',d:'Calendari complet de trobades i col·leccionisme enllaçat a les fitxes (cupons, vitoles…).',l:'#coleccions'},
+ {n:3,t:'Nivell 3 · Documentador',d:'Arxiu CIAG 2010 de cada fitxa, llibres i documents de la col·lecció, crèdits i fonts.',l:'#ciag'},
+ {n:9,t:'Nivell 9 · Jaume',d:'Contactes de persones, permisos i notes privades dins de cada fitxa, i enquestes.',l:'#contactes'}
+];
+var IX=null,NM={};
+function lvl(){return window.ALT_NIVELL||0}
+function draw(){var n=lvl();$('st').textContent=n>0?('Nivell '+n+(window.ALT_NOM?' · '+window.ALT_NOM:'')):'Sense codi (nivell 0)';
+ var ul=$('lv');ul.innerHTML='';
+ NIV.forEach(function(x){var on=n>=x.n,li=document.createElement('li');if(!on)li.className='off';
+  var b=document.createElement('b');b.textContent=x.t;li.appendChild(b);
+  var g=document.createElement('span');g.className='tag'+(on?'':' g');g.textContent=on?'obert':'bloquejat';li.appendChild(g);
+  var p=document.createElement('p');p.className='sm';p.style.margin='4px 0 0';p.textContent=x.d;li.appendChild(p);
+  var a=document.createElement('a');a.style.fontSize='16px';
+  if(on){a.href=x.l;a.textContent='Obrir →'}else{a.href='nivells.html#acces';a.textContent='Com pujar de nivell →'}
+  li.appendChild(a);ul.appendChild(li)});
+ list()}
+function list(){var n=lvl(),box=$('lst');box.innerHTML='';if(!IX)return;
+ var kinds=[['C','coleccions','Fitxes amb col·leccionisme',2],['A','ciag','Fitxes amb arxiu CIAG 2010',3],['K','contactes','Fitxes amb contactes (privat, només Jaume)',9]];
+ kinds.forEach(function(k){if(n<k[3])return;var arr=[];Object.keys(IX).forEach(function(id){var v=IX[id];for(var i=0;i<v.length;i++){if(v[i][0]===k[0]&&v[i][1]<=n){arr.push(id);break}}});
+  var h=document.createElement('h2');h.id=k[1];h.textContent=k[2]+' ('+arr.length+')';box.appendChild(h);
+  var f=document.createElement('div');f.className='fil';var q=document.createElement('input');q.type='search';q.placeholder='Cerca per nom o número…';f.appendChild(q);box.appendChild(f);
+  var rs=document.createElement('div');rs.className='rs';box.appendChild(rs);
+  function pint(){var t=q.value.trim().toLowerCase(),c=0;rs.innerHTML='';arr.forEach(function(id){var nm=NM[id]||'Fitxa privada';if(t&&nm.toLowerCase().indexOf(t)<0&&id!==t)return;if(c++>=60)return;var a=document.createElement('a');a.href='fitxa.html?id='+id;a.appendChild(document.createTextNode(nm+' '));var s=document.createElement('small');s.textContent='#'+id;a.appendChild(s);rs.appendChild(a)});if(c>60){var m=document.createElement('p');m.className='sm';m.textContent='Es mostren les 60 primeres; afina la cerca.';rs.appendChild(m)}}
+  q.oninput=pint;pint()})}
+fetch('privat-index.json?'+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(function(j){IX=j;draw()}).catch(function(){});
+fetch('fitxes-publiques.json?'+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(function(d){(d.fitxes||[]).forEach(function(f){NM[String(f.id)]=(f.colla||((f.pob||f.prov||'')+(f.pais?(f.pob||f.prov?' (':'')+f.pais+(f.pob||f.prov?')':''):''))||'').trim()});if(IX)list()}).catch(function(){});
+fetch('privat-noms.json?'+Math.floor(Date.now()/600000)).then(function(r){return r.json()}).then(function(d){Object.keys(d).forEach(function(k){if(d[k])NM[k]=d[k]});if(IX)list()}).catch(function(){});
+document.addEventListener('altacces',draw);draw();
+})();</script>
+</body></html>

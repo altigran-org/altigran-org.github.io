@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Comentari</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+.lg a{margin-left:10px;font-weight:normal;color:var(--mut)}.lg a.on{color:var(--ac);font-weight:bold}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
+.sm{font-size:15px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+label{display:block;font-weight:bold;margin:14px 0 4px}
+input[type=text],input[type=email],input[type=url],input[type=number],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+textarea{min-height:140px}
+.bt{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer;margin-top:14px}
+.msg{margin:16px 0;padding:12px 14px;border-radius:8px;border:1px solid var(--ac)}
+a.bt{text-decoration:none}@media(prefers-color-scheme:dark){a.bt{color:#1F1F1F}}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="index.html" id="back"></a><span class="lg" id="lg"></span></div>
+<h1 id="h"></h1>
+<p id="intro" class="sm"></p>
+<form id="f" class="card" novalidate>
+<label for="fx" id="l_fx"></label><input type="number" id="fx" min="1" required>
+<label for="ap" id="l_ap"></label><select id="ap"></select><a class="bt" id="pf" target="_blank" rel="noopener" hidden></a>
+<label for="tp" id="l_tp"></label><select id="tp"></select>
+<label for="txt" id="l_txt"></label><textarea id="txt" required></textarea>
+<label for="lnk" id="l_lnk"></label><input type="url" id="lnk" placeholder="https://">
+<label for="nom" id="l_nom"></label><input type="text" id="nom" required>
+<label for="em" id="l_em"></label><input type="email" id="em" required>
+<div class="hp"><label for="web2">Web</label><input type="text" id="web2" tabindex="-1" autocomplete="off"></div>
+<button class="bt" type="submit" id="go"></button>
+</form>
+<div class="msg" id="res" hidden></div>
+<script>
+var W3KEY='6ac68ede-afad-4bd2-b91a-2d376a57d000';
+var L0=['ca','es','en'],P=new URLSearchParams(location.search),lang=L0.indexOf(P.get('l'))>=0?P.get('l'):'ca',$=function(i){return document.getElementById(i)};
+var T={
+ca:{back:'← Altigran',h:'Comentari sobre una fitxa',intro:'Qualsevol persona pot enviar un comentari o suggeriment sobre una fitxa. Arriba a l’equip d’Altigran, que el revisa.',fx:'Número de fitxa',ap:'Apartat',tp:'Què vols fer',txt:'Esmena o comentari',lnk:'Enllaç o font (opcional)',nom:'El teu nom',em:'El teu correu',go:'Envia',ok:'Gràcies! L’esmena ha arribat. Si cal, ens posarem en contacte amb tu.',err:'Omple el número de fitxa, el text, el nom i el correu.',fail:'No s’ha pogut enviar. Prova-ho d’aquí a un moment o escriu a info@altigran.org.',
+ AP:['Fotos','Vídeos','Història i comentaris','Fonts i vincles','Sortides i festes','Dades (nom, lloc, país)','Duplicada o fusionar','Altres'],TP:['Corregir una dada','Afegir informació','Treure alguna cosa','Només un comentari']},
+es:{back:'← Altigran',h:'Comentario sobre una ficha',intro:'Cualquier persona puede enviar un comentario o sugerencia sobre una ficha. Llega al equipo de Altigran, que lo revisa.',fx:'Número de ficha',ap:'Apartado',tp:'Qué quieres hacer',txt:'Corrección o comentario',lnk:'Enlace o fuente (opcional)',nom:'Tu nombre',em:'Tu correo',go:'Enviar',ok:'¡Gracias! La corrección ha llegado. Si hace falta, contactaremos contigo.',err:'Rellena el número de ficha, el texto, el nombre y el correo.',fail:'No se ha podido enviar. Inténtalo en un momento o escribe a info@altigran.org.',
+ AP:['Fotos','Vídeos','Historia y comentarios','Fuentes y vínculos','Salidas y fiestas','Datos (nombre, lugar, país)','Duplicada o fusionar','Otros'],TP:['Corregir un dato','Añadir información','Quitar algo','Solo un comentario']},
+en:{back:'← Altigran',h:'Comment on a record',intro:'Anyone can send a comment or suggestion about a record. It reaches the Altigran team, who review it.',fx:'Record number',ap:'Section',tp:'What do you want to do',txt:'Correction or comment',lnk:'Link or source (optional)',nom:'Your name',em:'Your email',go:'Send',ok:'Thank you! Your correction has arrived. We will contact you if needed.',err:'Please fill in the record number, text, name and email.',fail:'Could not send. Try again shortly or write to info@altigran.org.',
+ AP:['Photos','Videos','History and comments','Sources and links','Outings and festivals','Data (name, place, country)','Duplicate or merge','Other'],TP:['Correct a detail','Add information','Remove something','Just a comment']}};
+var t=T[lang];
+var NIV=5,AC=null;try{AC=JSON.parse(localStorage.getItem('altigran-acces')||'null')}catch(e){}
+var OKAC=true;
+var NA={ca:'Aquest formulari és per als revisors d’Altigran. Cal el teu codi d’accés de nivell 5. Si ja el tens, entra’l a la pàgina de nivells i torna aquí.',es:'Este formulario es para los revisores de Altigran. Hace falta tu código de acceso de nivel 5. Si ya lo tienes, introdúcelo en la página de niveles y vuelve aquí.',en:'This form is for Altigran reviewers. Your level 5 access code is required. If you already have it, enter it on the levels page and come back.'};
+$('back').textContent=t.back;$('back').href='index.html';$('h').textContent=t.h;$('intro').textContent=t.intro;
+['fx','ap','tp','txt','lnk','nom','em'].forEach(function(k){$('l_'+k).textContent=t[k]});$('go').textContent=t.go;
+t.AP.forEach(function(x){$('ap').appendChild(new Option(x,x))});t.TP.forEach(function(x){$('tp').appendChild(new Option(x,x))});
+$('lg').innerHTML=L0.map(function(l){var q=new URLSearchParams(location.search);q.set('l',l);return '<a href="?'+q.toString()+'"'+(l===lang?' class="on"':'')+'>'+l.toUpperCase()+'</a>'}).join('');
+if(P.get('id'))$('fx').value=parseInt(P.get('id'),10)||'';
+var PF={ca:'📷 Vols enviar fotos o vídeos? Fes-ho aquí',es:'📷 ¿Quieres enviar fotos o vídeos? Hazlo aquí',en:'📷 Want to send photos or videos? Do it here'};
+function pf(){var i=$('ap').selectedIndex,a=$('pf'),n=parseInt($('fx').value,10);a.textContent=PF[lang];a.hidden=i>1;a.href='participa.html?l='+lang+(n?'&fitxa='+n:'')+'&apartat='+(i===1?'v':'f')}
+$('ap').addEventListener('change',pf);$('fx').addEventListener('input',pf);
+if(P.get('apartat')){var m={f:0,v:1,c:2,l:3,d:4};if(m[P.get('apartat')]!==undefined)$('ap').selectedIndex=m[P.get('apartat')]}
+pf();
+try{var sv=JSON.parse(localStorage.getItem('altigran-revisor')||'null');if(sv){$('nom').value=sv.n||'';$('em').value=sv.e||''}}catch(e){}
+if(!OKAC){$('f').hidden=true;var nb=$('res');nb.innerHTML='';nb.appendChild(document.createTextNode(NA[lang]+' '));var na=document.createElement('a');na.href='nivells.html?l='+lang;na.textContent='nivells';nb.appendChild(na);nb.hidden=false}
+$('f').onsubmit=function(e){if(!OKAC)return;e.preventDefault();var r=$('res');
+ if($('web2').value)return;
+ var fx=$('fx').value.trim(),tx=$('txt').value.trim(),nm=$('nom').value.trim(),em=$('em').value.trim();
+ if(!fx||!tx||!nm||!/^\S+@\S+\.\S+$/.test(em)){r.textContent=t.err;r.hidden=false;return}
+ try{localStorage.setItem('altigran-revisor',JSON.stringify({n:nm,e:em}))}catch(x){}
+ var b='Fitxa: '+fx+'\nApartat: '+$('ap').value+'\nTipus: '+$('tp').value+'\n\n'+tx+'\n\nEnllaç/font: '+($('lnk').value||'-')+'\nComentari public\nPersona: '+nm+' <'+em+'>\nFitxa a la web: https://altigran.org/fitxa.html?id='+fx;
+ var sb=$('go');sb.disabled=true;
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'[COMENTARI] fitxa '+fx+' \u00b7 '+$('ap').value+' \u00b7 '+$('tp').value,from_name:'Altigran Comentari',name:nm,email:em,message:b,botcheck:''})}).then(function(x){return x.json()}).then(function(j){sb.disabled=false;if(j&&j.success){r.textContent=t.ok;r.hidden=false;$('txt').value='';$('lnk').value=''}else{r.textContent=t.fail;r.hidden=false}}).catch(function(){sb.disabled=false;r.textContent=t.fail;r.hidden=false})};
+</script>
+</main><script src="/enrere.js?v=07c7a547" defer></script>
+</body></html>

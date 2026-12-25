@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Altigran · Veure la web com a…</title>
+<style>
+body{margin:0;background:#1F1F1F;color:#F3ECE2;font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 20px}
+h1{color:#E8895F;font-size:26px}
+.b{display:block;width:100%;margin:10px 0;padding:14px 18px;border:2px solid #E8895F;border-radius:12px;background:#2a2a2a;color:#F3ECE2;font:bold 18px Arial;text-align:left;cursor:pointer}
+.b:hover{background:#E8895F;color:#1F1F1F}.b small{font-weight:normal;opacity:.8}
+.r{border-color:#4caf50}.sm{color:#b9b2a8;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Veure la web com a…</h1>
+<p id="msg" class="sm">Comprovant el teu accés…</p>
+<div id="bt" hidden></div>
+<p class="sm">Només per a nivell 9 (Jaume). La vista dura mentre tinguis aquesta pestanya oberta: en tancar-la, tornes automàticament al nivell 9. També pots tornar-hi amb l'enllaç «tornar al 9» de la barra que surt a baix.</p>
+</main>
+<script src="acces.js?v=01a947f1"></script>
+<script>
+(function(){
+var NIV=[[0,'Nivell 0 · Visitant','sense codi'],[1,'Nivell 1','primer codi'],[2,'Nivell 2 · Col·laborador','col·leccionisme i calendari complet'],[3,'Nivell 3 · Documentador','arxiu CIAG 2010, fonts'],[4,'Nivell 4',''],[5,'Nivell 5 · Col·lega','']];
+function go(n){try{sessionStorage.setItem('altigran-veure',String(n))}catch(e){}location.href='index.html'}
+function draw(){
+ var real=window.ALT_REAL||0,m=document.getElementById('msg'),bt=document.getElementById('bt');
+ if(real<9){m.textContent='Aquesta porta és només per al nivell 9. Entra primer amb el teu codi a nivells.html#acces.';bt.hidden=true;return}
+ m.textContent='Tria com vols veure la web:';bt.hidden=false;bt.innerHTML='';
+ NIV.forEach(function(x){var b=document.createElement('button');b.className='b';b.type='button';b.innerHTML='<span></span> <small></small>';b.firstChild.textContent=x[1];b.lastChild.textContent=x[2];b.onclick=function(){go(x[0])};bt.appendChild(b)});
+ var r=document.createElement('button');r.className='b r';r.type='button';r.textContent='Tornar al nivell 9';r.onclick=function(){try{sessionStorage.removeItem('altigran-veure')}catch(e){}location.href='index.html'};bt.appendChild(r)}
+document.addEventListener('altacces',draw);draw();
+})();
+</script>
+</body></html>

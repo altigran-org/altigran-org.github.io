@@ -1,0 +1,82 @@
+{
+ "enquestes": [
+  {
+   "id": "grups-2026-12",
+   "estat": "activa",
+   "inici": "2026-12-16",
+   "fi": "",
+   "titol": {
+    "ca": "Visites, notícies i ajuda entre grups",
+    "es": "Visitas, noticias y ayuda entre comparsas",
+    "en": "Visits, news and help between groups",
+    "fr": "Visites, nouvelles et aide entre groupes",
+    "pt": "Visitas, notícias e ajuda entre grupos",
+    "nl": "Bezoeken, nieuws en hulp tussen groepen",
+    "tl": "Mga pagbisita, balita at tulong sa pagitan ng mga grupo"
+   },
+   "intro": {
+    "ca": "Tres preguntes ràpides per orientar què fem a continuació. Les respostes només les veu l'equip d'Altigran.",
+    "es": "Tres preguntas rápidas para orientar lo que hacemos a continuación. Las respuestas solo las ve el equipo de Altigran.",
+    "en": "Three quick questions to guide what we do next. Only the Altigran team sees the answers.",
+    "fr": "Trois questions rapides pour orienter la suite. Seule l'équipe d'Altigran voit les réponses.",
+    "pt": "Três perguntas rápidas para orientar o que fazemos a seguir. Só a equipa do Altigran vê as respostas.",
+    "nl": "Drie snelle vragen om te bepalen wat we hierna doen. Alleen het Altigran-team ziet de antwoorden.",
+    "tl": "Tatlong mabilis na tanong para gabayan ang susunod naming gagawin. Ang pangkat lamang ng Altigran ang makakakita ng mga sagot."
+   },
+   "preguntes": [
+    {
+     "k": "visitar",
+     "tipus": "sino",
+     "text": {
+      "ca": "Vols visitar altres grups?",
+      "es": "¿Quieres visitar otras comparsas?",
+      "en": "Would you like to visit other groups?",
+      "fr": "Souhaitez-vous visiter d'autres groupes ?",
+      "pt": "Quer visitar outros grupos?",
+      "nl": "Wil je andere groepen bezoeken?",
+      "tl": "Gusto mo bang bumisita sa ibang mga grupo?"
+     }
+    },
+    {
+     "k": "rebre",
+     "tipus": "sino",
+     "text": {
+      "ca": "Vols rebre notícies d'altres grups?",
+      "es": "¿Quieres recibir noticias de otras comparsas?",
+      "en": "Would you like to receive news about other groups?",
+      "fr": "Souhaitez-vous recevoir des nouvelles d'autres groupes ?",
+      "pt": "Quer receber notícias de outros grupos?",
+      "nl": "Wil je nieuws over andere groepen ontvangen?",
+      "tl": "Gusto mo bang makatanggap ng balita tungkol sa ibang mga grupo?"
+     }
+    },
+    {
+     "k": "ajuda",
+     "tipus": "sino",
+     "text": {
+      "ca": "Vols que t'ajudem?",
+      "es": "¿Quieres que te ayudemos?",
+      "en": "Would you like us to help you?",
+      "fr": "Souhaitez-vous que nous vous aidions ?",
+      "pt": "Quer que o ajudemos?",
+      "nl": "Wil je dat we je helpen?",
+      "tl": "Gusto mo bang tulungan ka namin?"
+     }
+    },
+    {
+     "k": "comentari",
+     "tipus": "text",
+     "text": {
+      "ca": "Comentaris sobre preferències i altres",
+      "es": "Comentarios sobre preferencias y otros",
+      "en": "Comments on preferences and anything else",
+      "fr": "Commentaires sur vos préférences et autres",
+      "pt": "Comentários sobre preferências e outros",
+      "nl": "Opmerkingen over voorkeuren en overig",
+      "tl": "Mga komento tungkol sa mga kagustuhan at iba pa"
+     }
+    }
+   ]
+  }
+ ]
+}

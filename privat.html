@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · Col·leccions i arxius</title>
+<meta name="theme-color" content="#B5451B">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--bg:#FBF6EE;--fg:#1F1F1F;--ac:#B5451B;--on:#fff;--mut:#5b5b5b;--card:#fff;--line:#e6dccd}
+html{color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1F1F1F;--fg:#F3ECE2;--ac:#E8895F;--on:#1F1F1F;--mut:#b9b2a8;--card:#2a2a2a;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top a{text-decoration:none;font-weight:bold}
+h1{font-size:28px;margin:14px 0 4px;color:var(--ac)}
+.sm{font-size:15px;color:var(--mut)}
+.tabs,.xip{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button,.tabs a,.xip button{font:inherit;padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none}
+.tabs [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:bold}
+.xip{margin:0 0 14px}.xip button{font-size:16px;padding:6px 12px;border-radius:20px}.xip small{color:var(--mut)}
+.xip [aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:bold}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.fil input[type=search],.fil select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0;max-width:100%}
+.fil input[type=search]{flex:1 1 220px}
+.fil label{font-size:16px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;overflow-wrap:anywhere}
+.card h2{font-size:20px;margin:0 0 2px}.card h2 a{color:inherit;text-decoration:none}.card h2 a:hover{color:var(--ac);text-decoration:underline}
+.nf{margin-left:10px;color:var(--mut);font:14px Arial}
+.w{margin:0 0 6px;color:var(--mut);font-size:16px}
+.nt{margin:8px 0 0;font-size:16px;white-space:pre-line}
+.ln{margin:8px 0 0;font-size:16px}
+.pc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px}.pc.no{grid-template-columns:1fr}
+@media(max-width:560px){.pc{grid-template-columns:1fr}}
+.im{border:0;padding:0;background:#8883;border-radius:8px;cursor:zoom-in;width:100%;height:150px;display:block}
+.im img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:thin}
+.ph .im{flex:0 0 130px;width:130px;height:100px}
+.per{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:16px}
+.lk{font:inherit;color:var(--ac);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.mes{display:block;margin:20px auto;background:var(--ac);color:var(--on);border:0;border-radius:8px;padding:12px 22px;font:bold 17px Arial;cursor:pointer}
+[hidden]{display:none!important}
+#lb{border:0;padding:0;background:#000;color:#eee;max-width:96vw;max-height:96vh}#lb::backdrop{background:#000d}
+#lb img{display:block;margin:auto;max-width:96vw;max-height:80vh;object-fit:contain}
+#lb div{display:flex;gap:8px;align-items:center;padding:8px;font-size:16px;background:#111}#lc{flex:1;text-align:center;white-space:nowrap}#lt{margin:0;padding:8px 12px;font-size:15px;text-align:center}
+@media(max-width:700px){#lb{width:100vw;height:100dvh;max-width:none;max-height:none}#lb[open]{display:flex;flex-direction:column}#lb img{flex:1;min-height:0;max-width:100%;max-height:none}}
+#lb button{font:bold 24px/1 Arial;background:#2b2b2b;color:#fff;border:1px solid #666;border-radius:8px;min-width:52px;height:48px;cursor:pointer;touch-action:manipulation}#lb button:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="index.html" id="bk">← Altigran</a><span class="sm" id="st"></span></div>
+<h1>Col·leccions i arxius</h1>
+<p class="sm" id="sub"></p>
+<div class="tabs" id="tabs" role="group" aria-label="Seccions" hidden></div>
+<div id="cos" hidden>
+<div class="xip" id="xip" role="group" aria-label="Tipus"></div>
+<div class="fil"><input type="search" id="q" autocomplete="off" aria-label="Cerca"><select id="pa" aria-label="País"></select><select id="ord" aria-label="Ordena"></select><label id="ckl"><input type="checkbox" id="ck"> Només amb foto</label></div>
+</div>
+<p class="sm" id="cnt" role="status"></p>
+<div id="ll"></div>
+<button class="mes" id="mes" hidden>Mostra’n més</button>
+</main>
+<dialog id="lb"><div><button id="lp" title="Foto anterior" aria-label="Foto anterior">‹</button><button id="lu" title="Torna a dalt de la fitxa" aria-label="Torna a dalt de la fitxa">↑</button><button id="ln" title="Foto següent" aria-label="Foto següent">›</button><span id="lc"></span><button id="lx" title="Tanca" aria-label="Tanca">×</button></div><img alt=""><p id="lt"></p></dialog>
+<script src="acces.js?v=01a947f1"></script>
+<script>(function(){
+var W='https://altigran-acces.jaumevgn.workers.dev',$=function(i){return document.getElementById(i)},PAG=30;
+var SEC={coleccions:{i:1,t:'Col\u00b7leccionisme',d:'Cupons de l\u2019ONCE, vitoles, llibres i altres peces amb gegants.',q:'Cerca per t\u00edtol, autor, poblaci\u00f3\u2026'},
+ciag:{i:2,t:'Arxiu CIAG 2010',d:'El que hi havia de cada colla a l\u2019arxiu CIAG del 2010.',q:'Cerca per colla, poblaci\u00f3 o text\u2026'},
+contactes:{i:3,t:'Contactes',d:'Persones i entitats. Nom\u00e9s nivell 9.',q:'Cerca per nom, colla, poblaci\u00f3, tel\u00e8fon\u2026'}};
+var TIP={'Cupo ONCE':'Cupons ONCE','Vitola':'Vitoles','Llibre':'Llibres','CD/DVD':'CD i DVD','Posagots':'Posagots','Document ONCE':'Documents ONCE','Mitjans de comunicacio':'Mitjans de comunicaci\u00f3','Musics':'M\u00fasics','Fotografs':'Fot\u00f2grafs','Adreces d internet':'Adreces d\u2019internet'};
+var IX={},DAD={},torn=0,mostrats=PAG,F=[],E={};
+function llegeix(){var h=new URLSearchParams(location.hash.slice(1)),s=new URLSearchParams(location.search);E={k:h.get('k')||s.get('k')||'coleccions',t:h.get('t')||'',q:h.get('q')||'',p:h.get('p')||'',o:h.get('o')||'',f:h.get('f')||''};mostrats=Math.max(PAG,+h.get('m')||0)}
+function escriu(){var h=new URLSearchParams();Object.keys(E).forEach(function(k){if(E[k])h.set(k,E[k])});if(mostrats>PAG)h.set('m',mostrats);history.replaceState(history.state,'','#'+h)}
+function codi(){try{return (JSON.parse(localStorage.getItem('altigran-acces')||'null')||{}).codi||''}catch(e){return ''}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pla(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function num(n){return n.toLocaleString('ca')}
+function post(p,b){return fetch(W+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
+async function treu(id){var r=await post('/acces/fitxa',{codi:codi(),id:id});if(!r.ok)throw 0;var j=await r.json();return (j.camps||[]).filter(function(c){return c.n<=(window.ALT_NIVELL||0)})}
+/* fotos: es demanen quan s\u00f3n a prop de la pantalla */
+var FO={};function foto(k){return FO[k]||(FO[k]=post('/acces/foto',{codi:codi(),k:k}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return URL.createObjectURL(b)}).catch(function(e){delete FO[k];throw e}))}
+var IO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;IO.unobserve(e.target);var i=e.target;src(i.dataset.k).then(function(u){i.src=u}).catch(function(){var b=i.parentNode;if(b.dataset.peu)b.style.visibility='hidden';else b.hidden=true})})},{rootMargin:'400px'});
+function src(k){return /^https:/.test(k)?Promise.resolve(k):foto(k)}
+function boto(ks,n,alt){var b=el('button','im'),i=el('img');b.type='button';b.setAttribute('aria-label','Amplia la imatge: '+alt);i.alt='';i.dataset.k=ks[n];b.appendChild(i);b.onclick=function(){obre(ks,n,alt)};IO.observe(i);return b}
+var LB=null;function obre(ks,n,alt){LB={k:ks,n:n,a:alt,o:document.activeElement};veu();if(!$('lb').open)$('lb').showModal()}
+function veu(){var n=LB.n,i=$('lb').querySelector('img');i.removeAttribute('src');i.alt=LB.a;src(LB.k[n]).then(function(u){if(LB.n===n)i.src=u}).catch(function(){$('lt').textContent='No s\u2019ha pogut carregar la foto'});$('lt').textContent=LB.a;$('lc').textContent=(n+1)+' / '+LB.k.length;$('lp').disabled=$('ln').disabled=LB.k.length<2}
+function pas(d){if(LB){LB.n=(LB.n+d+LB.k.length)%LB.k.length;veu()}}
+$('lp').onclick=function(){pas(-1)};$('ln').onclick=function(){pas(1)};$('lx').onclick=function(){$('lb').close()};$('lu').onclick=function(){var o=LB&&LB.o;$('lb').close();var c=o&&o.closest&&o.closest('.card');if(c)c.scrollIntoView();else scrollTo(0,0)};(function(){var x=null;$('lb').addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>50)pas(d<0?1:-1)},{passive:true})})();$('lb').onclick=function(e){if(e.target===this)this.close()};$('lb').onkeydown=function(e){if(e.key==='ArrowLeft')pas(-1);if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowUp'){e.preventDefault();$('lu').click()}};
+function fx(id,nom){var a=el('a',null,nom);a.href='fitxa.html?id='+id+'&b='+E.k;return a}
+function text(p,s){String(s).split(/(https?:\/\/[^\s<>"']+)/).forEach(function(z,i){if(!z)return;if(i%2){var a=el('a',null,z.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=z;a.target='_blank';a.rel='noopener nofollow';p.appendChild(a)}else p.appendChild(document.createTextNode(z))})}
+function nota(c,s,b){if(!s)return;s=s.replace(/\s*\n\s*/g,'\n');var p=el('p','nt'),ll=s.length>260;if(b)p.appendChild(el('b',null,b+': '));var x=el('span');text(x,ll?s.slice(0,s.lastIndexOf(' ',240))+'\u2026 ':s);p.appendChild(x);if(ll){var m=el('button','lk','Llegeix-ho tot');m.type='button';m.onclick=function(){x.textContent='';text(x,s);m.remove()};p.appendChild(m)}c.appendChild(p)}
+function lloc(v,sense){return [v.po,v.pr,v.pa].filter(function(x,i,a){return x&&x!==sense&&a.indexOf(x)===i}).join(' \u00b7 ')}
+function titol(v){return v.co||v.po||v.pa||(v.f?'Fitxa '+v.f:'Sense nom')}
+function cap(c,v){var h=el('h2'),n=titol(v);if(v.f){h.appendChild(fx(v.f,n));h.appendChild(el('span','nf','#'+v.f+(v.pv?' \u00b7 fitxa privada':'')))}else h.textContent=n;c.appendChild(h);var w=lloc(v,n);if(w)c.appendChild(el('p','w',w))}
+var FES={
+coleccions:function(v){var im=v.im||(/File:(.+)$/.test(v.u||'')?'https://commons.wikimedia.org/wiki/Special:FilePath/'+v.u.match(/File:(.+)$/)[1]+'?width=900':''),c=el('div','card pc'+(im?'':' no')),d=el('div');if(im)c.appendChild(boto([im],0,v.ti||v.t));
+ d.appendChild(el('h2',null,v.ti||'Sense t\u00edtol'));var w=[v.au,v.po,v.pa].filter(Boolean).join(' \u00b7 ');if(w)d.appendChild(el('p','w',w));nota(d,v.no);
+ if(v.u){var p=el('p','ln');text(p,v.u);d.appendChild(p)}
+ if(v.fx){var l=el('p','ln'),mx=5;l.appendChild(el('span','sm',v.fx.length>1?'Fitxes: ':'Fitxa: '));var posa=function(a,b){v.fx.slice(a,b).forEach(function(x,i){if(a+i)l.appendChild(document.createTextNode(', '));l.appendChild(fx(x[0],x[1]))})};posa(0,mx);if(v.fx.length>mx){l.appendChild(document.createTextNode(' '));var m=el('button','lk','i '+(v.fx.length-mx)+' m\u00e9s');m.type='button';m.onclick=function(){m.remove();posa(mx)};l.appendChild(m)}d.appendChild(l)}
+ c.appendChild(d);return c},
+ciag:function(v){var c=el('div','card');cap(c,v);(v.tx||[]).forEach(function(x){nota(c,x[1],x[0])});if(v.fo){var ks=v.fo.map(function(m){return 'f/'+v.f+'/'+m+'.jpg'}),g=el('div','ph');ks.forEach(function(k,i){g.appendChild(boto(ks,i,titol(v)+' \u00b7 \u00a9 CIAG 2010'))});c.appendChild(g)}return c},
+contactes:function(v){var c=el('div','card');cap(c,v);v.c.forEach(function(x){var d=el('div','per'),n=[x.no||x.en,x.cr].filter(Boolean).join(' \u00b7 ');if(n)d.appendChild(el('b',null,n));
+ function fila(e,s,pre,net){if(!s)return;var r=el('div');r.appendChild(el('span','sm',e+': '));String(s).split(/\s*[\/;]\s*/).forEach(function(z,i){if(!z)return;if(i)r.appendChild(document.createTextNode(' \u00b7 '));var a=el('a',null,z);a.href=pre+net(z);r.appendChild(a)});d.appendChild(r)}
+ var nt=function(z){return z.replace(/[^\d+]/g,'')};fila('Tel\u00e8fon',x.te,'tel:',nt);fila('M\u00f2bil',x.mo,'tel:',nt);fila('Correu',x.ma,'mailto:',function(z){return z.trim()});
+ if(x.we){var r=el('div');r.appendChild(el('span','sm','Web: '));var u=String(x.we).split('#').filter(function(z){return /\./.test(z)})[0]||x.we,a=el('a',null,u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=/^https?:/i.test(u)?u:'https://'+u;a.target='_blank';a.rel='noopener nofollow';r.appendChild(a);d.appendChild(r)}
+ if(x.ad)d.appendChild(el('div',null,x.ad));nota(d,x.nt);c.appendChild(d)});return c}};
+function tipus(v){return E.k==='coleccions'?[v.t]:E.k==='contactes'?v.c.map(function(x){return x.ca||'Altres'}).filter(function(x,i,a){return a.indexOf(x)===i}):[]}
+function ambFoto(v){return !!(v.im||v.fo||/File:/.test(v.u||''))}
+function omple(s,ops,val){s.textContent='';ops.forEach(function(o){s.appendChild(new Option(o[1],o[0]))});s.value=val;if(s.selectedIndex<0)s.selectedIndex=0}
+function filtra(){var D=DAD[E.k],w=pla(E.q.trim()).split(/\s+/).filter(Boolean);
+ F=D.filter(function(v){return (!E.t||v._t.indexOf(E.t)>=0)&&(!E.p||v.pa===E.p)&&(!E.f||ambFoto(v))&&w.every(function(x){return v._b.indexOf(x)>=0})});
+ var c=function(a,b){return String(a||'\uffff').localeCompare(String(b||'\uffff'),'ca',{numeric:true})},o=E.o;
+ if(o==='nom')F.sort(function(a,b){return c(a.ti||titol(a),b.ti||titol(b))});else if(o==='pob')F.sort(function(a,b){return c(a.po,b.po)});else if(o==='pais')F.sort(function(a,b){return c(a.pa,b.pa)||c(a.po,b.po)});
+ $('ll').textContent='';pinta(0);escriu()}
+function pinta(a){F.slice(a,mostrats).forEach(function(v){$('ll').appendChild(FES[E.k](v))});var tot=DAD[E.k].length,n=F.length,u=E.k==='coleccions'?['pe\u00e7a','peces']:E.k==='ciag'?['fitxa','fitxes']:['contacte','contactes'];$('cnt').textContent=n?(n<tot?num(n)+' de '+num(tot):num(n))+' '+u[tot===1?0:1]:'No hi ha res que coincideixi.';$('mes').hidden=n<=mostrats}
+$('mes').onclick=function(){var a=mostrats;mostrats+=PAG;pinta(a);escriu()};
+function nou(){mostrats=PAG;filtra()}
+var tm;$('q').oninput=function(){clearTimeout(tm);tm=setTimeout(function(){E.q=$('q').value;nou()},200)};$('pa').onchange=function(){E.p=this.value;nou()};$('ord').onchange=function(){E.o=this.value;nou()};$('ck').onchange=function(){E.f=this.checked?'1':'';nou()};
+function xips(){var D=DAD[E.k],n={},b=$('xip');b.textContent='';D.forEach(function(v){v._t.forEach(function(t){n[t]=(n[t]||0)+1})});var ks=Object.keys(n).sort(function(a,b){return n[b]-n[a]});b.hidden=ks.length<2;if(ks.indexOf(E.t)<0)E.t='';
+ [['','Tot',D.length]].concat(ks.map(function(k){return [k,TIP[k]||k,n[k]]})).forEach(function(x){var u=el('button',null,x[1]+' ');u.type='button';u.appendChild(el('small',null,num(x[2])));u.setAttribute('aria-pressed',E.t===x[0]);u.onclick=function(){E.t=x[0];[].forEach.call(b.children,function(z){z.setAttribute('aria-pressed',z===u)});nou()};b.appendChild(u)});
+ var M=[].slice.call(b.children,8);if(M.length>1&&M.every(function(z){return z.getAttribute('aria-pressed')!=='true'})){M.forEach(function(z){z.hidden=true});var u=el('button',null,'M\u00e9s tipus \u2026');u.type='button';u.onclick=function(){u.remove();M.forEach(function(z){z.hidden=false})};b.appendChild(u)}}
+async function obreSec(){var meu=++torn,s=SEC[E.k],ix=IX[E.k];[].forEach.call($('tabs').children,function(b){if(b.dataset.k)b.setAttribute('aria-pressed',b.dataset.k===E.k)});$('sub').textContent=s.d;$('ll').textContent='';$('mes').hidden=true;$('cos').hidden=true;$('cnt').textContent='Carregant\u2026';
+ try{if(!DAD[E.k]){var k=E.k,P=[];for(var p=1;p<=ix.p;p++)P.push(treu(90900000+s.i*1000+p));var L=[].concat.apply([],await Promise.all(P)).map(function(c){return c.v});DAD[k]=L}
+  if(meu!==torn)return;DAD[E.k].forEach(function(v){if(v._b)return;v._t=tipus(v);v._b=pla(JSON.stringify(v)+(v.t?TIP[v.t]:''))});
+  var n={};DAD[E.k].forEach(function(v){if(v.pa)n[v.pa]=(n[v.pa]||0)+1});var ps=Object.keys(n).sort(function(a,b){return a.localeCompare(b,'ca')});if(!n[E.p])E.p='';
+  omple($('pa'),[['','Tots els pa\u00efsos']].concat(ps.map(function(p){return [p,p+' ('+n[p]+')']})),E.p);omple($('ord'),[['','Ordre de l\u2019arxiu'],['nom','Per nom'],['pob','Per poblaci\u00f3'],['pais','Per pa\u00eds']],E.o);
+  $('q').value=E.q;$('q').placeholder=s.q;$('ck').checked=!!E.f;$('ckl').hidden=E.k==='contactes';xips();$('cos').hidden=false;filtra()}catch(e){if(meu===torn)$('cnt').textContent='No s\u2019han pogut carregar les dades. Torna-ho a provar d\u2019aqu\u00ed a una estona.'}}
+async function inici(){var n=window.ALT_NIVELL||0,meu=++torn;DAD={};IX={};$('tabs').hidden=$('cos').hidden=$('mes').hidden=true;$('ll').textContent=$('cnt').textContent='';$('st').textContent=n?'Nivell '+n+(window.ALT_NOM?' \u00b7 '+window.ALT_NOM:''):'';
+ if(n<2){$('sub').innerHTML='Aquest apartat es veu a partir del nivell 2. <a href="nivells.html#acces">Entra el teu codi o mira com pujar de nivell</a>.';return}
+ $('sub').textContent='';$('cnt').textContent='Carregant\u2026';
+ try{var c=await treu(90900000);if(meu!==torn)return;c.forEach(function(x){IX[x.v.s]=x.v});var ks=Object.keys(SEC).filter(function(k){return IX[k]});if(!ks.length)throw 0;if(ks.indexOf(E.k)<0)E.k=ks[0];
+  var b=$('tabs');b.textContent='';ks.forEach(function(k){var u=el('button',null,SEC[k].t);u.type='button';u.dataset.k=k;u.onclick=function(){if(E.k===k)return;E={k:k,t:'',q:'',p:'',o:'',f:''};mostrats=PAG;obreSec()};b.appendChild(u)});
+  if(n>=9){var a=el('a',null,'Totes les taules \u2192');a.href='taules.html';b.appendChild(a)}b.hidden=false;obreSec()}catch(e){if(meu===torn)$('cnt').textContent='No s\u2019han pogut carregar les dades. Torna-ho a provar d\u2019aqu\u00ed a una estona.'}}
+addEventListener('hashchange',function(){llegeix();inici()});
+llegeix();var ult=null;function mira(){var n=window.ALT_NIVELL||0;if(n===ult)return;ult=n;inici()}
+document.addEventListener('altacces',mira);mira();
+})();</script>
+<script src="/enrere.js?v=07c7a547" defer></script>
+</body></html>
