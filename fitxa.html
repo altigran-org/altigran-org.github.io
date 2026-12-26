@@ -188,5 +188,27 @@ else fetch('fitxes-publiques.json?'+Date.now()).then(function(r){return r.json()
 })();</script>
 <script src="cursor9.js?v=ac2f6c9d" defer></script>
 <script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/enrere.js?v=07c7a547" defer></script>
+<script>
+/* 26/12/2026: els videos es veuen dins la fitxa; "enrere" tanca el video i torna a la fitxa */
+(function(){
+var box=null,TX={ca:['Tornar','Obrir a'],es:['Volver','Abrir en'],en:['Back','Open in'],fr:['Retour','Ouvrir sur'],pt:['Voltar','Abrir no'],nl:['Terug','Openen op'],tl:['Bumalik','Buksan sa']};
+function emb(h){var u;try{u=new URL(h,location.href)}catch(e){return null}var n=u.hostname.replace(/^(www|m)\./,''),m;
+ if(n==='facebook.com'&&(/\/(reel|videos)\/(\d+)|\/videos\/[^\/]+\/(\d+)/.test(u.pathname)||(/^\/watch\/?$/.test(u.pathname)&&u.searchParams.get('v'))))return{s:'https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href='+encodeURIComponent(u.href),n:'Facebook',v:/\/reel\//.test(u.pathname)};
+ if(n==='youtube.com'||n==='youtu.be'){m=n==='youtu.be'?u.pathname.slice(1):(u.searchParams.get('v')||(u.pathname.match(/\/(shorts|embed)\/([\w-]{11})/)||[])[2]);if(m&&/^[\w-]{11}$/.test(m))return{s:'https://www.youtube-nocookie.com/embed/'+m+'?autoplay=1',n:'YouTube',v:/\/shorts\//.test(u.pathname)}}
+ return null}
+function close(){if(box){box.remove();box=null;document.body.style.overflow=''}}
+addEventListener('popstate',close);
+addEventListener('keydown',function(e){if(box&&e.key==='Escape')history.back()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.vc');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;var x=emb(a.href);if(!x)return;e.preventDefault();
+ var t=TX[(document.documentElement.lang||'ca').slice(0,2)]||TX.en;close();
+ box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px;box-sizing:border-box';
+ var b=document.createElement('button');b.type='button';b.textContent='\u2190 '+t[0];b.style.cssText='font:bold 24px sans-serif;padding:10px 22px;border:0;border-radius:8px;background:#e98a5b;color:#fff;cursor:pointer;align-self:flex-start';b.onclick=function(){history.back()};
+ var f=document.createElement('iframe');f.src=x.s;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.border='0';
+ var W=Math.min(innerWidth-20,x.v?420:800),H=innerHeight-130,r=x.v?16/9:9/16,w=Math.min(W,Math.floor(H/r));f.width=w;f.height=Math.floor(w*r);
+ var l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener nofollow';l.textContent=t[1]+' '+x.n;l.style.cssText='color:#aaa;font:13px sans-serif';
+ box.appendChild(b);box.appendChild(f);box.appendChild(l);document.body.appendChild(box);document.body.style.overflow='hidden';
+ history.pushState({video:1},'')},true);
+})();
+</script>
 </body>
 </html>
