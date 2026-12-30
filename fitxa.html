@@ -153,6 +153,8 @@ function show(d){
   var nm=nz(f.colla)||(/^per documentar/i.test(f.pob||'')?(f.colla||'').replace(/^xxx-?\s*/i,'').trim():'')||nz(f.pob)||pn(f.pais)||(t.nn+' #'+f.id);
   document.title='Altigran · '+nm;
   var h=el('h1',null,nm),k=cc(f.pais);if(k){var sa=el('a','sg',k[1]);sa.href=FL+'?p='+k[0]+'&l='+lang;sa.title=pn(f.pais);sa.style.textDecoration='none';h.appendChild(sa)}h.appendChild(el('span','nf','#'+f.id));if(f.priv){var pv0=el('span','nf',' · PRIVAT: '+f.priv);pv0.style.color='#c0392b';h.appendChild(pv0)}m.appendChild(h);
+  /* 30/12/2026: enllac a la pagina d'Altigran de qui en te (fitxa-pagines.json: numero de fitxa -> carpeta) */
+  var pa=el('div');m.appendChild(pa);fetch('fitxa-pagines.json?'+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(P){var s=P&&P[f.id];if(!s)return;var PA={ca:'Pàgina a Altigran',es:'Página en Altigran',en:'Page on Altigran',fr:'Page sur Altigran',pt:'Página no Altigran',nl:'Pagina op Altigran',tl:'Pahina sa Altigran'};var p=el('p','ln',(PA[lang]||PA.ca)+': '),a=el('a',null,'altigran.org/'+s);a.href='/'+s+'/';p.style.cssText='font-size:18px;font-weight:700;margin:6px 0';p.appendChild(a);pa.appendChild(p)}).catch(function(){});
   var parts=[nz(f.pob),rg(f.pais),nz(f.prov),pn(f.pais)].filter(function(x,i,a){return x&&x!==nm&&!/^per documentar/i.test(x)&&a.indexOf(x)===i});
   if(parts.length)m.appendChild(el('p','fx',parts.join(' · ')));
   m.appendChild(semafor(f));
@@ -168,8 +170,6 @@ function show(d){
   if(cm){m.appendChild(el('h3',null,t.nt));var np=el('p','nt');
     cm.split(/(https?:\/\/[^\s<>"']+)/).forEach(function(z,i){if(i%2){var a=el('a',null,z.replace(/^https?:\/\/(www\.)?/,'').slice(0,60));a.href=z;a.target='_blank';a.rel='noopener nofollow';np.appendChild(a)}else if(z)np.appendChild(document.createTextNode(z))});
     m.appendChild(np);if(lang==='nl'&&f.comentnl&&t.tr){var qq=el('p',null,t.tr);qq.style.cssText='font-size:13px;opacity:.7';m.appendChild(qq)}}
-  /* 30/12/2026: enllac a la pagina d'Altigran de qui en te (fitxa-pagines.json: numero de fitxa -> carpeta) */
-  var pa=el('div');m.appendChild(pa);fetch('fitxa-pagines.json?'+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(P){var s=P&&P[f.id];if(!s||String(f.web||'').indexOf('altigran.org/'+s)>=0)return;var PA={ca:'Pàgina a Altigran',es:'Página en Altigran',en:'Page on Altigran',fr:'Page sur Altigran',pt:'Página no Altigran',nl:'Pagina op Altigran',tl:'Pahina sa Altigran'};pa.appendChild(el('h3',null,PA[lang]||PA.ca));var p=el('p','ln'),a=el('a',null,'altigran.org/'+s);a.href='/'+s+'/';p.appendChild(a);pa.appendChild(p)}).catch(function(){});
   var ln=[['web',t.web],['fb','Facebook'],['ig','Instagram'],['yt','YouTube']].filter(function(q){return ok(f[q[0]])});
   if(ln.length){m.appendChild(el('h3',null,t.pl));var d=el('p','ln');ln.forEach(function(q){var a=el('a',null,q[1]);a.href=f[q[0]];a.target='_blank';a.rel='noopener';d.appendChild(a)});m.appendChild(d)}
   if(f.vincles&&f.vincles.length){m.appendChild(el('h3',null,VN[lang]||VN.ca));f.vincles.forEach(function(x){if(!ok(x.u))return;var p=el('p','ln');var a=el('a',null,x.n||x.u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70));a.href=x.u;a.target='_blank';a.rel='noopener nofollow';p.appendChild(a);m.appendChild(p)})}

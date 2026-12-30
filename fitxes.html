@@ -136,7 +136,7 @@ function mk(f){
   var ln=[['web',t.web],['fb','Facebook'],['ig','Instagram'],['yt','YouTube']].filter(function(k){return ok(f[k[0]])});
   if(ln.length){var d=el('p','ln');ln.forEach(function(k){var a=el('a',null,k[1]);a.href=f[k[0]];a.target='_blank';a.rel='noopener';d.appendChild(a)});c.appendChild(d)}
   /* 30/12/2026: enllac a la pagina d'Altigran (fitxa-pagines.json) */
-  var pag=el('div');c.appendChild(pag);PAG.then(function(P){var s=P&&P[f.id];if(!s||String(f.web||'').indexOf('altigran.org/'+s)>=0)return;var PA={ca:'Pàgina a Altigran',es:'Página en Altigran',en:'Page on Altigran',fr:'Page sur Altigran',pt:'Página no Altigran',nl:'Pagina op Altigran',tl:'Pahina sa Altigran'};var p=el('p','ln',(PA[lang]||PA.ca)+': '),a=el('a',null,'altigran.org/'+s);a.href='/'+s+'/';p.appendChild(a);pag.appendChild(p)});
+  var pag=el('div');c.appendChild(pag);PAG.then(function(P){var s=P&&P[f.id];if(!s)return;var PA={ca:'Pàgina a Altigran',es:'Página en Altigran',en:'Page on Altigran',fr:'Page sur Altigran',pt:'Página no Altigran',nl:'Pagina op Altigran',tl:'Pahina sa Altigran'};var p=el('p','ln',(PA[lang]||PA.ca)+': '),a=el('a',null,'altigran.org/'+s);a.href='/'+s+'/';p.appendChild(a);pag.appendChild(p)});
   var PV=[];
   if(f.fotos&&f.fotos.length){
     var ph=el('div','ph');
