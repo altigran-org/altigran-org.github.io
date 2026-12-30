@@ -1,111 +1,135 @@
 {
-    "Tristan Sadones": {
-        "pagina": "tristan",
-        "correu": "tristan@altigran.org",
-        "des": "2026-12-05"
-    },
-    "Geganters de Vallgorguina": {
-        "pagina": "geganters",
-        "correu": "geganters@altigran.org"
-    },
-    "Alonso Murillo": {
-        "pagina": "agruca",
-        "correu": "agruca@altigran.org",
-        "des": "2026-12-12"
-    },
-    "Jaume López Puigbó": {
-        "pagina": "jaume"
-    },
-    "Carol Mandigo (Catskill Puppet Theater)": {
-        "pagina": "catskill",
-        "des": "2026-12-14"
-    },
-    "Associació Joves Geganters de Manresa": {
-        "pagina": "joves",
-        "correu": "joves@altigran.org",
-        "des": "2026-12-17"
-    },
-    "Arnau Rotllant Carné": {
-        "pagina": "arnau",
-        "correu": "arnau@altigran.org"
-    },
-    "Cercle Internacional d'Amics dels Gegants (CIAG)": {
-        "pagina": "ciag",
-        "correu": "info@ciag.cc"
-    },
-    "Colla Gegantera de Banyeres del Penedès": {
-        "pagina": "banyeres",
-        "des": "2026-12-19"
-    },
-    "Associació La Bota de Calafell": {
-        "pagina": "bota",
-        "des": "2026-12-19"
-    },
-    "Henry Ezequiel Gutiérrez (Viva León Jodido)": {
-        "pagina": "leon"
-    },
-    "Hermes Arroyo": {
-        "pagina": "hermes"
-    },
-    "Aitor Calleja": {
-        "pagina": "aitor"
-    },
-    "Gerard Vivancos": {
-        "pagina": "gerard"
-    },
-    "DIC.DUC.FAC · Geganters de Vallbona d'Anoia": {
-        "pagina": "dicduc"
-    },
-    "Familia Moreira (Los Chapetones)": {
-        "pagina": "chapetones"
-    },
-    "Geganters de Manresa": {
-        "pagina": "manresa"
-    },
-    "Geganters d'Esparreguera": {
-        "pagina": "esparreguera"
-    },
-    "Rembrandt Vocalan (Balaw Balaw)": {
-        "pagina": "balaw-balaw"
-    },
-    "Víctor Pons Arnau": {
-        "pagina": "victorpons"
-    },
-    "Adrià Serrat Simó": {
-        "pagina": "terra-nostra"
-    },
-    "Toni Mujal": {
-        "pagina": "tonimujal"
-    },
-    "Associació de Veïns del Poble Nou de Manresa": {
-        "pagina": "poblenou",
-        "des": "2026-12-26"
-    },
-    "Colla de Geganters i Grallers d'Argentona": {
-        "pagina": "argentona",
-        "des": "2026-12-26"
-    },
-    "Colla Gegantera de Sarrià - Sant Gervasi": {
-        "pagina": "sarria",
-        "des": "2026-12-26"
-    },
-    "Gegants de Mura": {
-        "pagina": "mura",
-        "des": "2026-12-26"
-    },
-    "Colla Gegantera de Sant Vicenç de Torelló": {
-        "pagina": "svtorello",
-        "des": "2026-12-22"
-    },
-    "Associació Cultural la Fal·lera Gegantera de Tàrrega": {
-        "pagina": "falera",
-        "des": "2026-12-24"
-    },
-    "Associació Colla Fem-la Gegant (Cervià de les Garrigues)": {
-        "pagina": "femlagegant",
-        "des": "2026-12-30"
-    },
-    "Colla de Gegants i Capgrossos de Sabadell": {
-        "pagina": "sabadell"
-    }
+ "Tristan Sadones": {
+  "pagina": "tristan",
+  "correu": "tristan@altigran.org",
+  "des": "2026-12-05"
+ },
+ "Geganters de Vallgorguina": {
+  "pagina": "geganters",
+  "correu": "geganters@altigran.org"
+ },
+ "Alonso Murillo": {
+  "pagina": "agruca",
+  "correu": "agruca@altigran.org",
+  "des": "2026-12-12"
+ },
+ "Jaume López Puigbó": {
+  "pagina": "jaume",
+  "correu": "jaume@altigran.org"
+ },
+ "Carol Mandigo (Catskill Puppet Theater)": {
+  "pagina": "catskill",
+  "des": "2026-12-14",
+  "correu": "catskill@altigran.org"
+ },
+ "Associació Joves Geganters de Manresa": {
+  "pagina": "joves",
+  "correu": "joves@altigran.org",
+  "des": "2026-12-17"
+ },
+ "Arnau Rotllant Carné": {
+  "pagina": "arnau",
+  "correu": "arnau@altigran.org"
+ },
+ "Cercle Internacional d'Amics dels Gegants (CIAG)": {
+  "pagina": "ciag",
+  "correu": "info@ciag.cc"
+ },
+ "Colla Gegantera de Banyeres del Penedès": {
+  "pagina": "banyeres",
+  "des": "2026-12-19",
+  "correu": "banyeres@altigran.org"
+ },
+ "Associació La Bota de Calafell": {
+  "pagina": "bota",
+  "des": "2026-12-19",
+  "correu": "bota@altigran.org"
+ },
+ "Henry Ezequiel Gutiérrez (Viva León Jodido)": {
+  "pagina": "leon",
+  "correu": "leon@altigran.org"
+ },
+ "Hermes Arroyo": {
+  "pagina": "hermes",
+  "correu": "hermes@altigran.org"
+ },
+ "Aitor Calleja": {
+  "pagina": "aitor",
+  "correu": "aitor@altigran.org"
+ },
+ "Gerard Vivancos": {
+  "pagina": "gerard",
+  "correu": "gerard@altigran.org"
+ },
+ "DIC.DUC.FAC · Geganters de Vallbona d'Anoia": {
+  "pagina": "dicduc",
+  "correu": "dicduc@altigran.org"
+ },
+ "Familia Moreira (Los Chapetones)": {
+  "pagina": "chapetones",
+  "correu": "chapetones@altigran.org"
+ },
+ "Geganters de Manresa": {
+  "pagina": "manresa",
+  "correu": "manresa@altigran.org"
+ },
+ "Geganters d'Esparreguera": {
+  "pagina": "esparreguera",
+  "correu": "esparreguera@altigran.org"
+ },
+ "Rembrandt Vocalan (Balaw Balaw)": {
+  "pagina": "balaw-balaw",
+  "correu": "balaw-balaw@altigran.org"
+ },
+ "Víctor Pons Arnau": {
+  "pagina": "victorpons",
+  "correu": "victorpons@altigran.org"
+ },
+ "Adrià Serrat Simó": {
+  "pagina": "terra-nostra",
+  "correu": "terra-nostra@altigran.org"
+ },
+ "Toni Mujal": {
+  "pagina": "tonimujal",
+  "correu": "tonimujal@altigran.org"
+ },
+ "Associació de Veïns del Poble Nou de Manresa": {
+  "pagina": "poblenou",
+  "des": "2026-12-26",
+  "correu": "poblenou@altigran.org"
+ },
+ "Colla de Geganters i Grallers d'Argentona": {
+  "pagina": "argentona",
+  "des": "2026-12-26",
+  "correu": "argentona@altigran.org"
+ },
+ "Colla Gegantera de Sarrià - Sant Gervasi": {
+  "pagina": "sarria",
+  "des": "2026-12-26",
+  "correu": "sarria@altigran.org"
+ },
+ "Gegants de Mura": {
+  "pagina": "mura",
+  "des": "2026-12-26",
+  "correu": "mura@altigran.org"
+ },
+ "Colla Gegantera de Sant Vicenç de Torelló": {
+  "pagina": "svtorello",
+  "des": "2026-12-22",
+  "correu": "svtorello@altigran.org"
+ },
+ "Associació Cultural la Fal·lera Gegantera de Tàrrega": {
+  "pagina": "falera",
+  "des": "2026-12-24",
+  "correu": "falera@altigran.org"
+ },
+ "Associació Colla Fem-la Gegant (Cervià de les Garrigues)": {
+  "pagina": "femlagegant",
+  "des": "2026-12-30",
+  "correu": "femlagegant@altigran.org"
+ },
+ "Colla de Gegants i Capgrossos de Sabadell": {
+  "pagina": "sabadell",
+  "correu": "sabadell@altigran.org"
+ }
 }
