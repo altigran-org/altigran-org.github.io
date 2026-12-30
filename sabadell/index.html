@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colla de Gegants i Capgrossos de Sabadell · Altigran</title>
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  .mostra { background:var(--blau); color:#fff; text-align:center; padding:8px 12px; font-size:15px; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .logo-colab { width:120px; height:90px; border:2px dashed var(--clar); background:#eef3fa; display:flex; align-items:center; justify-content:center; text-align:center; font-size:13px; color:#4a6a93; padding:4px; box-sizing:border-box; }
+  .logo-colab img { max-width:100%; max-height:100%; }
+  .titol { flex:1; min-width:200px; }
+  .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .titol a { font-size:15px; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; }
+  h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:12px; }
+  .foto { background:#dfe8f3; border:1px dashed var(--clar); height:140px; display:flex; align-items:center; justify-content:center; color:#4a6a93; font-size:14px; text-align:center; padding:6px; }
+  ul { padding-left:22px; }
+  a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="titol"></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1 data-t="nom"></h1>
+  <p class="rol" data-t="rol"></p>
+  <h2 data-t="h_qui"></h2><p data-t="p_qui"></p>
+  <h2 data-t="h_fit"></h2><p><a href="https://altigran.org/fitxa.html?id=5176" data-t="fit"></a></p>
+  <p><small data-t="font"></small></p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Proposta%20de%20millora%20-%20Sabadell" data-t="b_mill"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)<br><a href="mailto:info@altigran.org?subject=Baixa&body=Colla%20de%20Gegants%20i%20Capgrossos%20de%20Sabadell" style="color:#888;font-size:12px" data-t="baixa"></a></footer>
+</main>
+<script>
+var T={"ca": {"nom": "Colla de Gegants i Capgrossos de Sabadell", "rol": "Sabadell, Barcelona · Gegants i capgrossos", "h_qui": "Qui som", "p_qui": "Som la colla de gegants i capgrossos de Sabadell. Sortim amb els gegants Avi i Àvia (El Ingenio, 1929), Roger i Elisenda (1956), Vicentó (1959) i Feliu i Salut (El Ingenio, 1969), amb els capgrossos dissenyats per Alexandre Cirici Pellicer el 1956 (el Dimoni, la Negreta, els Bessons, el Gepetto i el Cantinfles) i amb les Granotes del Ripoll (1985). Les nostres festes segures són la Salut (maig) i la Festa Major (setembre); també sortim a festes de barri de Sabadell i, segons invitacions, a altres llocs.", "h_fit": "A l'arxiu d'Altigran", "fit": "Mira la fitxa 5176: «Colla de Gegants i Capgrossos de Sabadell»", "h_mill": "Aquesta pàgina és vostra", "p_mill": "Pàgina creada per Altigran amb les dades que ens vau enviar el 28/12/2026. Digueu-nos què canviar, afegir fotos, vídeos o un logo; quan comenceu les sortides de l'any que ve, hi posarem les vostres imatges amb el vostre nom. Tot és gratuït.", "b_mill": "Proposa una millora", "font": "Font: la mateixa colla, 28/12/2026.", "baixa": "Treure'm d'Altigran"}, "es": {"nom": "Comparsa de Gigantes y Cabezudos de Sabadell", "rol": "Sabadell, Barcelona · Gigantes y cabezudos", "h_qui": "Quiénes somos", "p_qui": "Somos la comparsa de gigantes y cabezudos de Sabadell. Salimos con los gigantes Avi y Àvia (El Ingenio, 1929), Roger y Elisenda (1956), Vicentó (1959) y Feliu y Salut (El Ingenio, 1969), con los cabezudos diseñados por Alexandre Cirici Pellicer en 1956 (el Dimoni, la Negreta, los Bessons, el Gepetto y el Cantinfles) y con las Granotes del Ripoll (1985). Nuestras fiestas seguras son la Salut (mayo) y la Fiesta Mayor (septiembre); también salimos en fiestas de barrio de Sabadell y, según invitaciones, en otros lugares.", "h_fit": "En el archivo de Altigran", "fit": "Mira la ficha 5176: «Colla de Gegants i Capgrossos de Sabadell»", "h_mill": "Esta página es vuestra", "p_mill": "Página creada por Altigran con los datos que nos enviasteis el 28/12/2026. Decidnos qué cambiar, añadir fotos, vídeos o un logo; cuando empecéis las salidas del año que viene, pondremos vuestras imágenes con vuestro nombre. Todo es gratuito.", "b_mill": "Propón una mejora", "font": "Fuente: la propia comparsa, 28/12/2026.", "baixa": "Quitarme de Altigran"}, "en": {"nom": "Sabadell Giants and Bigheads Group", "rol": "Sabadell, Barcelona · Giants and bigheads", "h_qui": "Who we are", "p_qui": "We are the giants and bigheads group of Sabadell. We parade with the giants Avi and Àvia (El Ingenio, 1929), Roger and Elisenda (1956), Vicentó (1959) and Feliu and Salut (El Ingenio, 1969), with the bigheads designed by Alexandre Cirici Pellicer in 1956 (the Devil, the Negreta, the Twins, Gepetto and Cantinfles) and with the Granotes del Ripoll (1985). Our regular festivities are the Salut (May) and the Festa Major (September); we also take part in Sabadell neighbourhood festivals and, on invitation, elsewhere.", "h_fit": "In the Altigran archive", "fit": "See record 5176: “Colla de Gegants i Capgrossos de Sabadell”", "h_mill": "This page is yours", "p_mill": "Page created by Altigran from the details you sent us on 28/12/2026. Tell us what to change, or add photos, videos or a logo; when your outings start next year, we will add your images with your name. Everything is free.", "b_mill": "Suggest an improvement", "font": "Source: the group itself, 28/12/2026.", "baixa": "Remove me from Altigran"}, "fr": {"nom": "Groupe de Géants et Grosses Têtes de Sabadell", "rol": "Sabadell, Barcelone · Géants et grosses têtes", "h_qui": "Qui sommes-nous", "p_qui": "Nous sommes le groupe de géants et de grosses têtes de Sabadell. Nous sortons avec les géants Avi et Àvia (El Ingenio, 1929), Roger et Elisenda (1956), Vicentó (1959) et Feliu et Salut (El Ingenio, 1969), avec les grosses têtes conçues par Alexandre Cirici Pellicer en 1956 (le Dimoni, la Negreta, les Bessons, le Gepetto et le Cantinfles) et avec les Granotes del Ripoll (1985). Nos fêtes régulières sont la Salut (mai) et la Fête Majeure (septembre) ; nous sortons aussi aux fêtes de quartier de Sabadell et, sur invitation, ailleurs.", "h_fit": "Dans les archives d'Altigran", "fit": "Voir la fiche 5176 : « Colla de Gegants i Capgrossos de Sabadell »", "h_mill": "Cette page est la vôtre", "p_mill": "Page créée par Altigran à partir des données que vous nous avez envoyées le 28/12/2026. Dites-nous quoi changer, ou ajoutez des photos, des vidéos ou un logo ; quand vos sorties reprendront l'année prochaine, nous mettrons vos images avec votre nom. Tout est gratuit.", "b_mill": "Proposer une amélioration", "font": "Source : le groupe lui-même, 28/12/2026.", "baixa": "Me retirer d'Altigran"}, "pt": {"nom": "Grupo de Gigantes e Cabeçudos de Sabadell", "rol": "Sabadell, Barcelona · Gigantes e cabeçudos", "h_qui": "Quem somos", "p_qui": "Somos o grupo de gigantes e cabeçudos de Sabadell. Saímos com os gigantes Avi e Àvia (El Ingenio, 1929), Roger e Elisenda (1956), Vicentó (1959) e Feliu e Salut (El Ingenio, 1969), com os cabeçudos desenhados por Alexandre Cirici Pellicer em 1956 (o Dimoni, a Negreta, os Bessons, o Gepetto e o Cantinfles) e com as Granotes del Ripoll (1985). As nossas festas certas são a Salut (maio) e a Festa Maior (setembro); também saímos em festas de bairro de Sabadell e, por convite, noutros lugares.", "h_fit": "No arquivo da Altigran", "fit": "Veja a ficha 5176: «Colla de Gegants i Capgrossos de Sabadell»", "h_mill": "Esta página é vossa", "p_mill": "Página criada pela Altigran com os dados que nos enviaram em 28/12/2026. Digam-nos o que mudar, ou acrescentem fotos, vídeos ou um logótipo; quando as vossas saídas recomeçarem para o ano, colocaremos as vossas imagens com o vosso nome. Tudo é gratuito.", "b_mill": "Propor uma melhoria", "font": "Fonte: o próprio grupo, 28/12/2026.", "baixa": "Retirar-me da Altigran"}};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['es','ca','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l)};d.appendChild(b)});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}var n=(navigator.language||'').slice(0,2);return T[n]?n:'ca'}
+posa(tria());
+</script>
+<script src="/enrere.js" defer></script>
+</body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altigran · CIAG</title>
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; --terra:#C4694A; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  .esborrany { display:none; background:#8a1c1c; color:#fff; text-align:center; padding:8px 12px; font-size:15px; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .logo-colab { width:140px; height:105px; background:#1E1E1E; display:flex; align-items:center; justify-content:center; border-radius:6px; overflow:hidden; }
+  .logo-colab img { max-width:100%; max-height:100%; }
+  .titol { flex:1; min-width:200px; }
+  .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .titol a { font-size:15px; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; }
+  h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .banner { width:100%; border-radius:6px; margin:10px 0 0; display:block; }
+  .galeria { display:grid; grid-template-columns:minmax(200px,320px); gap:16px; margin-top:14px; align-items:start; }
+  .galeria figure { margin:0; background:#fff; border:1px solid #d6e0ee; border-radius:6px; padding:8px; }
+  .galeria img { width:100%; height:auto; display:block; border-radius:3px; }
+  .galeria figcaption { font-size:14px; padding:8px 2px 2px; }
+  .galeria figcaption b { font-family:Georgia,serif; font-size:16px; display:block; }
+  ul { padding-left:22px; }
+  a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  .pendent { background:#fff4d6; border:1px dashed #c9a227; padding:2px 6px; border-radius:4px; font-size:15px; }
+  footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="titol"><b>CIAG</b><span data-t="rol"></span></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <img src="https://altigran.org/ciag-aviat/logo-ciag.png" alt="CIAG" style="max-width:240px;width:60%;height:auto">
+  <h1>CIAG</h1>
+  <p class="rol" data-t="rol"></p>
+  <p style="display:inline-block;padding:.35rem .9rem;border:2px solid currentColor;border-radius:6px;font-weight:bold" data-t="aviat"></p>
+  <h2 data-t="h_qui"></h2><p data-t="p_qui"></p><p data-t="p_av"></p>
+  <h2 data-t="h_con"></h2>
+  <ul><li><a href="mailto:info@ciag.cc">info@ciag.cc</a></li></ul>
+  <a class="boto" href="https://altigran.org/" data-t="b_alt"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona)</footer>
+</main>
+<script>
+var T={"ca": {"rol": "Círculo Internacional de Amigos de los Gigantes", "h1": "CIAG", "aviat": "En construcció · aviat", "h_qui": "Qui som", "p_qui": "El Círculo Internacional de Amigos de los Gigantes prepara una nova etapa dins d'Altigran, l'arxiu lliure de gegants i capgrossos del món.", "p_av": "Aviat a ciag.cc", "h_con": "Contacte", "b_alt": "Visita altigran.org"}, "es": {"rol": "Círculo Internacional de Amigos de los Gigantes", "h1": "CIAG", "aviat": "En construcción · pronto", "h_qui": "Quiénes somos", "p_qui": "El Círculo Internacional de Amigos de los Gigantes prepara una nueva etapa dentro de Altigran, el archivo libre de gigantes y cabezudos del mundo.", "p_av": "Pronto en ciag.cc", "h_con": "Contacto", "b_alt": "Visita altigran.org"}, "en": {"rol": "Círculo Internacional de Amigos de los Gigantes", "h1": "CIAG", "aviat": "Under construction · coming soon", "h_qui": "Who we are", "p_qui": "The Círculo Internacional de Amigos de los Gigantes is preparing a new stage within Altigran, the free archive of the world's giants and bigheads.", "p_av": "Coming soon at ciag.cc", "h_con": "Contact", "b_alt": "Visit altigran.org"}, "fr": {"rol": "Círculo Internacional de Amigos de los Gigantes", "h1": "CIAG", "aviat": "En construction · bientôt", "h_qui": "Qui sommes-nous", "p_qui": "Le Círculo Internacional de Amigos de los Gigantes prépare une nouvelle étape au sein d'Altigran, l'archive libre des géants et des grosses têtes du monde.", "p_av": "Bientôt sur ciag.cc", "h_con": "Contact", "b_alt": "Visiter altigran.org"}, "pt": {"rol": "Círculo Internacional de Amigos de los Gigantes", "h1": "CIAG", "aviat": "Em construção · em breve", "h_qui": "Quem somos", "p_qui": "O Círculo Internacional de Amigos de los Gigantes prepara uma nova etapa dentro do Altigran, o arquivo livre dos gigantes e dos cabeçudos do mundo.", "p_av": "Em breve em ciag.cc", "h_con": "Contacto", "b_alt": "Visitar altigran.org"}};
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['ca','es','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
+ try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}
+ var n=(navigator.language||'').slice(0,2);if(T[n])return n;return 'ca';}
+posa(tria());
+</script>
+<script src="/enrere.js" defer></script>
+</body>
+</html>

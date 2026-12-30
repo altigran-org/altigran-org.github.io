@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquestes · resultats (privat)</title>
+<style>body{font:16px/1.5 Arial;margin:0;padding:20px;background:#1F1F1F;color:#F3ECE2}main{max-width:900px;margin:auto}input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #666;background:#2a2a2a;color:inherit}button{background:#E8895F;color:#1F1F1F;font-weight:bold;border:0;cursor:pointer}
+.k{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.b{border:1px solid #444;border-radius:10px;padding:12px 16px;background:#2a2a2a;min-width:200px}.b b{display:block;font-size:20px;color:#E8895F}
+table{width:100%;border-collapse:collapse;margin-top:14px}td,th{border-bottom:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top}th{color:#E8895F}</style></head><body><main>
+<h1>Enquestes · resultats</h1><p>Només per a l'equip (nivell 9). Si ja has entrat a Altigran amb el teu codi, es fa servir sol; si no, escriu-lo aquí.</p>
+<p><input id="k" type="password" autocomplete="off" placeholder="Codi d'accés (només si cal)"> <button id="g">Mostrar</button> <span id="e"></span></p>
+<p id="sel" hidden>Enquesta: <select id="se" style="font:inherit;padding:8px;border-radius:8px;background:#2a2a2a;color:inherit;border:1px solid #666"></select></p>
+<div id="r"></div></main>
+<script>
+var W='https://altigran-acces.jaumevgn.workers.dev',$=function(i){return document.getElementById(i)},D=[],ALL=[],ID='';
+function codi(){try{var o=JSON.parse(localStorage.getItem('altigran-acces')||'null');return o&&o.codi||''}catch(e){return ''}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var nm={si:'Sí','ara no':'Ara no',no:'No','':'—'};
+function vist(){try{var o=JSON.parse(localStorage.getItem('altigran-enq-vist2')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function marca(id){var R=ALL.filter(function(x){return x.id===id}),m=R.reduce(function(a,x){return String(x.data||'')>a?String(x.data||''):a},''),o=vist();o[id]=m;try{localStorage.setItem('altigran-enq-vist2',JSON.stringify(o))}catch(e){}}
+function pinta(){var def=null;D.forEach(function(d){if(d.id===ID)def=d});var R=ALL.filter(function(x){return x.id===ID}),ps=def?def.preguntes:[{k:'visitar',tipus:'sino',text:{ca:'Visitar altres grups'}},{k:'rebre',tipus:'sino',text:{ca:'Rebre notícies d\'altres grups'}},{k:'ajuda',tipus:'sino',text:{ca:'Que els ajudem'}},{k:'comentari',tipus:'text',text:{ca:'Comentaris'}}];
+ var h='<p><b>'+R.length+'</b> respostes</p><div class="k">';
+ ps.filter(function(p){return p.tipus==='sino'}).forEach(function(p){var c={};R.forEach(function(x){var v=(x.resp||{})[p.k]||'';c[v]=(c[v]||0)+1});h+='<div class="b">'+esc(p.text.ca)+'<br>'+['si','ara no','no',''].filter(function(v){return c[v]}).map(function(v){return nm[v]+': <b style="display:inline">'+c[v]+'</b>'}).join(' · ')+'</div>'});
+ h+='</div><table><tr><th>Qui</th><th>Nivell</th>'+ps.map(function(p){return '<th>'+esc(p.text.ca)+'</th>'}).join('')+'<th>Data</th></tr>';
+ R.sort(function(a,b){return String(b.data).localeCompare(String(a.data))}).forEach(function(x){var s=x.resp||{};h+='<tr><td>'+esc(x.nom)+'</td><td>'+esc(x.nivell)+'</td>'+ps.map(function(p){return '<td>'+(p.tipus==='sino'?nm[s[p.k]||'']:esc(s[p.k]))+'</td>'}).join('')+'<td>'+esc(String(x.data).slice(0,10))+'</td></tr>'});
+ $('r').innerHTML=h+'</table>';marca(ID)}
+function opcions(){var s=$('se');s.innerHTML='';D.forEach(function(d){var n=ALL.filter(function(x){return x.id===d.id}).length,o=document.createElement('option');o.value=d.id;o.textContent=d.titol.ca+' ('+n+')'+(d.estat==='tancada'?' · tancada':'');s.appendChild(o)});s.value=ID;$('sel').hidden=D.length<2}
+$('se').onchange=function(){ID=$('se').value;pinta()};
+$('g').onclick=function(){$('e').textContent='';
+ fetch('enquestes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){D=j.enquestes||[]}).catch(function(){D=[]}).then(function(){
+  var ids=D.map(function(d){return d.id});if(!ids.length)ids=['grups-2026-12'];
+  return fetch(W+'/acces/enquestes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:codi()||$('k').value.trim(),ids:ids})}).then(function(r){return r.json()})}).then(function(j){$('k').value='';if(!j.ok){$('e').textContent='Codi no vàlid o sense nivell 9.';return}
+  ALL=j.respostes||[];if(!ID||!D.some(function(d){return d.id===ID}))ID=(D[0]||{id:'grups-2026-12'}).id;opcions();pinta()}).catch(function(){$('e').textContent='No s\'ha pogut connectar.'})};
+if(codi())setTimeout(function(){$('g').click()},300);
+</script></body></html>

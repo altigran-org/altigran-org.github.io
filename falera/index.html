@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associació Cultural la Fal·lera Gegantera de Tàrrega · Altigran</title>
+<style>
+  :root { --blau:#1F3A5F; --clar:#7FA6D1; --fons:#F6F8FB; }
+  body { margin:0; background:var(--fons); color:var(--blau); font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  header { background:#fff; border-bottom:2px solid var(--clar); }
+  .cap { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .titol { flex:1; min-width:200px; } .titol b { font-family:Georgia,serif; font-size:1.3rem; display:block; }
+  .idiomes { display:flex; gap:6px; }
+  .idiomes button { border:1px solid var(--clar); background:#fff; color:var(--blau); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .idiomes button.actiu { background:var(--blau); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:Georgia,'Times New Roman',serif; } h1 { font-size:2.1rem; margin:0 0 4px; }
+  .rol { font-family:Georgia,serif; font-style:italic; color:#4a6a93; margin:0 0 24px; }
+  h2 { font-size:1.35rem; border-bottom:2px solid var(--clar); padding-bottom:4px; margin-top:36px; }
+  .galeria { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-top:14px; align-items:start; }
+  .galeria figure { margin:0; background:#fff; border:1px solid #d6e0ee; border-radius:6px; padding:8px; }
+  .galeria img { width:100%; height:auto; display:block; border-radius:3px; }
+  .galeria figcaption { font-size:14px; padding:8px 2px 2px; }
+  .galeria figcaption b { font-family:Georgia,serif; font-size:16px; display:block; }
+  ul { padding-left:22px; } a { color:var(--blau); }
+  .boto { display:inline-block; background:var(--blau); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; margin-top:8px; }
+  footer a.baixa{font-size:12px;color:#8a8a8a;margin-left:.6em} footer { border-top:1px solid var(--clar); margin-top:40px; padding-top:14px; font-size:14px; color:#4a6a93; }
+.enrere-altigran{display:inline-block;margin:0 .9rem 0 0;padding:.3rem .7rem;border:1px solid var(--clar,#8aa);border-radius:6px;font:600 .95rem Arial,sans-serif;text-decoration:none;color:inherit;white-space:nowrap}.enrere-altigran:hover{background:var(--clar,#dde)}
+</style>
+</head>
+<body>
+<header><div class="cap">
+  <a class="enrere-altigran" href="https://altigran.org/" title="Altigran">← Altigran</a><div class="titol"><span data-t="rol"></span></div>
+  <div class="idiomes" id="idiomes"></div>
+</div></header>
+<main>
+  <h1>Associació Cultural la Fal·lera Gegantera de Tàrrega</h1>
+  <p class="rol" data-t="rol"></p>
+  <p data-t="p_qui"></p>
+  <h2 data-t="h_fig"></h2><ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li></ul><p data-t="f5"></p>
+  <h2 data-t="h_web"></h2><p><a href="https://falera.tarregae.org/" data-t="vw"></a></p>
+  <h2 data-t="h_dates"></h2><p data-t="d1"></p><p><a href="https://altigran.org/fitxa.html?id=4404" data-t="fit"></a> (4404)</p>
+  <h2 data-t="h_mill"></h2><p data-t="p_mill"></p>
+  <a class="boto" href="mailto:info@altigran.org?subject=Fal%C2%B7lera%20Gegantera%20de%20T%C3%A0rrega" data-t="b_mill"></a>
+  <h2 data-t="h_col"></h2><p data-t="p_col"></p>
+  <a class="boto" href="https://altigran.org/participa.html" data-t="visita"></a>
+  <footer>Altigran · info@altigran.org · Carretera Vella, 56 · 08471 Vallgorguina (Barcelona) <a class="baixa" id="baixa" href="#" data-t="baixa"></a></footer>
+</main>
+<script>
+var T={"ca": {"rol": "Colla gegantera · Tàrrega, Urgell (Catalunya)", "p_qui": "És l'entitat sense ànim de lucre que porta els gegants, capgrossos i bestiari de Tàrrega, on el gegant de la vila ja surt documentat l'any 1600. Tàrrega va ser Ciutat Gegantera el 2009.", "h_fig": "Els gegants", "f1": "<b>La Mercè</b>: Ramon Berenguer I i Almodis (1870).", "f2": "<b>L'Ajuntament</b>: Eloi i Alba (1953).", "f3": "<b>El Carrer Major</b>: Jaume I i Violant d'Hongria (1953).", "f4": "<b>El Carme</b>: l'Hereu i la Pubilla (1953).", "f5": "També hi ha l'Escamarlà i la Sípia, el gegantó Àngel Guimerà, els gegants de la Pau, els de les escoles i els capgrossos amb la nana Honorata.", "h_web": "La seva web", "vw": "Història, figures, partitures i coreografies, a la web de la Fal·lera", "h_dates": "Festes i trobades", "d1": "La Trobada de Gegants i Capgrossos, cada maig, i l'Aplec de Sant Eloi, al setembre.", "fit": "La fitxa a Altigran", "h_mill": "Proposa millores", "p_mill": "Pàgina provisional preparada per Altigran. És vostra: si voleu canviar-la o afegir-hi seccions, fotos, vídeos, un logo o vincles, ens ho dieu i ho fem. Tot és gratuït, sense condicions ni quotes.", "b_mill": "Proposa una millora", "h_col": "Col·labora amb Altigran", "p_col": "Altigran és un arxiu obert dels gegants del món. Ens podeu enviar fotos, documents, vídeos, novetats i dates de sortides pel formulari «Participa».", "visita": "Envia material", "baixa": "Treure'm d'Altigran"}, "es": {"rol": "Comparsa de gigantes · Tàrrega, Urgell (Cataluña)", "p_qui": "Es la entidad sin ánimo de lucro que lleva los gigantes, cabezudos y bestiario de Tàrrega, donde el gigante de la villa ya está documentado en 1600. Tàrrega fue Ciudad Gigantera en 2009.", "h_fig": "Los gigantes", "f1": "<b>La Mercè</b>: Ramon Berenguer I y Almodis (1870).", "f2": "<b>El Ayuntamiento</b>: Eloi y Alba (1953).", "f3": "<b>Carrer Major</b>: Jaume I y Violant de Hungría (1953).", "f4": "<b>El Carme</b>: l'Hereu y la Pubilla (1953).", "f5": "También están l'Escamarlà y la Sípia, el gigantillo Àngel Guimerà, los gigantes de la Paz, los de las escuelas y los cabezudos con la enana Honorata.", "h_web": "Su web", "vw": "Historia, figuras, partituras y coreografías, en la web de la Fal·lera", "h_dates": "Fiestas y encuentros", "d1": "La Trobada de gigantes y cabezudos, cada mayo, y el Aplec de Sant Eloi, en septiembre.", "fit": "La ficha en Altigran", "h_mill": "Propón mejoras", "p_mill": "Página provisional preparada por Altigran. Es vuestra: si queréis cambiarla o añadir secciones, fotos, vídeos, un logo o enlaces, decídnoslo y lo hacemos. Todo es gratuito, sin condiciones ni cuotas.", "b_mill": "Propón una mejora", "h_col": "Colabora con Altigran", "p_col": "Altigran es un archivo abierto de los gigantes del mundo. Podéis enviarnos fotos, documentos, vídeos, novedades y fechas de salidas por el formulario «Participa».", "visita": "Enviar material", "baixa": "Quitarme de Altigran"}, "en": {"rol": "Giants group · Tàrrega, Urgell (Catalonia)", "p_qui": "This non-profit association looks after the giants, big heads and festive beasts of Tàrrega, where the town giant is already recorded in 1600. Tàrrega was Giant City in 2009.", "h_fig": "The giants", "f1": "<b>La Mercè</b>: Ramon Berenguer I and Almodis (1870).", "f2": "<b>Town Council</b>: Eloi and Alba (1953).", "f3": "<b>Carrer Major</b>: James I and Violant of Hungary (1953).", "f4": "<b>El Carme</b>: the Hereu and the Pubilla (1953).", "f5": "There are also l'Escamarlà and la Sípia, the small giant Àngel Guimerà, the Peace giants, the school giants and the big heads with the dwarf Honorata.", "h_web": "Their website", "vw": "History, figures, sheet music and choreographies on the Fal·lera website", "h_dates": "Festivals and gatherings", "d1": "The gathering of giants and big heads every May, and the Aplec de Sant Eloi in September.", "fit": "The record on Altigran", "h_mill": "Suggest improvements", "p_mill": "Provisional page prepared by Altigran. It is yours: if you want to change it or add sections, photos, videos, a logo or links, tell us and we will do it. Everything is free, with no conditions or fees.", "b_mill": "Suggest an improvement", "h_col": "Work with Altigran", "p_col": "Altigran is an open archive of the giants of the world. You can send us photos, documents, videos, news and dates through the «Participa» form.", "visita": "Send material", "baixa": "Remove me from Altigran"}, "fr": {"rol": "Groupe de géants · Tàrrega, Urgell (Catalogne)", "p_qui": "Cette association à but non lucratif s'occupe des géants, grosses têtes et bestiaire de Tàrrega, où le géant de la ville est attesté dès 1600. Tàrrega a été Ville Géante en 2009.", "h_fig": "Les géants", "f1": "<b>La Mercè</b> : Raimond-Bérenger Ier et Almodis (1870).", "f2": "<b>La Mairie</b> : Eloi et Alba (1953).", "f3": "<b>Carrer Major</b> : Jacques Ier et Violant de Hongrie (1953).", "f4": "<b>El Carme</b> : l'Hereu et la Pubilla (1953).", "f5": "Il y a aussi l'Escamarlà et la Sípia, le petit géant Àngel Guimerà, les géants de la Paix, ceux des écoles et les grosses têtes avec la naine Honorata.", "h_web": "Leur site", "vw": "Histoire, figures, partitions et chorégraphies sur le site de la Fal·lera", "h_dates": "Fêtes et rencontres", "d1": "La rencontre de géants et grosses têtes chaque mois de mai, et l'Aplec de Sant Eloi en septembre.", "fit": "La fiche sur Altigran", "h_mill": "Proposez des améliorations", "p_mill": "Page provisoire préparée par Altigran. Elle est à vous : si vous voulez la modifier ou ajouter des rubriques, des photos, des vidéos, un logo ou des liens, dites-le-nous et nous le ferons. Tout est gratuit, sans conditions ni cotisations.", "b_mill": "Proposer une amélioration", "h_col": "Collaborez avec Altigran", "p_col": "Altigran est une archive ouverte des géants du monde. Vous pouvez nous envoyer des photos, documents, vidéos, nouvelles et dates de sorties par le formulaire « Participa ».", "visita": "Envoyer du matériel", "baixa": "Me retirer d'Altigran"}, "pt": {"rol": "Grupo de gigantes · Tàrrega, Urgell (Catalunha)", "p_qui": "É a associação sem fins lucrativos que cuida dos gigantes, cabeçudos e bestiário de Tàrrega, onde o gigante da vila já está documentado em 1600. Tàrrega foi Cidade Gigantesca em 2009.", "h_fig": "Os gigantes", "f1": "<b>La Mercè</b>: Raimundo Berengário I e Almodis (1870).", "f2": "<b>Câmara Municipal</b>: Eloi e Alba (1953).", "f3": "<b>Carrer Major</b>: Jaime I e Violante da Hungria (1953).", "f4": "<b>El Carme</b>: o Hereu e a Pubilla (1953).", "f5": "Há ainda l'Escamarlà e a Sípia, o gigantone Àngel Guimerà, os gigantes da Paz, os das escolas e os cabeçudos com a anã Honorata.", "h_web": "O seu site", "vw": "História, figuras, partituras e coreografias no site da Fal·lera", "h_dates": "Festas e encontros", "d1": "O encontro de gigantes e cabeçudos, todos os maios, e o Aplec de Sant Eloi, em setembro.", "fit": "A ficha no Altigran", "h_mill": "Proponha melhorias", "p_mill": "Página provisória preparada pelo Altigran. É vossa: se quiserem alterá-la ou acrescentar secções, fotos, vídeos, um logótipo ou ligações, digam-nos e nós fazemos. Tudo é gratuito, sem condições nem quotas.", "b_mill": "Propor uma melhoria", "h_col": "Colabore com o Altigran", "p_col": "O Altigran é um arquivo aberto dos gigantes do mundo. Podem enviar-nos fotos, documentos, vídeos, novidades e datas de saídas pelo formulário «Participa».", "visita": "Enviar material", "baixa": "Retirar-me do Altigran"}};
+var NOM="Associació Cultural la Fal·lera Gegantera de Tàrrega";
+function posa(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=T[l][e.getAttribute('data-t')];});
+ document.getElementById('baixa').href='mailto:info@altigran.org?subject='+encodeURIComponent('Baixa')+'&body='+encodeURIComponent(NOM);
+ document.querySelectorAll('#idiomes button').forEach(function(b){b.className=(b.textContent.toLowerCase()==l)?'actiu':'';});
+ try{localStorage.setItem('altigran-lang',l)}catch(_){}}
+var d=document.getElementById('idiomes');
+['ca','es','en','fr','pt'].forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();b.onclick=function(){posa(l);};d.appendChild(b);});
+function tria(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;
+ try{var m=localStorage.getItem('altigran-lang');if(m&&T[m])return m}catch(_){}
+ var n=(navigator.language||'').slice(0,2);if(T[n])return n;return 'ca';}
+posa(tria());
+</script>
+<script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/carrussel.js" defer></script>
+<script src="/enrere.js" defer></script>
+</body>
+</html>
