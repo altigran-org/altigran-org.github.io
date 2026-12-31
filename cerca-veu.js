@@ -210,13 +210,14 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function nivell(){return window.ALT_NIVELL||0}
 function visible(){return !!SR&&nivell()===NIVELL_VISIBLE}
 function css(){
-  var s=el('style');s.textContent='#cvbox{margin:10px auto;max-width:900px;padding:10px 12px;background:var(--card,#fff);color:var(--fg,#1f1f1f);border:1px solid var(--line,#ccc);border-radius:12px;font:15px/1.4 Arial,sans-serif;box-sizing:border-box}#cvbox[hidden]{display:none}#cvbox *{box-sizing:border-box}'
+  var s=el('style');s.textContent='#cvbox{margin:10px auto;max-width:900px;padding:10px 12px;background:var(--bg,#fff);color:var(--fg,#1f1f1f);border:1px solid var(--line,#ccc);border-radius:12px;font:15px/1.4 Arial,sans-serif;box-sizing:border-box}#cvbox[hidden]{display:none}#cvbox *{box-sizing:border-box}'
   +'#cvbox .cvh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}#cvbox .cvh b{font-size:16px}#cvbox .cvp{font-size:12px;background:#7d2f10;color:#fff;border-radius:10px;padding:2px 8px}'
   +'#cvbox .cvr{display:flex;gap:6px;align-items:center}#cvbox input[type=search]{flex:1;min-width:0;height:44px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--bg,#fff);color:inherit;font:16px Arial;padding:0 10px}'
   +'#cvbox button{height:44px;min-width:44px;border:1px solid var(--ac,#B5451B);border-radius:8px;background:none;color:var(--ac,#B5451B);font:bold 16px Arial;cursor:pointer;padding:0 12px;touch-action:manipulation}#cvbox button.on{background:#c0392b;color:#fff;border-color:#c0392b}#cvbox button.pri{background:var(--ac,#B5451B);color:#fff}'
   +'#cvbox .cvs{min-height:20px;margin:6px 0 0;color:var(--mut,#555);font-size:14px}#cvbox .cvc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}#cvbox .cvc span{background:rgba(181,69,27,.12);border-radius:10px;padding:2px 9px;font-size:13px}#cvbox .cvc b{font-weight:bold}'
   +'#cvbox ul.cvl{list-style:none;margin:8px 0 0;padding:0}#cvbox ul.cvl li{padding:6px 0;border-top:1px solid var(--line,#ddd);font-size:14px}#cvbox ul.cvl a{color:var(--ac,#B5451B);font-weight:bold}#cvbox .cvt{font-size:12px;color:var(--mut,#666);margin-left:6px}'
   +'#cvbox .cvm{margin:8px 0 0;padding:8px 10px;background:rgba(181,69,27,.1);border-radius:8px}#cvbox details{margin:8px 0 0}#cvbox summary{cursor:pointer;font-weight:bold;color:var(--ac,#B5451B)}#cvbox details div{font-size:14px;margin-top:6px}#cvbox details ol,#cvbox details ul{margin:4px 0 8px;padding-left:22px}'
+  +'@media (prefers-color-scheme:dark){#cvbox button.pri{color:#1F1F1F}}'
   +'@media print{#cvbox{display:none}}';
   document.head.appendChild(s);
 }
