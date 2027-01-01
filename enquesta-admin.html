@@ -29,5 +29,5 @@ $('g').onclick=function(){$('e').textContent='';
   return fetch(W+'/acces/enquestes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:codi()||$('k').value.trim(),ids:ids})}).then(function(r){return r.json()})}).then(function(j){$('k').value='';if(!j.ok){$('e').textContent='Codi no vàlid o sense nivell 9.';return}
   ALL=j.respostes||[];if(!ID||!D.some(function(d){return d.id===ID}))ID=(D[0]||{id:'grups-2026-12'}).id;opcions();pinta()}).catch(function(){$('e').textContent='No s\'ha pogut connectar.'})};
 if(codi())setTimeout(function(){$('g').click()},300);
-</script><script src="/enrere.js" defer></script>
+</script><script src="/enrere.js?v=321fa772" defer></script>
 </body></html>

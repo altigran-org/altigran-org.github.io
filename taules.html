@@ -38,7 +38,7 @@ button{display:block;margin:20px auto;background:var(--ac);color:#fff;border:0;b
 <input type="search" id="q" hidden>
 <div id="lst"></div>
 </main>
-<script src="acces.js"></script>
+<script src="acces.js?v=a5a876d3"></script>
 <script>(function(){
 var W='https://altigran-acces.jaumevgn.workers.dev',$=function(i){return document.getElementById(i)},T=new URLSearchParams(location.search).get('t'),torn=0;
 function codi(){try{return (JSON.parse(localStorage.getItem('altigran-acces')||'null')||{}).codi||''}catch(e){return ''}}
@@ -72,5 +72,5 @@ async function taula(t,ix,meu){document.title='Altigran \u00b7 '+t.t;$('h1').tex
 var ult=null;function mira(){var n=window.ALT_NIVELL||0;if(n===ult)return;ult=n;inici()}
 document.addEventListener('altacces',mira);mira();
 })();</script>
-<script src="/enrere.js" defer></script>
+<script src="/enrere.js?v=321fa772" defer></script>
 </body></html>
