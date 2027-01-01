@@ -188,8 +188,8 @@ function show(d){
 if(window.__DADES)show(window.__DADES);
 else fetch('fitxes-publiques.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var o=null;try{o=JSON.parse(localStorage.getItem('altigran-acces')||'null')}catch(e){}var f0=null;(d.fitxes||[]).forEach(function(x){if(x.id===id)f0=x});if(f0||!o||!o.codi||(o.nivell||0)<9)return d;return fetch('https://altigran-acces.jaumevgn.workers.dev/acces/fitxa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codi:o.codi,id:'0'})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok&&j.camps){var seen={};d.fitxes.forEach(function(f){seen[f.id]=1});j.camps.forEach(function(c){var v=c.v;if(v&&!seen[v.id]){v.priv=v.est||'privat';v.fotos=[];d.fitxes.push(v)}})}return d}).catch(function(){return d})}).then(function(d){window.__D=d;show(d)}).catch(function(){$('fx').textContent='—'});
 })();</script>
-<script src="cursor9.js?v=ac2f6c9d" defer></script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a01e713682704230b84d4549326df8cb"}'></script><script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/enrere.js?v=321fa772" defer></script>
+<script src="cursor9.js?v=2" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a01e713682704230b84d4549326df8cb"}'></script><script data-goatcounter="https://altigran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/enrere.js" defer></script>
 <script>
 /* 26/12/2026: els videos es veuen dins la fitxa; "enrere" tanca el video i torna a la fitxa */
 (function(){

@@ -76,5 +76,5 @@ $('f').onsubmit=function(e){if(!OKAC)return;e.preventDefault();var r=$('res');
  var sb=$('go');sb.disabled=true;
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'[REVISIO] fitxa '+fx+' \u00b7 '+$('ap').value+' \u00b7 '+$('tp').value,from_name:'Altigran Revisio',name:nm,email:em,message:b,botcheck:''})}).then(function(x){return x.json()}).then(function(j){sb.disabled=false;if(j&&j.success){r.textContent=t.ok;r.hidden=false;$('txt').value='';$('lnk').value=''}else{r.textContent=t.fail;r.hidden=false}}).catch(function(){sb.disabled=false;r.textContent=t.fail;r.hidden=false})};
 </script>
-</main><script src="/enrere.js?v=321fa772" defer></script>
+</main><script src="/enrere.js" defer></script>
 </body></html>
