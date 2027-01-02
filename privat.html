@@ -112,7 +112,7 @@ contactes:function(v){var c=el('div','card');cap(c,v);v.c.forEach(function(x){va
 function tipus(v){return E.k==='coleccions'?[v.t]:E.k==='contactes'?v.c.map(function(x){return x.ca||'Altres'}).filter(function(x,i,a){return a.indexOf(x)===i}):[]}
 function ambFoto(v){return !!(v.im||v.fo||/File:/.test(v.u||''))}
 function omple(s,ops,val){s.textContent='';ops.forEach(function(o){s.appendChild(new Option(o[1],o[0]))});s.value=val;if(s.selectedIndex<0)s.selectedIndex=0}
-function filtra(){var D=DAD[E.k],w=pla(E.q.trim()).split(/\s+/).filter(Boolean);
+function filtra(){if(E.k==='coleccions'&&E.t==='Llibre'&&!E.o){E.o='pais';$('ord').value='pais'}var D=DAD[E.k],w=pla(E.q.trim()).split(/\s+/).filter(Boolean);
  F=D.filter(function(v){return (!E.t||v._t.indexOf(E.t)>=0)&&(!E.p||v.pa===E.p)&&(!E.f||ambFoto(v))&&w.every(function(x){return v._b.indexOf(x)>=0})});
  var c=function(a,b){return String(a||'\uffff').localeCompare(String(b||'\uffff'),'ca',{numeric:true})},o=E.o;
  if(o==='nom')F.sort(function(a,b){return c(a.ti||titol(a),b.ti||titol(b))});else if(o==='pob')F.sort(function(a,b){return c(a.po,b.po)});else if(o==='pais')F.sort(function(a,b){return c(a.pa,b.pa)||c(a.po,b.po)});
